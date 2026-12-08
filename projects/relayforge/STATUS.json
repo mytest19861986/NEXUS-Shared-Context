@@ -1,0 +1,11 @@
+{
+  "project_id": "relayforge",
+  "project_name": "RelayForge-Web-ECC",
+  "status": "active",
+  "current_phase": "PHASE 02 — CONTROLLED PUBLICATION & ROLE ACTIVATION",
+  "current_task": "PHASE-02-PUBLISH",
+  "product_repository_url": "https://github.com/mytest19861986/RelayForge-Web-ECC",
+  "product_commit_sha": "a2a301b2c8c74d52927e07bc04c7a0dc451490e1",
+  "last_updated": "2026-12-09T00:35:30+03:30",
+  "blockers": []
+}

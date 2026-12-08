@@ -1,0 +1,29 @@
+{
+  "protocol_version": "1.0.0",
+  "message_id": "MSG-YYYYMMDD-001",
+  "project_id": "<project_id>",
+  "task_id": "<task_id>",
+  "sender": "ANTIGRAVITY",
+  "recipient": "<CHATGPT|QWEN|GEMINI|GLM>",
+  "assigned_role": "<role_name>",
+  "execution_mode": "ENGINEERING",
+  "objective": "<clear bounded objective>",
+  "context_revision": "<NEXUS-Shared-Context commit SHA>",
+  "product_repository_url": "https://github.com/<owner>/<product-repo>",
+  "product_commit_sha": "<product commit SHA or UNCOMMITTED>",
+  "shared_context_root_url": "https://github.com/<owner>/NEXUS-Shared-Context/tree/<commit_sha>",
+  "team_constitution_url": "https://github.com/<owner>/NEXUS-Shared-Context/blob/<commit_sha>/core/TEAM-CONSTITUTION.md",
+  "recipient_role_url": "https://github.com/<owner>/NEXUS-Shared-Context/blob/<commit_sha>/agents/<RECIPIENT>.md",
+  "project_context_url": "https://github.com/<owner>/NEXUS-Shared-Context/blob/<commit_sha>/projects/<project_id>/CONTEXT.md",
+  "task_context_url": "https://github.com/<owner>/NEXUS-Shared-Context/blob/<commit_sha>/projects/<project_id>/tasks/<task_id>.md",
+  "relevant_document_urls": [
+    "https://github.com/<owner>/NEXUS-Shared-Context/blob/<commit_sha>/core/COMMUNICATION-PROTOCOL.md"
+  ],
+  "authorized_actions": [
+    "<explicitly permitted action>"
+  ],
+  "acceptance_criteria": [
+    "<measurable criterion>"
+  ],
+  "required_output": "<expected response format>"
+}

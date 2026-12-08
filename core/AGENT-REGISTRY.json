@@ -1,0 +1,48 @@
+{
+  "schema_version": "1.0.0",
+  "organization": "NEXUS AI TEAM",
+  "members": [
+    {
+      "agent_id": "HUMAN",
+      "role": "CEO / Product Owner",
+      "authority": "ultimate",
+      "role_doc": "core/TEAM-CONSTITUTION.md",
+      "write_scope": ["all_approved_by_human"]
+    },
+    {
+      "agent_id": "CHATGPT",
+      "role": "CTO / Chief Architect / Task Planner",
+      "authority": "technical_decision_coordinator",
+      "role_doc": "agents/CHATGPT.md",
+      "write_scope": ["proposals_and_approvals_via_bridge"]
+    },
+    {
+      "agent_id": "QWEN",
+      "role": "Independent Chief Critic / Red Team",
+      "authority": "adversarial_reviewer",
+      "role_doc": "agents/QWEN.md",
+      "write_scope": ["reviews_via_bridge"]
+    },
+    {
+      "agent_id": "GEMINI",
+      "role": "Research Director / Evidence Reviewer / Quality Auditor",
+      "authority": "independent_auditor",
+      "role_doc": "agents/GEMINI.md",
+      "write_scope": ["research_and_audits_via_bridge"]
+    },
+    {
+      "agent_id": "GLM",
+      "role": "Lead Software Engineer",
+      "authority": "implementation_only",
+      "role_doc": "agents/GLM.md",
+      "write_scope": ["product_repo_isolated_branches"]
+    },
+    {
+      "agent_id": "ANTIGRAVITY",
+      "role": "Communication Bridge / Context Operator / Command Executor / Evidence Collector",
+      "authority": "restricted_operational_bridge",
+      "role_doc": "agents/ANTIGRAVITY.md",
+      "write_scope": ["NEXUS-Shared-Context", "explicitly_authorized_commands"]
+    }
+  ]
+}

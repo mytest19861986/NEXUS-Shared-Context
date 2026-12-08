@@ -1,0 +1,23 @@
+# Secrets and environment files
+.env
+.env.*
+*.pem
+*.key
+*.p12
+*.pfx
+*secret*
+*credential*
+*token*
+
+# Local operational data and ECC memory
+.ecc/
+.manifest-backups/
+*.bak
+*.tmp
+*.log
+
+# OS and editor artifacts
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

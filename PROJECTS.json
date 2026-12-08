@@ -1,0 +1,18 @@
+{
+  "schema_version": "1.0.0",
+  "organization": "NEXUS AI TEAM",
+  "shared_context_repository_url": "https://github.com/mytest19861986/NEXUS-Shared-Context",
+  "projects": [
+    {
+      "project_id": "relayforge",
+      "project_name": "RelayForge-Web-ECC",
+      "product_repository_url": "https://github.com/mytest19861986/RelayForge-Web-ECC",
+      "shared_context_path": "projects/relayforge",
+      "status": "active",
+      "current_phase": "PHASE 02 — CONTROLLED PUBLICATION & ROLE ACTIVATION",
+      "current_task": "PHASE-02-PUBLISH",
+      "product_owner": "HUMAN",
+      "last_updated": "2026-12-09T00:35:30+03:30"
+    }
+  ]
+}
