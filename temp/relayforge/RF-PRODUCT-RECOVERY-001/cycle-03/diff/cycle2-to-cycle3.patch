@@ -1,0 +1,1138 @@
+diff --git "a/d:\\project\\NEXUS-Shared-Context\\temp\\relayforge\\RF-PRODUCT-RECOVERY-001\\cycle-02\\source/index.html" "b/d:\\project\\NEXUS-Shared-Context\\temp\\relayforge\\RF-PRODUCT-RECOVERY-001\\cycle-03\\source/index.html"
+index b0a4689..0c1c4f5 100644
+--- "a/d:\\project\\NEXUS-Shared-Context\\temp\\relayforge\\RF-PRODUCT-RECOVERY-001\\cycle-02\\source/index.html"
++++ "b/d:\\project\\NEXUS-Shared-Context\\temp\\relayforge\\RF-PRODUCT-RECOVERY-001\\cycle-03\\source/index.html"
+@@ -145,10 +145,11 @@
+       <label for="mediaFile">تصویر پیوست (PNG معتبر تا ۲ مگابایت — اختیاری)</label>
+       <input id="mediaFile" type="file" accept="image/png" onchange="uploadMedia()" />
+       <div class="actions-bar">
+-        <button class="secondary" type="button" onclick="removeMedia()">حذف تصویر</button>
++        <button id="retryMediaBtn" type="button" class="secondary hidden" onclick="retryMediaPreview()">تلاش مجدد نمایش تصویر</button>
++        <button id="removeMediaBtn" class="secondary" type="button" onclick="removeMedia()">حذف تصویر</button>
+       </div>
+       <div id="mediaStatus" style="margin-top:6px; font-size:12px;"></div>
+-      <img id="mediaPreview" class="thumb hidden" alt="پیش‌نمایش تصویر" onerror="handleMediaPreviewError()" />
++      <img id="mediaPreview" class="thumb hidden" alt="پیش‌نمایش تصویر" onload="handleMediaPreviewLoad()" onerror="handleMediaPreviewError()" />
+ 
+       <div class="row2">
+         <div>
+@@ -216,10 +217,12 @@ let currentSavedRevision = null;
+ let isDirty = true;
+ let currentMediaId = 0;
+ let currentMediaDigest = "";
++let currentMediaDims = null;
+ let currentPreview = null;
+ let currentApprovalId = null;
+ let reqSeq = 0;
+ let mediaSeq = 0;
++let mediaPreviewToken = 0;
+ let mediaState = 'idle';
+ let legacyUnverified = false;
+ let sessionSeq = 0;
+@@ -251,12 +254,14 @@ function invalidateAiInputs() {
+ }
+ 
+ function mediaUnresolved() {
+-  return mediaState === 'pending' || mediaState === 'error';
++  return mediaState !== 'idle' && mediaState !== 'ready';
+ }
+ 
+ function resetMediaOperation() {
+   mediaSeq++;
++  mediaPreviewToken++;
+   mediaState = 'idle';
++  currentMediaDims = null;
+   document.getElementById('mediaFile').value = '';
+ }
+ 
+@@ -281,6 +286,13 @@ function updateUiButtons() {
+   document.getElementById('revokeBtn').disabled = !currentApprovalId;
+   document.getElementById('publishBtn').disabled = unavailable || !currentPreview || (needsApproval && !currentApprovalId);
+ 
++  const retryBtn = document.getElementById('retryMediaBtn');
++  if (retryBtn) {
++    const canRetry = mediaState === 'error' && Boolean(currentMediaDigest);
++    retryBtn.className = canRetry ? 'secondary' : 'secondary hidden';
++    retryBtn.disabled = !canRetry;
++  }
++
+   const badge = document.getElementById('savedStateBadge');
+   if (isDirty) {
+     badge.className = 'badge warn';
+@@ -415,25 +427,108 @@ function clearMediaPreview() {
+   }
+ }
+ 
+-function handleMediaPreviewError() {
++function handleMediaPreviewLoad(token, digest, draftId, session) {
++  if (
++    token !== mediaPreviewToken ||
++    !digest ||
++    digest !== currentMediaDigest ||
++    draftId !== currentDraftId ||
++    session !== sessionSeq ||
++    mediaState !== 'pending' ||
++    document.getElementById('studio')?.className === 'hidden'
++  ) {
++    return;
++  }
++  const img = document.getElementById('mediaPreview');
++  if (img && typeof img.naturalWidth === 'number' && (img.naturalWidth <= 0 || (typeof img.naturalHeight === 'number' && img.naturalHeight <= 0))) {
++    handleMediaPreviewError(token, digest, draftId, session);
++    return;
++  }
++  mediaState = 'ready';
++  if (img) {
++    img.className = 'thumb';
++  }
++  const w = (img && img.naturalWidth) || currentMediaDims?.width || 0;
++  const h = (img && img.naturalHeight) || currentMediaDims?.height || 0;
++  const dimText = (w > 0 && h > 0) ? (' (' + w + 'x' + h + ')') : '';
++  const status = document.getElementById('mediaStatus');
++  if (status) {
++    status.textContent = isDirty
++      ? ('پیش‌نمایش تصویر معتبر نمایش داده شد' + dimText + '. لطفاً پیش‌نویس را ذخیره کنید.')
++      : ('پیش‌نمایش تصویر معتبر نمایش داده شد' + dimText + '.');
++  }
++  updateUiButtons();
++}
++
++function handleMediaPreviewError(token, digest, draftId, session) {
++  if (
++    token !== mediaPreviewToken ||
++    !digest ||
++    digest !== currentMediaDigest ||
++    draftId !== currentDraftId ||
++    session !== sessionSeq ||
++    mediaState === 'idle' ||
++    mediaState === 'error' ||
++    document.getElementById('studio')?.className === 'hidden'
++  ) {
++    return;
++  }
++  mediaState = 'error';
+   clearMediaPreview();
+-  if (mediaState === 'pending') return;
++  reqSeq++;
++  currentPreview = null;
++  currentApprovalId = null;
++  const prevOut = document.getElementById('prevOut');
++  if (prevOut) prevOut.textContent = '';
++  const previewMeta = document.getElementById('previewMeta');
++  if (previewMeta) previewMeta.textContent = '';
+   const status = document.getElementById('mediaStatus');
+   if (status) {
+-    status.textContent = 'خطا در بارگذاری پیش‌نمایش تصویر؛ نمایش تصویر ممکن نشد.';
++    status.textContent = 'خطا در نمایش پیش‌نمایش تصویر؛ رندر تصویر ممکن نشد. می‌توانید «تلاش مجدد نمایش تصویر» را بزنید یا با «حذف تصویر» آن را حذف کنید.';
+   }
++  updateUiButtons();
+ }
+ 
+-function showMediaThumb(digest) {
++function showMediaThumb(digest, forceRetry = false) {
++  const token = ++mediaPreviewToken;
++  if (!digest) {
++    mediaState = 'idle';
++    clearMediaPreview();
++    updateUiButtons();
++    return;
++  }
++  mediaState = 'pending';
+   const img = document.getElementById('mediaPreview');
+-  if (!img) return;
+-  if (digest) {
+-    img.onerror = handleMediaPreviewError;
+-    img.src = '/api/media/' + digest;
+-    img.className = 'thumb';
++  if (!img) {
++    updateUiButtons();
++    return;
++  }
++  img.className = 'thumb hidden';
++  if (typeof img.removeAttribute === 'function') {
++    img.removeAttribute('src');
+   } else {
+-    clearMediaPreview();
++    delete img.src;
++  }
++  const expectedDraftId = currentDraftId;
++  const expectedSession = sessionSeq;
++  img.onload = () => handleMediaPreviewLoad(token, digest, expectedDraftId, expectedSession);
++  img.onerror = () => handleMediaPreviewError(token, digest, expectedDraftId, expectedSession);
++  img.src = '/api/media/' + digest + (forceRetry ? ('?retry=' + token) : '');
++  updateUiButtons();
++}
++
++function retryMediaPreview() {
++  if (!currentMediaDigest) {
++    updateUiButtons();
++    return;
++  }
++  mediaState = 'pending';
++  const status = document.getElementById('mediaStatus');
++  if (status) {
++    status.textContent = 'در حال تلاش مجدد برای بارگذاری پیش‌نمایش تصویر…';
+   }
++  updateUiButtons();
++  showMediaThumb(currentMediaDigest, true);
+ }
+ 
+ function handleUnauthorized(res) {
+@@ -510,9 +605,12 @@ async function uploadMedia() {
+   if (!f) return;
+   input.value = '';
+   const token = ++mediaSeq;
++  mediaPreviewToken++;
++  const session = sessionSeq;
+   mediaState = 'pending';
+   currentMediaId = 0;
+   currentMediaDigest = '';
++  currentMediaDims = null;
+   clearMediaPreview();
+   const status = document.getElementById('mediaStatus');
+   status.textContent = 'در حال بررسی و بارگذاری تصویر…';
+@@ -520,7 +618,7 @@ async function uploadMedia() {
+   try {
+     if (f.size > 2 * 1024 * 1024) throw new Error('حداکثر اندازه تصویر ۲ مگابایت است.');
+     const bytes = new Uint8Array(await f.arrayBuffer());
+-    if (token !== mediaSeq) return;
++    if (token !== mediaSeq || session !== sessionSeq) return;
+     if (bytes.length > 2 * 1024 * 1024) throw new Error('حداکثر اندازه تصویر ۲ مگابایت است.');
+     let bin = '';
+     for (let i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i]);
+@@ -529,22 +627,24 @@ async function uploadMedia() {
+       headers: {'Content-Type': 'application/json', 'X-CSRF-Token': CSRF_TOKEN},
+       body: JSON.stringify({ filename: f.name, content_b64: btoa(bin) })
+     });
+-    if (token !== mediaSeq || handleUnauthorized(res)) return;
++    if (token !== mediaSeq || session !== sessionSeq || handleUnauthorized(res)) return;
+     const d = await res.json();
+-    if (token !== mediaSeq) return;
+-    if (!d.ok) throw new Error(d.error);
++    if (token !== mediaSeq || session !== sessionSeq) return;
++    if (!d.ok || !d.media_asset_id || !d.media_digest) throw new Error(d.error || 'پاسخ رسانه نامعتبر است.');
+     currentMediaId = d.media_asset_id;
+     currentMediaDigest = d.media_digest;
+-    mediaState = 'ready';
+-    status.textContent = 'تصویر معتبر ثبت شد (' + d.width + 'x' + d.height + '). لطفاً پیش‌نویس را ذخیره کنید.';
++    currentMediaDims = (d.width && d.height) ? { width: d.width, height: d.height } : null;
++    status.textContent = 'تصویر در سرور ثبت شد؛ در حال بررسی نمایش پیش‌نمایش تصویر…';
+     showMediaThumb(d.media_digest);
+   } catch (error) {
+-    if (token !== mediaSeq) return;
++    if (token !== mediaSeq || session !== sessionSeq) return;
++    mediaPreviewToken++;
+     clearMediaPreview();
+     mediaState = 'error';
++    currentMediaDims = null;
+     status.textContent = 'خطای تصویر: ' + error.message + ' — دوباره انتخاب کنید یا تصویر را حذف کنید.';
+   } finally {
+-    if (token === mediaSeq) updateUiButtons();
++    if (token === mediaSeq && session === sessionSeq) updateUiButtons();
+   }
+ }
+ 
+@@ -669,12 +769,19 @@ function reopenDraft() {
+     document.getElementById('aiTone').value = permitsManualAi() ? (rev?.ai_tone ?? '') : '';
+     document.getElementById('aiPromptOut').value = permitsManualAi() ? (rev?.ai_prompt ?? '') : '';
+     document.getElementById('aiCompareOut').textContent = permitsManualAi() ? (rev?.ai_manual_text ?? '') : '';
++    isDirty = false;
+     currentMediaId = rev?.media_asset_id || 0;
+     currentMediaDigest = currentMediaId ? (rev?.media_digest || '') : '';
+-    document.getElementById('mediaStatus').textContent = currentMediaDigest ? 'تصویر پیوست‌شده بازگشایی شد.' : '';
++    currentMediaDims = null;
+     if (currentMediaDigest) {
++      document.getElementById('mediaStatus').textContent = 'در حال بررسی و بارگذاری پیش‌نمایش تصویر پیوست‌شده…';
+       showMediaThumb(currentMediaDigest);
++    } else if (currentMediaId) {
++      mediaState = 'error';
++      clearMediaPreview();
++      document.getElementById('mediaStatus').textContent = 'خطا: شناسه تصویر پیوست‌شده بدون خلاصه معتبر است؛ برای ادامه تصویر را حذف کنید.';
+     } else {
++      document.getElementById('mediaStatus').textContent = '';
+       clearMediaPreview();
+     }
+     let rules = {};
+@@ -693,7 +800,6 @@ function reopenDraft() {
+     document.getElementById('eiReplacements').value = formatReplacements(ei.replacements);
+   }
+   document.getElementById('aiCompareOut').textContent = document.getElementById('aiText').value;
+-  isDirty = false;
+   document.getElementById('prevOut').textContent = '';
+   document.getElementById('previewMeta').textContent = '';
+   document.getElementById('actionMsg').textContent = 'پیش‌نویس #' + id + ' (نسخه ' + currentSavedRevision + ') بازگشایی شد.';
+@@ -704,7 +810,12 @@ function reopenDraft() {
+ }
+ 
+ async function saveDraft() {
+-  if (mediaUnresolved() || activeSave !== null) return;
++  if (mediaUnresolved() || activeSave !== null) {
++    if (mediaUnresolved()) {
++      document.getElementById('actionMsg').textContent = 'خطا: پیش‌نمایش تصویر هنوز آماده نشده یا با خطا مواجه شده است.';
++    }
++    return;
++  }
+   reqSeq++;
+   const edits = editSeq;
+   const draft = draftSeq;
+@@ -759,7 +870,7 @@ async function saveDraft() {
+     currentDraftId = d.draft_id;
+     currentSavedRevision = d.revision;
+     legacyUnverified = false;
+-    if (edits !== editSeq) { loadState(); return; }
++    if (edits !== editSeq || mediaUnresolved()) { loadState(); return; }
+     isDirty = false;
+     currentPreview = null;
+     currentApprovalId = null;
+@@ -782,7 +893,9 @@ async function saveDraft() {
+ 
+ async function genPreview() {
+   if (!currentDraftId || isDirty || legacyUnverified || mediaUnresolved() || activeSave !== null) {
+-    document.getElementById('actionMsg').textContent = 'خطا: ابتدا تغییرات را ذخیره کنید.';
++    document.getElementById('actionMsg').textContent = mediaUnresolved()
++      ? 'خطا: پیش‌نمایش تصویر هنوز آماده نشده یا با خطا مواجه شده است.'
++      : 'خطا: ابتدا تغییرات را ذخیره کنید.';
+     return;
+   }
+   const seq = ++reqSeq;
+@@ -794,7 +907,7 @@ async function genPreview() {
+   });
+   if (session !== sessionSeq || handleUnauthorized(res)) return;
+   const d = await res.json();
+-  if (seq !== reqSeq || isDirty) return;
++  if (seq !== reqSeq || isDirty || mediaUnresolved()) return;
+   if (!d.ok) { document.getElementById('actionMsg').textContent = 'خطا: ' + d.error; return; }
+   currentPreview = d;
+   currentApprovalId = null;
+@@ -805,7 +918,12 @@ async function genPreview() {
+ }
+ 
+ async function approvePreview() {
+-  if (!currentPreview || isDirty || legacyUnverified || mediaUnresolved() || activeSave !== null) return;
++  if (!currentPreview || isDirty || legacyUnverified || mediaUnresolved() || activeSave !== null) {
++    if (mediaUnresolved()) {
++      document.getElementById('actionMsg').textContent = 'خطا: تا زمان بارگذاری موفق تصویر، تأیید انسانی مجاز نیست.';
++    }
++    return;
++  }
+   const seq = ++reqSeq;
+   const session = sessionSeq;
+   const res = await fetch('/api/approve', {
+@@ -816,6 +934,7 @@ async function approvePreview() {
+   if (session !== sessionSeq || handleUnauthorized(res)) return;
+   const d = await res.json();
+   if (seq !== reqSeq || isDirty || !currentPreview) return;
++  if (mediaUnresolved()) return;
+   if (!d.ok) { document.getElementById('actionMsg').textContent = 'خطا: ' + d.error; return; }
+   currentApprovalId = d.approval_id;
+   document.getElementById('actionMsg').textContent = 'تأیید انسانی #' + d.approval_id + ' ثبت شد.';
+@@ -845,7 +964,12 @@ async function revokeCurrentApproval() {
+ }
+ 
+ async function publishSnapshot() {
+-  if (!currentPreview || isDirty || legacyUnverified || mediaUnresolved() || activeSave !== null) return;
++  if (!currentPreview || isDirty || legacyUnverified || mediaUnresolved() || activeSave !== null) {
++    if (mediaUnresolved()) {
++      document.getElementById('actionMsg').textContent = 'خطا: تا زمان بارگذاری موفق تصویر، ثبت صف مجاز نیست.';
++    }
++    return;
++  }
+   const seq = ++reqSeq;
+   const session = sessionSeq;
+   const res = await fetch('/api/publish', {
+@@ -860,13 +984,14 @@ async function publishSnapshot() {
+   });
+   if (session !== sessionSeq || handleUnauthorized(res)) return;
+   const d = await res.json();
+-  if (seq !== reqSeq) return;
++  if (seq !== reqSeq || mediaUnresolved()) return;
+   document.getElementById('actionMsg').textContent = d.ok ? ('در صف ثبت شد (' + d.status + ')') : ('خطا: ' + d.error);
+   updateUiButtons();
+   setTimeout(loadState, 2200);
+ }
+ 
+ if (document.getElementById('mediaPreview')) {
++  document.getElementById('mediaPreview').onload = handleMediaPreviewLoad;
+   document.getElementById('mediaPreview').onerror = handleMediaPreviewError;
+ }
+ checkAuth();
+diff --git "a/d:\\project\\NEXUS-Shared-Context\\temp\\relayforge\\RF-PRODUCT-RECOVERY-001\\cycle-02\\source/test_recovery.js" "b/d:\\project\\NEXUS-Shared-Context\\temp\\relayforge\\RF-PRODUCT-RECOVERY-001\\cycle-03\\source/test_recovery.js"
+index 35665d9..7acbf21 100644
+--- "a/d:\\project\\NEXUS-Shared-Context\\temp\\relayforge\\RF-PRODUCT-RECOVERY-001\\cycle-02\\source/test_recovery.js"
++++ "b/d:\\project\\NEXUS-Shared-Context\\temp\\relayforge\\RF-PRODUCT-RECOVERY-001\\cycle-03\\source/test_recovery.js"
+@@ -66,6 +66,10 @@ function harness() {
+       },
+       set src(val) {
+         attrs.src = String(val);
++        if (id === 'mediaPreview') {
++          el.naturalWidth = 0;
++          el.naturalHeight = 0;
++        }
+       },
+       setAttribute(name, val) {
+         attrs[String(name)] = String(val);
+@@ -78,7 +82,16 @@ function harness() {
+         return String(name) in attrs;
+       },
+       removeAttribute(name) {
+-        delete attrs[String(name)];
++        const key = String(name);
++        delete attrs[key];
++        if (id === 'mediaPreview' && key === 'src') {
++          el.naturalWidth = 0;
++          el.naturalHeight = 0;
++        }
++      },
++      click() {
++        if (el.disabled) return;
++        el.dispatchEvent({ type: 'click' });
+       },
+       addEventListener(type, fn) {
+         if (typeof fn !== 'function') return;
+@@ -90,6 +103,7 @@ function harness() {
+         listeners[type] = listeners[type].filter(item => item !== fn);
+       },
+       dispatchEvent(evt) {
++        if (!evt) throw new TypeError('event is required');
+         const event = typeof evt === 'string' ? { type: evt } : evt;
+         event.target ??= el;
+         event.currentTarget = el;
+@@ -103,18 +117,35 @@ function harness() {
+       _listeners: listeners,
+     };
+     if (id === 'mediaPreview') {
++      el.naturalWidth = 0;
++      el.naturalHeight = 0;
+       const imgMatch = html.match(/<img\b[^>]*\bid\s*=\s*["']mediaPreview["'][^>]*>/i);
+       if (imgMatch) {
+         const cls = parseHtmlAttr(imgMatch[0], 'class');
+         if (cls !== null) attrs.class = cls;
+         const src = parseHtmlAttr(imgMatch[0], 'src');
+         if (src !== null) attrs.src = src;
++        const onloadAttr = parseHtmlAttr(imgMatch[0], 'onload');
++        if (onloadAttr !== null) {
++          el.onload = vm.runInContext(`(function(event){ ${onloadAttr} })`, context);
++        }
+         const onerr = parseHtmlAttr(imgMatch[0], 'onerror');
+         if (onerr !== null) {
+           el.onerror = vm.runInContext(`(function(event){ ${onerr} })`, context);
+         }
+       }
+     }
++    if (id === 'retryMediaBtn') {
++      const btnMatch = html.match(/<button\b[^>]*\bid\s*=\s*["']retryMediaBtn["'][^>]*>/i);
++      if (btnMatch) {
++        const cls = parseHtmlAttr(btnMatch[0], 'class');
++        if (cls !== null) attrs.class = cls;
++        const onclickAttr = parseHtmlAttr(btnMatch[0], 'onclick');
++        if (onclickAttr !== null) {
++          el.onclick = vm.runInContext(`(function(event){ ${onclickAttr} })`, context);
++        }
++      }
++    }
+     return el;
+   };
+   const get = id => elements[id] ??= makeElement(id);
+@@ -156,6 +187,11 @@ const reply = (request, data, status = 200) =>
+   request.resolve({ status, ok: status === 200, json: async () => data });
+ const advance = () => new Promise(resolve => setImmediate(resolve));
+ const media = id => ({ ok: true, media_asset_id: id, media_digest: String(id), width: 2, height: 2 });
++function completeMediaLoad(img, width = 2, height = 2) {
++  img.naturalWidth = width;
++  img.naturalHeight = height;
++  img.dispatchEvent({ type: 'load' });
++}
+ 
+ async function restrictedManualAi() {
+   const { get, run, requests } = harness();
+@@ -195,6 +231,7 @@ async function restrictedManualAi() {
+ 
+ async function guardedMediaSave() {
+   const { get, run, choose, requests } = harness();
++  const img = get('mediaPreview');
+   run("currentDraftId = 1; currentSavedRevision = 1; currentMediaId = 42; isDirty = false;");
+   const file = deferred();
+   const upload = choose('replacement.png', file.promise);
+@@ -209,6 +246,13 @@ async function guardedMediaSave() {
+   assert.equal(requests.length, 1);
+   reply(requests[0], media(99));
+   await upload;
++  assert.equal(run('mediaState'), 'pending');
++  assert.equal(get('saveBtn').disabled, true);
++  await run('saveDraft()');
++  assert.equal(requests.length, 1);
++  completeMediaLoad(img, 2, 2);
++  assert.equal(run('mediaState'), 'ready');
++  assert.equal(get('saveBtn').disabled, false);
+   const save = run('saveDraft()');
+   assert.equal(requests[1].body.media_asset_id, 99);
+   assert.equal(requests[1].body.expected_revision, 1);
+@@ -690,6 +734,10 @@ async function mediaPreviewStateTransitions() {
+   assertPreviewHidden(img, 'uploadMedia pending HTTP upload');
+   reply(requests[0], { ok: true, media_asset_id: 11, media_digest: d1, width: 2, height: 2 });
+   await up1;
++  assert.equal(run('mediaState'), 'pending');
++  assert.equal(img.classList.contains('hidden'), true);
++  assert.equal(img.getAttribute('src'), `/api/media/${d1}`);
++  completeMediaLoad(img, 2, 2);
+   assert.equal(run('mediaState'), 'ready');
+   assertPreviewVisible(img, d1, 'uploadMedia valid success');
+ 
+@@ -706,6 +754,7 @@ async function mediaPreviewStateTransitions() {
+   await advance();
+   reply(requests[2], { ok: true, media_asset_id: 12, media_digest: d2, width: 2, height: 2 });
+   await up2;
++  completeMediaLoad(img, 2, 2);
+   assertPreviewVisible(img, d2, 'uploadMedia recovery success');
+ 
+   await choose('oversize.png', undefined, 2 * 1024 * 1024 + 1);
+@@ -717,6 +766,7 @@ async function mediaPreviewStateTransitions() {
+   await advance();
+   reply(requests[3], { ok: true, media_asset_id: 13, media_digest: d3, width: 2, height: 2 });
+   await up3;
++  completeMediaLoad(img, 2, 2);
+   assertPreviewVisible(img, d3, 'before network error');
+ 
+   const upNetErr = choose('network.png');
+@@ -731,6 +781,7 @@ async function mediaPreviewStateTransitions() {
+   await advance();
+   reply(requests[5], { ok: true, media_asset_id: 14, media_digest: d4, width: 2, height: 2 });
+   await up4;
++  completeMediaLoad(img, 2, 2);
+   assertPreviewVisible(img, d4, 'before onerror');
+ 
+   const hasErrorHandler =
+@@ -745,6 +796,7 @@ async function mediaPreviewStateTransitions() {
+   await advance();
+   reply(requests[6], { ok: true, media_asset_id: 15, media_digest: d5, width: 2, height: 2 });
+   await up5;
++  completeMediaLoad(img, 2, 2);
+   assertPreviewVisible(img, d5, 'before removeMedia');
+   run('removeMedia()');
+   assertPreviewHidden(img, 'after removeMedia');
+@@ -754,6 +806,7 @@ async function mediaPreviewStateTransitions() {
+   await advance();
+   reply(requests[7], { ok: true, media_asset_id: 16, media_digest: d6, width: 2, height: 2 });
+   await up6;
++  completeMediaLoad(img, 2, 2);
+   assertPreviewVisible(img, d6, 'before newDraft/newBlankDraft');
+   run('typeof newDraft === "function" ? newDraft() : newBlankDraft()');
+   assertPreviewHidden(img, 'after newDraft/newBlankDraft');
+@@ -794,12 +847,493 @@ async function mediaPreviewStateTransitions() {
+   run(`stateCache = { drafts: ${JSON.stringify([draftWithMedia, draftNoMedia])}, revisions: ${JSON.stringify([revWithMedia, revNoMedia])} };`);
+   get('draftSelect').value = '21';
+   run('reopenDraft()');
++  assert.equal(run('mediaState'), 'pending');
++  assert.equal(img.classList.contains('hidden'), true);
++  assert.equal(img.getAttribute('src'), `/api/media/${d7}`);
++  completeMediaLoad(img, 2, 2);
++  assert.equal(run('mediaState'), 'ready');
+   assertPreviewVisible(img, d7, 'reopenDraft with valid media');
+   get('draftSelect').value = '22';
+   run('reopenDraft()');
+   assertPreviewHidden(img, 'reopenDraft with empty media');
+ }
+ 
++async function rfRecC2001PreviewErrorBlocksAndRetryRecovers() {
++  const { get, run, choose, requests } = harness();
++  const img = get('mediaPreview');
++  const retryBtn = get('retryMediaBtn');
++  get('mode').value = 'HYBRID';
++  get('aiText').value = 'SYNTHETIC_AI_CANDIDATE';
++
++  const digest = 'a'.repeat(64);
++  const upload = choose('broken-render.png');
++  await advance();
++  assert.equal(requests.length, 1);
++  assert.equal(requests[0].url, '/api/media');
++  reply(requests[0], { ok: true, media_asset_id: 77, media_digest: digest, width: 2, height: 2 });
++  await upload;
++
++  assert.equal(run('mediaState'), 'pending');
++  assert.equal(img.classList.contains('hidden'), true);
++  assert.equal(img.getAttribute('src'), `/api/media/${digest}`);
++  assert.equal(retryBtn.disabled, true);
++  assert.equal(retryBtn.classList.contains('hidden'), true);
++  for (const id of ['saveBtn', 'previewBtn', 'approveBtn', 'publishBtn']) {
++    assert.equal(get(id).disabled, true, `pending: ${id} must be disabled`);
++  }
++
++  img.dispatchEvent({ type: 'error' });
++
++  assert.equal(run('mediaState'), 'error');
++  assertPreviewHidden(img, 'rfRecC2001 preview error');
++  for (const id of ['saveBtn', 'previewBtn', 'approveBtn', 'publishBtn']) {
++    assert.equal(get(id).disabled, true, `error: ${id} must be disabled`);
++  }
++  assert.equal(retryBtn.disabled, false, 'error: retryMediaBtn must be enabled');
++  assert.equal(retryBtn.classList.contains('hidden'), false, 'error: retryMediaBtn must be visible');
++  assert.equal(run('currentPreview'), null);
++  assert.equal(run('currentApprovalId'), null);
++  assert.equal(run('currentMediaId'), 77);
++  assert.equal(run('currentMediaDigest'), digest);
++
++  await run('Promise.all([saveDraft(), genPreview(), approvePreview(), publishSnapshot()])');
++  assert.equal(requests.length, 1, 'direct invocations during media error must send zero HTTP requests');
++
++  retryBtn.click();
++  const retryToken1 = run('mediaPreviewToken');
++  assert.equal(run('mediaState'), 'pending');
++  assert.equal(retryBtn.disabled, true);
++  assert.equal(retryBtn.classList.contains('hidden'), true);
++  assert.equal(img.classList.contains('hidden'), true);
++  assert.equal(img.getAttribute('src'), `/api/media/${digest}?retry=${retryToken1}`);
++  await run('Promise.all([saveDraft(), genPreview(), approvePreview(), publishSnapshot()])');
++  assert.equal(requests.length, 1, 'direct invocations during retry pending must send zero HTTP requests');
++
++  // 0x0 natural dimensions on load must also fail closed into error state
++  completeMediaLoad(img, 0, 0);
++  assert.equal(run('mediaState'), 'error');
++  assertPreviewHidden(img, '0x0 load must revert to error state');
++  assert.equal(retryBtn.disabled, false);
++  assert.equal(retryBtn.classList.contains('hidden'), false);
++  assert.equal(run('currentMediaId'), 77);
++  assert.equal(run('currentMediaDigest'), digest);
++
++  run('retryMediaPreview()');
++  const retryToken2 = run('mediaPreviewToken');
++  assert.equal(run('mediaState'), 'pending');
++  assert.equal(img.getAttribute('src'), `/api/media/${digest}?retry=${retryToken2}`);
++  completeMediaLoad(img, 2, 2);
++
++  assert.equal(run('mediaState'), 'ready');
++  assert.equal(img.classList.contains('hidden'), false);
++  assert.equal(img.classList.contains('thumb'), true);
++  assert.equal(img.getAttribute('src'), `/api/media/${digest}?retry=${retryToken2}`);
++  assert.equal(retryBtn.disabled, true);
++  assert.equal(retryBtn.classList.contains('hidden'), true);
++  assert.equal(get('saveBtn').disabled, false);
++
++  const save1 = run('saveDraft()');
++  assert.equal(requests.length, 2);
++  assert.equal(requests[1].url, '/api/drafts');
++  assert.equal(requests[1].body.media_asset_id, 77);
++  reply(requests[1], { ok: true, draft_id: 51, revision: 1 });
++  await save1;
++  assert.equal(run('isDirty'), false);
++  assert.equal(run('currentDraftId'), 51);
++  assert.equal(run('currentSavedRevision'), 1);
++  assert.equal(run('currentMediaId'), 77);
++  assert.equal(run('currentMediaDigest'), digest);
++
++  // Saved draft with preview + approval: runtime media error invalidates both and retry restores ready save
++  const savedDraft = {
++    id: 51,
++    current_revision: 1,
++    title: 'saved',
++    original_text: 'SYNTHETIC_TEXT',
++    content_origin: 'CEO_ORIGINAL',
++    content_rights: 'CEO_OWNED',
++  };
++  const savedRev = {
++    draft_id: 51,
++    revision: 1,
++    mode: 'HYBRID',
++    ai_manual_text: 'SYNTHETIC_AI_CANDIDATE',
++    media_asset_id: 77,
++    media_digest: digest,
++    revision_digest: 'rev51',
++  };
++  run(`stateCache = { drafts: [${JSON.stringify(savedDraft)}], revisions: [${JSON.stringify(savedRev)}] };`);
++  get('draftSelect').value = '51';
++  run('reopenDraft()');
++  completeMediaLoad(img, 2, 2);
++  assert.equal(run('mediaState'), 'ready');
++  assert.equal(get('previewBtn').disabled, false);
++
++  const prevReq = run('genPreview()');
++  assert.equal(requests.length, 3);
++  assert.equal(requests[2].url, '/api/preview');
++  reply(requests[2], {
++    ok: true,
++    preview_id: 81,
++    preview_digest: 'prev81',
++    destination: 'telegram',
++    revision: 1,
++    mode: 'HYBRID',
++    final_text: 'SYNTHETIC_AI_CANDIDATE',
++  });
++  await prevReq;
++  assert.equal(get('approveBtn').disabled, false);
++
++  const appReq = run('approvePreview()');
++  assert.equal(requests.length, 4);
++  assert.equal(requests[3].url, '/api/approve');
++  reply(requests[3], { ok: true, approval_id: 91 });
++  await appReq;
++  assert.equal(run('currentApprovalId'), 91);
++  assert.equal(get('publishBtn').disabled, false);
++
++  img.dispatchEvent({ type: 'error' });
++  assert.equal(run('mediaState'), 'error');
++  assertPreviewHidden(img, 'post-approval mediaPreview error');
++  assert.equal(run('currentPreview'), null);
++  assert.equal(run('currentApprovalId'), null);
++  assert.equal(get('prevOut').textContent, '');
++  assert.equal(get('previewMeta').textContent, '');
++  assert.equal(run('currentMediaId'), 77);
++  assert.equal(run('currentMediaDigest'), digest);
++  for (const id of ['saveBtn', 'previewBtn', 'approveBtn', 'publishBtn']) {
++    assert.equal(get(id).disabled, true, `post-approval error: ${id} must be disabled`);
++  }
++  assert.equal(retryBtn.disabled, false);
++  assert.equal(retryBtn.classList.contains('hidden'), false);
++  await run('Promise.all([saveDraft(), genPreview(), approvePreview(), publishSnapshot()])');
++  assert.equal(requests.length, 4, 'post-approval media error must block all 4 HTTP requests');
++
++  retryBtn.click();
++  const retryToken3 = run('mediaPreviewToken');
++  assert.equal(img.getAttribute('src'), `/api/media/${digest}?retry=${retryToken3}`);
++  completeMediaLoad(img, 2, 2);
++  assert.equal(run('mediaState'), 'ready');
++  assert.equal(get('saveBtn').disabled, false);
++  assert.equal(get('previewBtn').disabled, false);
++  assert.equal(get('approveBtn').disabled, true);
++  assert.equal(get('publishBtn').disabled, true);
++
++  const save2 = run('saveDraft()');
++  assert.equal(requests.length, 5);
++  assert.equal(requests[4].url, '/api/drafts');
++  assert.equal(requests[4].body.draft_id, 51);
++  assert.equal(requests[4].body.expected_revision, 1);
++  assert.equal(requests[4].body.media_asset_id, 77);
++  reply(requests[4], { ok: true, draft_id: 51, revision: 2 });
++  await save2;
++  assert.equal(run('currentSavedRevision'), 2);
++  assert.equal(run('currentMediaId'), 77);
++  assert.equal(run('currentMediaDigest'), digest);
++}
++
++async function rfRecC2001ReopenErrorRemoveAndStaleEvents() {
++  const { get, run, choose, requests } = harness();
++  const img = get('mediaPreview');
++  const retryBtn = get('retryMediaBtn');
++  const dA = 'b'.repeat(64);
++  const dB = 'c'.repeat(64);
++  const dC = 'd'.repeat(64);
++  const dD = 'e'.repeat(64);
++  const dE = 'f'.repeat(64);
++
++  const drafts = [
++    {
++      id: 31,
++      current_revision: 1,
++      title: 'reopen media err',
++      original_text: 'SYNTHETIC_31',
++      content_origin: 'CEO_ORIGINAL',
++      content_rights: 'CEO_OWNED',
++    },
++    {
++      id: 32,
++      current_revision: 1,
++      title: 'reopen second media',
++      original_text: 'SYNTHETIC_32',
++      content_origin: 'CEO_ORIGINAL',
++      content_rights: 'CEO_OWNED',
++    },
++    {
++      id: 33,
++      current_revision: 1,
++      title: 'reopen no media',
++      original_text: 'SYNTHETIC_33',
++      content_origin: 'CEO_ORIGINAL',
++      content_rights: 'CEO_OWNED',
++    },
++  ];
++  const revisions = [
++    {
++      draft_id: 31,
++      revision: 1,
++      mode: 'COPY',
++      media_asset_id: 88,
++      media_digest: dA,
++      revision_digest: 'rev31',
++    },
++    {
++      draft_id: 32,
++      revision: 1,
++      mode: 'COPY',
++      media_asset_id: 89,
++      media_digest: dB,
++      revision_digest: 'rev32',
++    },
++    {
++      draft_id: 33,
++      revision: 1,
++      mode: 'COPY',
++      media_asset_id: 0,
++      media_digest: '',
++      revision_digest: 'rev33',
++    },
++  ];
++  run(`stateCache = { drafts: ${JSON.stringify(drafts)}, revisions: ${JSON.stringify(revisions)} };`);
++
++  // 1. reopenDraft with media_digest followed by 'error' blocks until removeMedia() restores valid no-media save
++  get('draftSelect').value = '31';
++  run('reopenDraft()');
++  assert.equal(run('mediaState'), 'pending');
++  assert.equal(img.getAttribute('src'), `/api/media/${dA}`);
++  const staleLoad31 = img.onload;
++  const staleError31 = img.onerror;
++
++  img.dispatchEvent({ type: 'error' });
++  assert.equal(run('mediaState'), 'error');
++  assertPreviewHidden(img, 'reopenDraft preview error');
++  assert.equal(retryBtn.disabled, false);
++  assert.equal(retryBtn.classList.contains('hidden'), false);
++  for (const id of ['saveBtn', 'previewBtn', 'approveBtn', 'publishBtn']) {
++    assert.equal(get(id).disabled, true, `reopen error: ${id} must be disabled`);
++  }
++  await run('Promise.all([saveDraft(), genPreview(), approvePreview(), publishSnapshot()])');
++  assert.equal(requests.length, 0);
++
++  run('removeMedia()');
++  assert.equal(run('mediaState'), 'idle');
++  assert.equal(run('currentMediaId'), 0);
++  assert.equal(run('currentMediaDigest'), '');
++  assertPreviewHidden(img, 'after removeMedia from reopen error');
++  assert.equal(retryBtn.disabled, true);
++  assert.equal(retryBtn.classList.contains('hidden'), true);
++  assert.equal(get('saveBtn').disabled, false);
++
++  // Stale load/error events after removal must be completely ignored
++  img.naturalWidth = 2;
++  img.naturalHeight = 2;
++  staleLoad31();
++  staleError31();
++  img.dispatchEvent('load');
++  img.dispatchEvent('error');
++  assert.equal(run('mediaState'), 'idle');
++  assert.equal(run('currentMediaId'), 0);
++  assert.equal(run('currentMediaDigest'), '');
++  assertPreviewHidden(img, 'stale events ignored after removeMedia');
++
++  const saveNoMedia = run('saveDraft()');
++  assert.equal(requests.length, 1);
++  assert.equal(requests[0].url, '/api/drafts');
++  assert.equal(requests[0].body.draft_id, 31);
++  assert.equal(requests[0].body.expected_revision, 1);
++  assert.equal(requests[0].body.media_asset_id, 0);
++  reply(requests[0], { ok: true, draft_id: 31, revision: 2 });
++  await saveNoMedia;
++  assert.equal(run('isDirty'), false);
++  assert.equal(run('currentSavedRevision'), 2);
++  assert.equal(run('currentMediaId'), 0);
++
++  // 2. Stale load/error events after retry & replacement upload
++  const up1 = choose('first.png');
++  await advance();
++  reply(requests[1], { ok: true, media_asset_id: 101, media_digest: dC, width: 2, height: 2 });
++  await up1;
++  const staleLoadC = img.onload;
++  const staleErrorC = img.onerror;
++
++  run('retryMediaPreview()');
++  img.naturalWidth = 2;
++  img.naturalHeight = 2;
++  staleLoadC();
++  staleErrorC();
++  assert.equal(run('mediaState'), 'pending');
++  assert.equal(img.classList.contains('hidden'), true);
++
++  const staleRetryLoadC = img.onload;
++  const staleRetryErrorC = img.onerror;
++  const up2 = choose('second.png');
++  await advance();
++  img.naturalWidth = 2;
++  img.naturalHeight = 2;
++  staleLoadC();
++  staleErrorC();
++  staleRetryLoadC();
++  staleRetryErrorC();
++  assert.equal(run('mediaState'), 'pending');
++  assert.equal(run('currentMediaId'), 0);
++
++  reply(requests[2], { ok: true, media_asset_id: 102, media_digest: dD, width: 2, height: 2 });
++  await up2;
++  assert.equal(run('mediaState'), 'pending');
++  assert.equal(run('currentMediaId'), 102);
++  assert.equal(run('currentMediaDigest'), dD);
++  img.naturalWidth = 2;
++  img.naturalHeight = 2;
++  staleLoadC();
++  staleErrorC();
++  staleRetryLoadC();
++  staleRetryErrorC();
++  assert.equal(run('mediaState'), 'pending');
++  assert.equal(img.classList.contains('hidden'), true);
++  assert.equal(img.getAttribute('src'), `/api/media/${dD}`);
++
++  completeMediaLoad(img, 2, 2);
++  assert.equal(run('mediaState'), 'ready');
++  staleErrorC();
++  staleRetryErrorC();
++  assert.equal(run('mediaState'), 'ready');
++  assertPreviewVisible(img, dD, 'stale error ignored on ready replacement');
++
++  // 3. Stale load/error events after newBlankDraft()
++  const staleLoadD = img.onload;
++  const staleErrorD = img.onerror;
++  run('newBlankDraft()');
++  assert.equal(run('mediaState'), 'idle');
++  img.naturalWidth = 2;
++  img.naturalHeight = 2;
++  staleLoadD();
++  staleErrorD();
++  img.dispatchEvent('load');
++  img.dispatchEvent('error');
++  assert.equal(run('mediaState'), 'idle');
++  assert.equal(run('currentMediaId'), 0);
++  assert.equal(run('currentMediaDigest'), '');
++  assertPreviewHidden(img, 'stale events ignored after newBlankDraft');
++
++  // 4. Stale load/error events after reopenDraft()
++  get('draftSelect').value = '31';
++  run('reopenDraft()');
++  const reopenLoad31 = img.onload;
++  const reopenError31 = img.onerror;
++
++  get('draftSelect').value = '32';
++  run('reopenDraft()');
++  assert.equal(run('mediaState'), 'pending');
++  assert.equal(run('currentDraftId'), 32);
++  assert.equal(run('currentMediaId'), 89);
++  assert.equal(run('currentMediaDigest'), dB);
++  img.naturalWidth = 2;
++  img.naturalHeight = 2;
++  reopenLoad31();
++  reopenError31();
++  assert.equal(run('mediaState'), 'pending');
++  assert.equal(img.classList.contains('hidden'), true);
++  assert.equal(img.getAttribute('src'), `/api/media/${dB}`);
++
++  const reopenLoad32First = img.onload;
++  const reopenError32First = img.onerror;
++  run('reopenDraft()');
++  img.naturalWidth = 2;
++  img.naturalHeight = 2;
++  reopenLoad32First();
++  reopenError32First();
++  assert.equal(run('mediaState'), 'pending');
++  assert.equal(img.classList.contains('hidden'), true);
++
++  const reopenLoad32Second = img.onload;
++  const reopenError32Second = img.onerror;
++  get('draftSelect').value = '33';
++  run('reopenDraft()');
++  img.naturalWidth = 2;
++  img.naturalHeight = 2;
++  reopenLoad32Second();
++  reopenError32Second();
++  assert.equal(run('mediaState'), 'idle');
++  assertPreviewHidden(img, 'stale events ignored after reopenDraft to empty media');
++
++  // 5. Stale load/error events after doLogout()
++  get('draftSelect').value = '32';
++  run('reopenDraft()');
++  const loadBeforeLogout = img.onload;
++  const errorBeforeLogout = img.onerror;
++  completeMediaLoad(img, 2, 2);
++  assert.equal(run('mediaState'), 'ready');
++
++  const logout = run('doLogout()');
++  assert.equal(requests.length, 4);
++  assert.equal(requests[3].url, '/api/auth/logout');
++  reply(requests[3], { ok: true });
++  await logout;
++  assert.equal(get('studio').className, 'hidden');
++  assert.equal(run('mediaState'), 'idle');
++  img.naturalWidth = 2;
++  img.naturalHeight = 2;
++  loadBeforeLogout();
++  errorBeforeLogout();
++  img.dispatchEvent('load');
++  img.dispatchEvent('error');
++  assert.equal(run('mediaState'), 'idle');
++  assert.equal(run('currentMediaId'), 0);
++  assert.equal(run('currentMediaDigest'), '');
++  assertPreviewHidden(img, 'stale events ignored after doLogout');
++
++  // 6. Stale load/error events after handleUnauthorized({ status: 401 })
++  get('studio').className = '';
++  run('newBlankDraft()');
++  get('origin').value = 'CEO_ORIGINAL';
++  get('rights').value = 'CEO_OWNED';
++  get('origText').value = 'SYNTHETIC_TEXT';
++  const up401 = choose('session-expired.png');
++  await advance();
++  reply(requests[4], { ok: true, media_asset_id: 103, media_digest: dE, width: 2, height: 2 });
++  await up401;
++  assert.equal(run('mediaState'), 'pending');
++  const loadBefore401 = img.onload;
++  const errorBefore401 = img.onerror;
++
++  assert.equal(run('handleUnauthorized({ status: 401 })'), true);
++  assert.equal(get('studio').className, 'hidden');
++  assert.equal(run('mediaState'), 'idle');
++  img.naturalWidth = 2;
++  img.naturalHeight = 2;
++  loadBefore401();
++  errorBefore401();
++  img.dispatchEvent('load');
++  img.dispatchEvent('error');
++  assert.equal(run('mediaState'), 'idle');
++  assert.equal(run('currentMediaId'), 0);
++  assert.equal(run('currentMediaDigest'), '');
++  assertPreviewHidden(img, 'stale events ignored after handleUnauthorized(401)');
++
++  get('studio').className = '';
++  run('newBlankDraft()');
++  get('origin').value = 'CEO_ORIGINAL';
++  get('rights').value = 'CEO_OWNED';
++  get('origText').value = 'SYNTHETIC_TEXT';
++  const upFresh = choose('fresh-session.png');
++  await advance();
++  reply(requests[5], { ok: true, media_asset_id: 104, media_digest: dA, width: 2, height: 2 });
++  await upFresh;
++  assert.equal(run('mediaState'), 'pending');
++  img.naturalWidth = 2;
++  img.naturalHeight = 2;
++  loadBefore401();
++  errorBefore401();
++  loadBeforeLogout();
++  errorBeforeLogout();
++  assert.equal(run('mediaState'), 'pending');
++  assert.equal(img.classList.contains('hidden'), true);
++  assert.equal(img.getAttribute('src'), `/api/media/${dA}`);
++  completeMediaLoad(img, 2, 2);
++  assert.equal(run('mediaState'), 'ready');
++  assertPreviewVisible(img, dA, 'fresh session upload succeeds after stale 401/logout events');
++}
++
+ (async () => {
+   let failures = 0;
+   for (const test of [
+@@ -809,6 +1343,8 @@ async function mediaPreviewStateTransitions() {
+     logoutAndStaleApproval,
+     cssThumbHiddenDisplay,
+     mediaPreviewStateTransitions,
++    rfRecC2001PreviewErrorBlocksAndRetryRecovers,
++    rfRecC2001ReopenErrorRemoveAndStaleEvents,
+   ]) {
+     try {
+       await test();
+diff --git "a/d:\\project\\NEXUS-Shared-Context\\temp\\relayforge\\RF-PRODUCT-RECOVERY-001\\cycle-02\\source/test_recovery.py" "b/d:\\project\\NEXUS-Shared-Context\\temp\\relayforge\\RF-PRODUCT-RECOVERY-001\\cycle-03\\source/test_recovery.py"
+index 2fb7524..9d24185 100644
+--- "a/d:\\project\\NEXUS-Shared-Context\\temp\\relayforge\\RF-PRODUCT-RECOVERY-001\\cycle-02\\source/test_recovery.py"
++++ "b/d:\\project\\NEXUS-Shared-Context\\temp\\relayforge\\RF-PRODUCT-RECOVERY-001\\cycle-03\\source/test_recovery.py"
+@@ -676,3 +676,110 @@ class TestRecovery(unittest.TestCase):
+             or re.search(r"addEventListener\(\s*['\"]error['\"]", script_text)
+         )
+         self.assertTrue(has_error_handler, "index.html must attach an onerror handler for mediaPreview")
++
++    def test_rf_rec_c2_001_preview_error_blocking_and_retry_contract(self):
++        init_and_migrate(self.db)
++        state = AppState(self.db, "MOCK", setup_token="synthetic-c2-token")
++        server = HTTPServer((HOST, 0), make_handler(state))
++        port = server.server_port
++        thread = threading.Thread(target=server.serve_forever, daemon=True)
++        thread.start()
++
++        def stop_server():
++            server.shutdown()
++            server.server_close()
++            thread.join(8)
++
++        self.addCleanup(stop_server)
++
++        headers = {"Host": f"{HOST}:{PORT}", "Origin": f"http://{HOST}:{PORT}"}
++        with closing(HTTPConnection(HOST, port, timeout=5)) as client:
++            client.request("GET", "/", None, headers)
++            response = client.getresponse()
++            raw_root = response.read()
++        self.assertEqual(response.status, 200)
++        html_text = (ROOT / "index.html").read_text(encoding="utf-8")
++        self.assertEqual(raw_root.decode("utf-8"), html_text)
++
++        retry_match = re.search(r"<button\b[^>]*\bid\s*=\s*['\"]retryMediaBtn['\"][^>]*>", html_text, re.IGNORECASE)
++        self.assertIsNotNone(retry_match, "index.html must serve #retryMediaBtn")
++        retry_tag = retry_match.group(0)
++        retry_cls = re.search(r"\bclass\s*=\s*['\"]([^'\"]*)['\"]", retry_tag, re.IGNORECASE)
++        self.assertIsNotNone(retry_cls)
++        self.assertIn("hidden", set(retry_cls.group(1).split()))
++        self.assertRegex(retry_tag, r"\bonclick\s*=\s*['\"]retryMediaPreview\(\)['\"]")
++
++        img_match = re.search(r"<img\b[^>]*\bid\s*=\s*['\"]mediaPreview['\"][^>]*>", html_text, re.IGNORECASE)
++        self.assertIsNotNone(img_match)
++        img_tag = img_match.group(0)
++        self.assertRegex(img_tag, r"\bonload\s*=\s*['\"]handleMediaPreviewLoad\(\)['\"]")
++        self.assertRegex(img_tag, r"\bonerror\s*=\s*['\"]handleMediaPreviewError\(\)['\"]")
++
++        style_text = html_text.split("<style>", 1)[1].split("</style>", 1)[0]
++        self.assertEqual(
++            self._resolve_css_display(style_text, "button", "retryMediaBtn", {"secondary", "hidden"}, {"class": "secondary hidden"}),
++            "none",
++        )
++        self.assertNotEqual(
++            self._resolve_css_display(style_text, "button", "retryMediaBtn", {"secondary"}, {"class": "secondary"}),
++            "none",
++        )
++
++        script_text = html_text.split("<script>", 1)[1].split("</script>", 1)[0]
++        for symbol in (
++            "function mediaUnresolved(",
++            "function handleMediaPreviewLoad(",
++            "function handleMediaPreviewError(",
++            "function showMediaThumb(",
++            "function retryMediaPreview(",
++        ):
++            self.assertIn(symbol, script_text)
++
++        load_fn = script_text.split("function handleMediaPreviewLoad(", 1)[1].split("function handleMediaPreviewError(", 1)[0]
++        self.assertIn("mediaState = 'ready'", load_fn)
++        self.assertIn("naturalWidth", load_fn)
++        self.assertIn("naturalHeight", load_fn)
++        self.assertIn("handleMediaPreviewError(", load_fn)
++
++        err_fn = script_text.split("function handleMediaPreviewError(", 1)[1].split("function showMediaThumb(", 1)[0]
++        self.assertIn("mediaState = 'error'", err_fn)
++        self.assertIn("clearMediaPreview()", err_fn)
++        self.assertIn("currentPreview = null", err_fn)
++        self.assertIn("currentApprovalId = null", err_fn)
++        self.assertIn("updateUiButtons()", err_fn)
++        self.assertNotIn("currentMediaId =", err_fn)
++        self.assertNotIn("currentMediaDigest =", err_fn)
++
++        show_fn = script_text.split("function showMediaThumb(", 1)[1].split("function retryMediaPreview(", 1)[0]
++        self.assertIn("mediaState = 'pending'", show_fn)
++        self.assertNotIn("mediaState = 'ready'", show_fn)
++        self.assertIn("handleMediaPreviewLoad(", show_fn)
++        self.assertIn("handleMediaPreviewError(", show_fn)
++        self.assertIn("?retry=", show_fn)
++
++        retry_fn = script_text.split("function retryMediaPreview(", 1)[1].split("function handleUnauthorized(", 1)[0]
++        self.assertIn("showMediaThumb(currentMediaDigest, true)", retry_fn)
++
++        ui_fn = script_text.split("function updateUiButtons(", 1)[1].split("function invalidateLocalState(", 1)[0]
++        self.assertIn("retryMediaBtn", ui_fn)
++        self.assertIn("mediaState === 'error' && Boolean(currentMediaDigest)", ui_fn)
++        for btn_id in ("saveBtn", "previewBtn", "approveBtn", "publishBtn"):
++            self.assertRegex(ui_fn, rf"getElementById\('{btn_id}'\)\.disabled\s*=\s*[^;\n]*(?:mediaUnresolved\(\)|unavailable)")
++
++        save_fn = script_text.split("async function saveDraft()", 1)[1].split("async function genPreview()", 1)[0]
++        preview_fn = script_text.split("async function genPreview()", 1)[1].split("async function approvePreview()", 1)[0]
++        approve_fn = script_text.split("async function approvePreview()", 1)[1].split("async function revokeCurrentApproval()", 1)[0]
++        publish_fn = script_text.split("async function publishSnapshot()", 1)[1].split("checkAuth()", 1)[0]
++        for name, body in (
++            ("saveDraft", save_fn),
++            ("genPreview", preview_fn),
++            ("approvePreview", approve_fn),
++            ("publishSnapshot", publish_fn),
++        ):
++            fetch_idx = body.find("await fetch(")
++            self.assertGreater(fetch_idx, 0, f"{name} must invoke fetch")
++            pre_fetch = body[:fetch_idx]
++            post_fetch = body[fetch_idx:]
++            self.assertIn("mediaUnresolved()", pre_fetch, f"{name} must guard with mediaUnresolved() before fetch")
++            self.assertIn("mediaUnresolved()", post_fetch, f"{name} must re-check mediaUnresolved() after fetch")
++

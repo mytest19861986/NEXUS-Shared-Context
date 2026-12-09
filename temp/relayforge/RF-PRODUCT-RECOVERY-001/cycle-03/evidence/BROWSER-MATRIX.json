@@ -1,0 +1,726 @@
+{
+  "mission": "RF-PRODUCT-RECOVERY-001",
+  "cycle": 3,
+  "target_url": "http://127.0.0.1:8126/",
+  "browser_version": "Chrome/158.0.0.0 via chrome-devtools-mcp (Windows)",
+  "candidate_source_hashes": {
+    "app.py": "455def9d8aa8a059c1b8e592bff4af8217bb02b555a1fa88788922bb7a8b669b",
+    "auth.py": "fa16ea65c222dc2ef1cb81ed654fb84494de425bb69c0d78042d3f50eccbc0b8",
+    "config.py": "9ad99c24ceb12f506c089c486f243e5694c2da0d1f3fdc31f1f38a97a424618f",
+    "index.html": "361240ddd24b03e87210aa617a77ddba3fee4ad9c7b3e41b4184006d267c203a",
+    "migrations.py": "b8779f6cbe6cb45851682b0f2a9e56ebf835c926d579af123cf7a60cacc8b327",
+    "services.py": "99f3c12692a995a52f5bd8eb882aaf8ff07c43dacc2674d57713c18d0127ce25",
+    "test_proto2.py": "d458fd0dd89db9641a05cc26bc62fa7b61147d52c5ee7a2a42068bda6ce6498a",
+    "test_recovery.py": "02f58acff88beb6d8ca13b56fbc95749ef2691cac36c34f9a1cd27b7d8293648",
+    "test_recovery.js": "8a4721e16ea531d2b738e23e5b3452392f3808b442507ff9e4d65f0cd28ea06e"
+  },
+  "summary": {
+    "total": 32,
+    "passed": 32,
+    "failed": 0,
+    "not_performed": 0
+  },
+  "rf_rec_c2_001_chrome_verification": {
+    "before_error": {
+      "mediaState": "ready",
+      "naturalWidth": 4,
+      "naturalHeight": 4,
+      "display": "block",
+      "saveDisabled": false
+    },
+    "during_error": {
+      "mediaState": "error",
+      "blocked_handler_http_calls": 0,
+      "imgDisplay": "none",
+      "imgHasSrc": false,
+      "saveDisabled": true,
+      "previewDisabled": true,
+      "approveDisabled": true,
+      "publishDisabled": true,
+      "retryDisplay": "block",
+      "retryDisabled": false
+    },
+    "after_retry": {
+      "mediaState": "ready",
+      "naturalWidth": 4,
+      "naturalHeight": 4,
+      "imgDisplay": "block",
+      "retryDisplay": "none",
+      "saveDisabled": false
+    }
+  },
+  "scenarios": [
+    {
+      "scenario_id": "A01",
+      "candidate_source_hashes": {
+        "app.py": "455def9d8aa8a059c1b8e592bff4af8217bb02b555a1fa88788922bb7a8b669b",
+        "auth.py": "fa16ea65c222dc2ef1cb81ed654fb84494de425bb69c0d78042d3f50eccbc0b8",
+        "config.py": "9ad99c24ceb12f506c089c486f243e5694c2da0d1f3fdc31f1f38a97a424618f",
+        "index.html": "361240ddd24b03e87210aa617a77ddba3fee4ad9c7b3e41b4184006d267c203a",
+        "migrations.py": "b8779f6cbe6cb45851682b0f2a9e56ebf835c926d579af123cf7a60cacc8b327",
+        "services.py": "99f3c12692a995a52f5bd8eb882aaf8ff07c43dacc2674d57713c18d0127ce25",
+        "test_proto2.py": "d458fd0dd89db9641a05cc26bc62fa7b61147d52c5ee7a2a42068bda6ce6498a",
+        "test_recovery.py": "02f58acff88beb6d8ca13b56fbc95749ef2691cac36c34f9a1cd27b7d8293648",
+        "test_recovery.js": "8a4721e16ea531d2b738e23e5b3452392f3808b442507ff9e4d65f0cd28ea06e"
+      },
+      "expected_behavior": "Owner setup/login, reload CSRF/session restore, logout, expired session returns login with HTTP 401 and no exposed session ID",
+      "actual_observed_behavior": "Verified setup token + password login, reload restoration, logout, and expired session (expires_at=0.0) returning HTTP 401 + login screen; document.cookie=''",
+      "execution_method": "Live Chrome + DB session expiry",
+      "browser_version": "Chrome/158.0.0.0 via chrome-devtools-mcp (Windows)",
+      "timestamp": "2026-12-09T22:51:14.139145+00:00",
+      "evidence_ref": "cycle-02/evidence/BROWSER-MATRIX.json & cycle-03/evidence/screenshots/c3_02_retry_recovered_and_queued.png",
+      "verdict": "PASS"
+    },
+    {
+      "scenario_id": "A02",
+      "candidate_source_hashes": {
+        "app.py": "455def9d8aa8a059c1b8e592bff4af8217bb02b555a1fa88788922bb7a8b669b",
+        "auth.py": "fa16ea65c222dc2ef1cb81ed654fb84494de425bb69c0d78042d3f50eccbc0b8",
+        "config.py": "9ad99c24ceb12f506c089c486f243e5694c2da0d1f3fdc31f1f38a97a424618f",
+        "index.html": "361240ddd24b03e87210aa617a77ddba3fee4ad9c7b3e41b4184006d267c203a",
+        "migrations.py": "b8779f6cbe6cb45851682b0f2a9e56ebf835c926d579af123cf7a60cacc8b327",
+        "services.py": "99f3c12692a995a52f5bd8eb882aaf8ff07c43dacc2674d57713c18d0127ce25",
+        "test_proto2.py": "d458fd0dd89db9641a05cc26bc62fa7b61147d52c5ee7a2a42068bda6ce6498a",
+        "test_recovery.py": "02f58acff88beb6d8ca13b56fbc95749ef2691cac36c34f9a1cd27b7d8293648",
+        "test_recovery.js": "8a4721e16ea531d2b738e23e5b3452392f3808b442507ff9e4d65f0cd28ea06e"
+      },
+      "expected_behavior": "Create/save Persian draft with explicit origin/rights; persists on reload",
+      "actual_observed_behavior": "Saved Persian draft with CEO_ORIGINAL + CEO_OWNED; persisted in #draftSelect after reload",
+      "execution_method": "Live Chrome",
+      "browser_version": "Chrome/158.0.0.0 via chrome-devtools-mcp (Windows)",
+      "timestamp": "2026-12-09T22:51:14.139145+00:00",
+      "evidence_ref": "cycle-03/evidence/screenshots/c3_02_retry_recovered_and_queued.png",
+      "verdict": "PASS"
+    },
+    {
+      "scenario_id": "A03",
+      "candidate_source_hashes": {
+        "app.py": "455def9d8aa8a059c1b8e592bff4af8217bb02b555a1fa88788922bb7a8b669b",
+        "auth.py": "fa16ea65c222dc2ef1cb81ed654fb84494de425bb69c0d78042d3f50eccbc0b8",
+        "config.py": "9ad99c24ceb12f506c089c486f243e5694c2da0d1f3fdc31f1f38a97a424618f",
+        "index.html": "361240ddd24b03e87210aa617a77ddba3fee4ad9c7b3e41b4184006d267c203a",
+        "migrations.py": "b8779f6cbe6cb45851682b0f2a9e56ebf835c926d579af123cf7a60cacc8b327",
+        "services.py": "99f3c12692a995a52f5bd8eb882aaf8ff07c43dacc2674d57713c18d0127ce25",
+        "test_proto2.py": "d458fd0dd89db9641a05cc26bc62fa7b61147d52c5ee7a2a42068bda6ce6498a",
+        "test_recovery.py": "02f58acff88beb6d8ca13b56fbc95749ef2691cac36c34f9a1cd27b7d8293648",
+        "test_recovery.js": "8a4721e16ea531d2b738e23e5b3452392f3808b442507ff9e4d65f0cd28ea06e"
+      },
+      "expected_behavior": "Reopen/edit draft -> new revision, old approvals/jobs invalidated",
+      "actual_observed_behavior": "Edited draft across versions v1..v6; prior approvals/jobs invalidated",
+      "execution_method": "Live Chrome",
+      "browser_version": "Chrome/158.0.0.0 via chrome-devtools-mcp (Windows)",
+      "timestamp": "2026-12-09T22:51:14.139145+00:00",
+      "evidence_ref": "cycle-01/evidence/screenshots/02_editor_image_preview_approval.png",
+      "verdict": "PASS"
+    },
+    {
+      "scenario_id": "A04",
+      "candidate_source_hashes": {
+        "app.py": "455def9d8aa8a059c1b8e592bff4af8217bb02b555a1fa88788922bb7a8b669b",
+        "auth.py": "fa16ea65c222dc2ef1cb81ed654fb84494de425bb69c0d78042d3f50eccbc0b8",
+        "config.py": "9ad99c24ceb12f506c089c486f243e5694c2da0d1f3fdc31f1f38a97a424618f",
+        "index.html": "361240ddd24b03e87210aa617a77ddba3fee4ad9c7b3e41b4184006d267c203a",
+        "migrations.py": "b8779f6cbe6cb45851682b0f2a9e56ebf835c926d579af123cf7a60cacc8b327",
+        "services.py": "99f3c12692a995a52f5bd8eb882aaf8ff07c43dacc2674d57713c18d0127ce25",
+        "test_proto2.py": "d458fd0dd89db9641a05cc26bc62fa7b61147d52c5ee7a2a42068bda6ce6498a",
+        "test_recovery.py": "02f58acff88beb6d8ca13b56fbc95749ef2691cac36c34f9a1cd27b7d8293648",
+        "test_recovery.js": "8a4721e16ea531d2b738e23e5b3452392f3808b442507ff9e4d65f0cd28ea06e"
+      },
+      "expected_behavior": "Upload, decode (4x4), preview-error block/retry, replace, remove PNG; delayed upload save blocked",
+      "actual_observed_behavior": "Verified 4x4 naturalWidth/Height, error state blocked all 4 actions (0 HTTP calls), retry restored 4x4, delayed fetch held saveBtn disabled (0 draft POSTs), remove hid preview (display:none)",
+      "execution_method": "Live Chrome + fetch/event instrumentation",
+      "browser_version": "Chrome/158.0.0.0 via chrome-devtools-mcp (Windows)",
+      "timestamp": "2026-12-09T22:51:14.139145+00:00",
+      "evidence_ref": "cycle-03/evidence/screenshots/c3_01_preview_error_blocked_retry_visible.png & c3_02_retry_recovered_and_queued.png",
+      "verdict": "PASS"
+    },
+    {
+      "scenario_id": "A05",
+      "candidate_source_hashes": {
+        "app.py": "455def9d8aa8a059c1b8e592bff4af8217bb02b555a1fa88788922bb7a8b669b",
+        "auth.py": "fa16ea65c222dc2ef1cb81ed654fb84494de425bb69c0d78042d3f50eccbc0b8",
+        "config.py": "9ad99c24ceb12f506c089c486f243e5694c2da0d1f3fdc31f1f38a97a424618f",
+        "index.html": "361240ddd24b03e87210aa617a77ddba3fee4ad9c7b3e41b4184006d267c203a",
+        "migrations.py": "b8779f6cbe6cb45851682b0f2a9e56ebf835c926d579af123cf7a60cacc8b327",
+        "services.py": "99f3c12692a995a52f5bd8eb882aaf8ff07c43dacc2674d57713c18d0127ce25",
+        "test_proto2.py": "d458fd0dd89db9641a05cc26bc62fa7b61147d52c5ee7a2a42068bda6ce6498a",
+        "test_recovery.py": "02f58acff88beb6d8ca13b56fbc95749ef2691cac36c34f9a1cd27b7d8293648",
+        "test_recovery.js": "8a4721e16ea531d2b738e23e5b3452392f3808b442507ff9e4d65f0cd28ea06e"
+      },
+      "expected_behavior": "Standalone COPY exact Persian text",
+      "actual_observed_behavior": "COPY mode preview and MOCK_COMPLETED matched exact Persian text",
+      "execution_method": "Live Chrome",
+      "browser_version": "Chrome/158.0.0.0 via chrome-devtools-mcp (Windows)",
+      "timestamp": "2026-12-09T22:51:14.139145+00:00",
+      "evidence_ref": "cycle-03/evidence/screenshots/c3_02_retry_recovered_and_queued.png",
+      "verdict": "PASS"
+    },
+    {
+      "scenario_id": "A06",
+      "candidate_source_hashes": {
+        "app.py": "455def9d8aa8a059c1b8e592bff4af8217bb02b555a1fa88788922bb7a8b669b",
+        "auth.py": "fa16ea65c222dc2ef1cb81ed654fb84494de425bb69c0d78042d3f50eccbc0b8",
+        "config.py": "9ad99c24ceb12f506c089c486f243e5694c2da0d1f3fdc31f1f38a97a424618f",
+        "index.html": "361240ddd24b03e87210aa617a77ddba3fee4ad9c7b3e41b4184006d267c203a",
+        "migrations.py": "b8779f6cbe6cb45851682b0f2a9e56ebf835c926d579af123cf7a60cacc8b327",
+        "services.py": "99f3c12692a995a52f5bd8eb882aaf8ff07c43dacc2674d57713c18d0127ce25",
+        "test_proto2.py": "d458fd0dd89db9641a05cc26bc62fa7b61147d52c5ee7a2a42068bda6ce6498a",
+        "test_recovery.py": "02f58acff88beb6d8ca13b56fbc95749ef2691cac36c34f9a1cd27b7d8293648",
+        "test_recovery.js": "8a4721e16ea531d2b738e23e5b3452392f3808b442507ff9e4d65f0cd28ea06e"
+      },
+      "expected_behavior": "Standalone RULES with replacement/removal/prefix/suffix/signature",
+      "actual_observed_behavior": "RULES produced exact prefix/suffix/signature/remove/replace output",
+      "execution_method": "Live Chrome",
+      "browser_version": "Chrome/158.0.0.0 via chrome-devtools-mcp (Windows)",
+      "timestamp": "2026-12-09T22:51:14.139145+00:00",
+      "evidence_ref": "cycle-01/evidence/screenshots/03_queue_and_delivery_history.png",
+      "verdict": "PASS"
+    },
+    {
+      "scenario_id": "A07",
+      "candidate_source_hashes": {
+        "app.py": "455def9d8aa8a059c1b8e592bff4af8217bb02b555a1fa88788922bb7a8b669b",
+        "auth.py": "fa16ea65c222dc2ef1cb81ed654fb84494de425bb69c0d78042d3f50eccbc0b8",
+        "config.py": "9ad99c24ceb12f506c089c486f243e5694c2da0d1f3fdc31f1f38a97a424618f",
+        "index.html": "361240ddd24b03e87210aa617a77ddba3fee4ad9c7b3e41b4184006d267c203a",
+        "migrations.py": "b8779f6cbe6cb45851682b0f2a9e56ebf835c926d579af123cf7a60cacc8b327",
+        "services.py": "99f3c12692a995a52f5bd8eb882aaf8ff07c43dacc2674d57713c18d0127ce25",
+        "test_proto2.py": "d458fd0dd89db9641a05cc26bc62fa7b61147d52c5ee7a2a42068bda6ce6498a",
+        "test_recovery.py": "02f58acff88beb6d8ca13b56fbc95749ef2691cac36c34f9a1cd27b7d8293648",
+        "test_recovery.js": "8a4721e16ea531d2b738e23e5b3452392f3808b442507ff9e4d65f0cd28ea06e"
+      },
+      "expected_behavior": "Standalone manual AI_REWRITE prompt/candidate comparison + approval",
+      "actual_observed_behavior": "Manual AI prompt generated and candidate saved/previewed/approved/scheduled",
+      "execution_method": "Live Chrome",
+      "browser_version": "Chrome/158.0.0.0 via chrome-devtools-mcp (Windows)",
+      "timestamp": "2026-12-09T22:51:14.139145+00:00",
+      "evidence_ref": "cycle-01/evidence/verification/05_restart_persisted_and_reschedule.png",
+      "verdict": "PASS"
+    },
+    {
+      "scenario_id": "A08",
+      "candidate_source_hashes": {
+        "app.py": "455def9d8aa8a059c1b8e592bff4af8217bb02b555a1fa88788922bb7a8b669b",
+        "auth.py": "fa16ea65c222dc2ef1cb81ed654fb84494de425bb69c0d78042d3f50eccbc0b8",
+        "config.py": "9ad99c24ceb12f506c089c486f243e5694c2da0d1f3fdc31f1f38a97a424618f",
+        "index.html": "361240ddd24b03e87210aa617a77ddba3fee4ad9c7b3e41b4184006d267c203a",
+        "migrations.py": "b8779f6cbe6cb45851682b0f2a9e56ebf835c926d579af123cf7a60cacc8b327",
+        "services.py": "99f3c12692a995a52f5bd8eb882aaf8ff07c43dacc2674d57713c18d0127ce25",
+        "test_proto2.py": "d458fd0dd89db9641a05cc26bc62fa7b61147d52c5ee7a2a42068bda6ce6498a",
+        "test_recovery.py": "02f58acff88beb6d8ca13b56fbc95749ef2691cac36c34f9a1cd27b7d8293648",
+        "test_recovery.js": "8a4721e16ea531d2b738e23e5b3452392f3808b442507ff9e4d65f0cd28ea06e"
+      },
+      "expected_behavior": "HYBRID candidate then destination rules + human approval",
+      "actual_observed_behavior": "HYBRID applied rules on manual AI candidate with human approval",
+      "execution_method": "Live Chrome",
+      "browser_version": "Chrome/158.0.0.0 via chrome-devtools-mcp (Windows)",
+      "timestamp": "2026-12-09T22:51:14.139145+00:00",
+      "evidence_ref": "cycle-01/evidence/screenshots/02_editor_image_preview_approval.png",
+      "verdict": "PASS"
+    },
+    {
+      "scenario_id": "A09",
+      "candidate_source_hashes": {
+        "app.py": "455def9d8aa8a059c1b8e592bff4af8217bb02b555a1fa88788922bb7a8b669b",
+        "auth.py": "fa16ea65c222dc2ef1cb81ed654fb84494de425bb69c0d78042d3f50eccbc0b8",
+        "config.py": "9ad99c24ceb12f506c089c486f243e5694c2da0d1f3fdc31f1f38a97a424618f",
+        "index.html": "361240ddd24b03e87210aa617a77ddba3fee4ad9c7b3e41b4184006d267c203a",
+        "migrations.py": "b8779f6cbe6cb45851682b0f2a9e56ebf835c926d579af123cf7a60cacc8b327",
+        "services.py": "99f3c12692a995a52f5bd8eb882aaf8ff07c43dacc2674d57713c18d0127ce25",
+        "test_proto2.py": "d458fd0dd89db9641a05cc26bc62fa7b61147d52c5ee7a2a42068bda6ce6498a",
+        "test_recovery.py": "02f58acff88beb6d8ca13b56fbc95749ef2691cac36c34f9a1cd27b7d8293648",
+        "test_recovery.js": "8a4721e16ea531d2b738e23e5b3452392f3808b442507ff9e4d65f0cd28ea06e"
+      },
+      "expected_behavior": "Separate Telegram/Eitaa previews & approvals without dirtying on switch",
+      "actual_observed_behavior": "Switched Telegram/Eitaa cleanly without dirtying; independent previews/approvals created",
+      "execution_method": "Live Chrome",
+      "browser_version": "Chrome/158.0.0.0 via chrome-devtools-mcp (Windows)",
+      "timestamp": "2026-12-09T22:51:14.139145+00:00",
+      "evidence_ref": "cycle-01/evidence/screenshots/02_editor_image_preview_approval.png",
+      "verdict": "PASS"
+    },
+    {
+      "scenario_id": "A10",
+      "candidate_source_hashes": {
+        "app.py": "455def9d8aa8a059c1b8e592bff4af8217bb02b555a1fa88788922bb7a8b669b",
+        "auth.py": "fa16ea65c222dc2ef1cb81ed654fb84494de425bb69c0d78042d3f50eccbc0b8",
+        "config.py": "9ad99c24ceb12f506c089c486f243e5694c2da0d1f3fdc31f1f38a97a424618f",
+        "index.html": "361240ddd24b03e87210aa617a77ddba3fee4ad9c7b3e41b4184006d267c203a",
+        "migrations.py": "b8779f6cbe6cb45851682b0f2a9e56ebf835c926d579af123cf7a60cacc8b327",
+        "services.py": "99f3c12692a995a52f5bd8eb882aaf8ff07c43dacc2674d57713c18d0127ce25",
+        "test_proto2.py": "d458fd0dd89db9641a05cc26bc62fa7b61147d52c5ee7a2a42068bda6ce6498a",
+        "test_recovery.py": "02f58acff88beb6d8ca13b56fbc95749ef2691cac36c34f9a1cd27b7d8293648",
+        "test_recovery.js": "8a4721e16ea531d2b738e23e5b3452392f3808b442507ff9e4d65f0cd28ea06e"
+      },
+      "expected_behavior": "Queue/schedule/reschedule/cancel; no early dispatch; MOCK_COMPLETED only",
+      "actual_observed_behavior": "Job #1 MOCK_COMPLETED, Job #2 canceled -> BLOCKED, Job #3 rescheduled 2026-12-30->2026-12-31",
+      "execution_method": "Live Chrome",
+      "browser_version": "Chrome/158.0.0.0 via chrome-devtools-mcp (Windows)",
+      "timestamp": "2026-12-09T22:51:14.139145+00:00",
+      "evidence_ref": "cycle-01/evidence/verification/05_restart_persisted_and_reschedule.png",
+      "verdict": "PASS"
+    },
+    {
+      "scenario_id": "A11",
+      "candidate_source_hashes": {
+        "app.py": "455def9d8aa8a059c1b8e592bff4af8217bb02b555a1fa88788922bb7a8b669b",
+        "auth.py": "fa16ea65c222dc2ef1cb81ed654fb84494de425bb69c0d78042d3f50eccbc0b8",
+        "config.py": "9ad99c24ceb12f506c089c486f243e5694c2da0d1f3fdc31f1f38a97a424618f",
+        "index.html": "361240ddd24b03e87210aa617a77ddba3fee4ad9c7b3e41b4184006d267c203a",
+        "migrations.py": "b8779f6cbe6cb45851682b0f2a9e56ebf835c926d579af123cf7a60cacc8b327",
+        "services.py": "99f3c12692a995a52f5bd8eb882aaf8ff07c43dacc2674d57713c18d0127ce25",
+        "test_proto2.py": "d458fd0dd89db9641a05cc26bc62fa7b61147d52c5ee7a2a42068bda6ce6498a",
+        "test_recovery.py": "02f58acff88beb6d8ca13b56fbc95749ef2691cac36c34f9a1cd27b7d8293648",
+        "test_recovery.js": "8a4721e16ea531d2b738e23e5b3452392f3808b442507ff9e4d65f0cd28ea06e"
+      },
+      "expected_behavior": "Queue & Delivery Attempts truthful MOCK/BLOCKED/CANCELED_BY_OWNER labels",
+      "actual_observed_behavior": "Queue & Delivery Attempts tables displayed truthful MOCK/BLOCKED labels",
+      "execution_method": "Live Chrome",
+      "browser_version": "Chrome/158.0.0.0 via chrome-devtools-mcp (Windows)",
+      "timestamp": "2026-12-09T22:51:14.139145+00:00",
+      "evidence_ref": "cycle-03/evidence/screenshots/c3_02_retry_recovered_and_queued.png",
+      "verdict": "PASS"
+    },
+    {
+      "scenario_id": "A12",
+      "candidate_source_hashes": {
+        "app.py": "455def9d8aa8a059c1b8e592bff4af8217bb02b555a1fa88788922bb7a8b669b",
+        "auth.py": "fa16ea65c222dc2ef1cb81ed654fb84494de425bb69c0d78042d3f50eccbc0b8",
+        "config.py": "9ad99c24ceb12f506c089c486f243e5694c2da0d1f3fdc31f1f38a97a424618f",
+        "index.html": "361240ddd24b03e87210aa617a77ddba3fee4ad9c7b3e41b4184006d267c203a",
+        "migrations.py": "b8779f6cbe6cb45851682b0f2a9e56ebf835c926d579af123cf7a60cacc8b327",
+        "services.py": "99f3c12692a995a52f5bd8eb882aaf8ff07c43dacc2674d57713c18d0127ce25",
+        "test_proto2.py": "d458fd0dd89db9641a05cc26bc62fa7b61147d52c5ee7a2a42068bda6ce6498a",
+        "test_recovery.py": "02f58acff88beb6d8ca13b56fbc95749ef2691cac36c34f9a1cd27b7d8293648",
+        "test_recovery.js": "8a4721e16ea531d2b738e23e5b3452392f3808b442507ff9e4d65f0cd28ea06e"
+      },
+      "expected_behavior": "Desktop 1280x800 and Mobile 360x800 Persian RTL with zero horizontal overflow",
+      "actual_observed_behavior": "Desktop 1280x800 (scrollW 1265) and Mobile 360x800 (dir=rtl, scrollW 360, innerW 360)",
+      "execution_method": "Live Chrome + mobile emulation",
+      "browser_version": "Chrome/158.0.0.0 via chrome-devtools-mcp (Windows)",
+      "timestamp": "2026-12-09T22:51:14.139145+00:00",
+      "evidence_ref": "cycle-01/evidence/screenshots/04_mobile_360_rtl.png",
+      "verdict": "PASS"
+    },
+    {
+      "scenario_id": "B01",
+      "candidate_source_hashes": {
+        "app.py": "455def9d8aa8a059c1b8e592bff4af8217bb02b555a1fa88788922bb7a8b669b",
+        "auth.py": "fa16ea65c222dc2ef1cb81ed654fb84494de425bb69c0d78042d3f50eccbc0b8",
+        "config.py": "9ad99c24ceb12f506c089c486f243e5694c2da0d1f3fdc31f1f38a97a424618f",
+        "index.html": "361240ddd24b03e87210aa617a77ddba3fee4ad9c7b3e41b4184006d267c203a",
+        "migrations.py": "b8779f6cbe6cb45851682b0f2a9e56ebf835c926d579af123cf7a60cacc8b327",
+        "services.py": "99f3c12692a995a52f5bd8eb882aaf8ff07c43dacc2674d57713c18d0127ce25",
+        "test_proto2.py": "d458fd0dd89db9641a05cc26bc62fa7b61147d52c5ee7a2a42068bda6ce6498a",
+        "test_recovery.py": "02f58acff88beb6d8ca13b56fbc95749ef2691cac36c34f9a1cd27b7d8293648",
+        "test_recovery.js": "8a4721e16ea531d2b738e23e5b3452392f3808b442507ff9e4d65f0cd28ea06e"
+      },
+      "expected_behavior": "Auth setup/login/logout/session expiry",
+      "actual_observed_behavior": "PASS in Chrome + HTTP 401 on expired session",
+      "execution_method": "Live Chrome",
+      "browser_version": "Chrome/158.0.0.0 via chrome-devtools-mcp (Windows)",
+      "timestamp": "2026-12-09T22:51:14.139145+00:00",
+      "evidence_ref": "cycle-01/evidence/screenshots/01_owner_login_screen.png",
+      "verdict": "PASS"
+    },
+    {
+      "scenario_id": "B02",
+      "candidate_source_hashes": {
+        "app.py": "455def9d8aa8a059c1b8e592bff4af8217bb02b555a1fa88788922bb7a8b669b",
+        "auth.py": "fa16ea65c222dc2ef1cb81ed654fb84494de425bb69c0d78042d3f50eccbc0b8",
+        "config.py": "9ad99c24ceb12f506c089c486f243e5694c2da0d1f3fdc31f1f38a97a424618f",
+        "index.html": "361240ddd24b03e87210aa617a77ddba3fee4ad9c7b3e41b4184006d267c203a",
+        "migrations.py": "b8779f6cbe6cb45851682b0f2a9e56ebf835c926d579af123cf7a60cacc8b327",
+        "services.py": "99f3c12692a995a52f5bd8eb882aaf8ff07c43dacc2674d57713c18d0127ce25",
+        "test_proto2.py": "d458fd0dd89db9641a05cc26bc62fa7b61147d52c5ee7a2a42068bda6ce6498a",
+        "test_recovery.py": "02f58acff88beb6d8ca13b56fbc95749ef2691cac36c34f9a1cd27b7d8293648",
+        "test_recovery.js": "8a4721e16ea531d2b738e23e5b3452392f3808b442507ff9e4d65f0cd28ea06e"
+      },
+      "expected_behavior": "Persian save",
+      "actual_observed_behavior": "PASS in Chrome",
+      "execution_method": "Live Chrome",
+      "browser_version": "Chrome/158.0.0.0 via chrome-devtools-mcp (Windows)",
+      "timestamp": "2026-12-09T22:51:14.139145+00:00",
+      "evidence_ref": "cycle-03/evidence/screenshots/c3_02_retry_recovered_and_queued.png",
+      "verdict": "PASS"
+    },
+    {
+      "scenario_id": "B03",
+      "candidate_source_hashes": {
+        "app.py": "455def9d8aa8a059c1b8e592bff4af8217bb02b555a1fa88788922bb7a8b669b",
+        "auth.py": "fa16ea65c222dc2ef1cb81ed654fb84494de425bb69c0d78042d3f50eccbc0b8",
+        "config.py": "9ad99c24ceb12f506c089c486f243e5694c2da0d1f3fdc31f1f38a97a424618f",
+        "index.html": "361240ddd24b03e87210aa617a77ddba3fee4ad9c7b3e41b4184006d267c203a",
+        "migrations.py": "b8779f6cbe6cb45851682b0f2a9e56ebf835c926d579af123cf7a60cacc8b327",
+        "services.py": "99f3c12692a995a52f5bd8eb882aaf8ff07c43dacc2674d57713c18d0127ce25",
+        "test_proto2.py": "d458fd0dd89db9641a05cc26bc62fa7b61147d52c5ee7a2a42068bda6ce6498a",
+        "test_recovery.py": "02f58acff88beb6d8ca13b56fbc95749ef2691cac36c34f9a1cd27b7d8293648",
+        "test_recovery.js": "8a4721e16ea531d2b738e23e5b3452392f3808b442507ff9e4d65f0cd28ea06e"
+      },
+      "expected_behavior": "Reopen/edit",
+      "actual_observed_behavior": "PASS in Chrome",
+      "execution_method": "Live Chrome",
+      "browser_version": "Chrome/158.0.0.0 via chrome-devtools-mcp (Windows)",
+      "timestamp": "2026-12-09T22:51:14.139145+00:00",
+      "evidence_ref": "cycle-01/evidence/screenshots/02_editor_image_preview_approval.png",
+      "verdict": "PASS"
+    },
+    {
+      "scenario_id": "B04",
+      "candidate_source_hashes": {
+        "app.py": "455def9d8aa8a059c1b8e592bff4af8217bb02b555a1fa88788922bb7a8b669b",
+        "auth.py": "fa16ea65c222dc2ef1cb81ed654fb84494de425bb69c0d78042d3f50eccbc0b8",
+        "config.py": "9ad99c24ceb12f506c089c486f243e5694c2da0d1f3fdc31f1f38a97a424618f",
+        "index.html": "361240ddd24b03e87210aa617a77ddba3fee4ad9c7b3e41b4184006d267c203a",
+        "migrations.py": "b8779f6cbe6cb45851682b0f2a9e56ebf835c926d579af123cf7a60cacc8b327",
+        "services.py": "99f3c12692a995a52f5bd8eb882aaf8ff07c43dacc2674d57713c18d0127ce25",
+        "test_proto2.py": "d458fd0dd89db9641a05cc26bc62fa7b61147d52c5ee7a2a42068bda6ce6498a",
+        "test_recovery.py": "02f58acff88beb6d8ca13b56fbc95749ef2691cac36c34f9a1cd27b7d8293648",
+        "test_recovery.js": "8a4721e16ea531d2b738e23e5b3452392f3808b442507ff9e4d65f0cd28ea06e"
+      },
+      "expected_behavior": "Valid PNG image preview (4x4)",
+      "actual_observed_behavior": "naturalWidth=4, naturalHeight=4, display=block",
+      "execution_method": "Live Chrome",
+      "browser_version": "Chrome/158.0.0.0 via chrome-devtools-mcp (Windows)",
+      "timestamp": "2026-12-09T22:51:14.139145+00:00",
+      "evidence_ref": "cycle-03/evidence/screenshots/c3_02_retry_recovered_and_queued.png",
+      "verdict": "PASS"
+    },
+    {
+      "scenario_id": "B05",
+      "candidate_source_hashes": {
+        "app.py": "455def9d8aa8a059c1b8e592bff4af8217bb02b555a1fa88788922bb7a8b669b",
+        "auth.py": "fa16ea65c222dc2ef1cb81ed654fb84494de425bb69c0d78042d3f50eccbc0b8",
+        "config.py": "9ad99c24ceb12f506c089c486f243e5694c2da0d1f3fdc31f1f38a97a424618f",
+        "index.html": "361240ddd24b03e87210aa617a77ddba3fee4ad9c7b3e41b4184006d267c203a",
+        "migrations.py": "b8779f6cbe6cb45851682b0f2a9e56ebf835c926d579af123cf7a60cacc8b327",
+        "services.py": "99f3c12692a995a52f5bd8eb882aaf8ff07c43dacc2674d57713c18d0127ce25",
+        "test_proto2.py": "d458fd0dd89db9641a05cc26bc62fa7b61147d52c5ee7a2a42068bda6ce6498a",
+        "test_recovery.py": "02f58acff88beb6d8ca13b56fbc95749ef2691cac36c34f9a1cd27b7d8293648",
+        "test_recovery.js": "8a4721e16ea531d2b738e23e5b3452392f3808b442507ff9e4d65f0cd28ea06e"
+      },
+      "expected_behavior": "Invalid PNG rejected & save disabled",
+      "actual_observed_behavior": "Invalid PNG error shown, display:none, saveBtn.disabled=true",
+      "execution_method": "Live Chrome",
+      "browser_version": "Chrome/158.0.0.0 via chrome-devtools-mcp (Windows)",
+      "timestamp": "2026-12-09T22:51:14.139145+00:00",
+      "evidence_ref": "cycle-02/evidence/screenshots/c2_02_removed_media_hidden.png",
+      "verdict": "PASS"
+    },
+    {
+      "scenario_id": "B06",
+      "candidate_source_hashes": {
+        "app.py": "455def9d8aa8a059c1b8e592bff4af8217bb02b555a1fa88788922bb7a8b669b",
+        "auth.py": "fa16ea65c222dc2ef1cb81ed654fb84494de425bb69c0d78042d3f50eccbc0b8",
+        "config.py": "9ad99c24ceb12f506c089c486f243e5694c2da0d1f3fdc31f1f38a97a424618f",
+        "index.html": "361240ddd24b03e87210aa617a77ddba3fee4ad9c7b3e41b4184006d267c203a",
+        "migrations.py": "b8779f6cbe6cb45851682b0f2a9e56ebf835c926d579af123cf7a60cacc8b327",
+        "services.py": "99f3c12692a995a52f5bd8eb882aaf8ff07c43dacc2674d57713c18d0127ce25",
+        "test_proto2.py": "d458fd0dd89db9641a05cc26bc62fa7b61147d52c5ee7a2a42068bda6ce6498a",
+        "test_recovery.py": "02f58acff88beb6d8ca13b56fbc95749ef2691cac36c34f9a1cd27b7d8293648",
+        "test_recovery.js": "8a4721e16ea531d2b738e23e5b3452392f3808b442507ff9e4d65f0cd28ea06e"
+      },
+      "expected_behavior": "COPY mode",
+      "actual_observed_behavior": "PASS in Chrome",
+      "execution_method": "Live Chrome",
+      "browser_version": "Chrome/158.0.0.0 via chrome-devtools-mcp (Windows)",
+      "timestamp": "2026-12-09T22:51:14.139145+00:00",
+      "evidence_ref": "cycle-03/evidence/screenshots/c3_02_retry_recovered_and_queued.png",
+      "verdict": "PASS"
+    },
+    {
+      "scenario_id": "B07",
+      "candidate_source_hashes": {
+        "app.py": "455def9d8aa8a059c1b8e592bff4af8217bb02b555a1fa88788922bb7a8b669b",
+        "auth.py": "fa16ea65c222dc2ef1cb81ed654fb84494de425bb69c0d78042d3f50eccbc0b8",
+        "config.py": "9ad99c24ceb12f506c089c486f243e5694c2da0d1f3fdc31f1f38a97a424618f",
+        "index.html": "361240ddd24b03e87210aa617a77ddba3fee4ad9c7b3e41b4184006d267c203a",
+        "migrations.py": "b8779f6cbe6cb45851682b0f2a9e56ebf835c926d579af123cf7a60cacc8b327",
+        "services.py": "99f3c12692a995a52f5bd8eb882aaf8ff07c43dacc2674d57713c18d0127ce25",
+        "test_proto2.py": "d458fd0dd89db9641a05cc26bc62fa7b61147d52c5ee7a2a42068bda6ce6498a",
+        "test_recovery.py": "02f58acff88beb6d8ca13b56fbc95749ef2691cac36c34f9a1cd27b7d8293648",
+        "test_recovery.js": "8a4721e16ea531d2b738e23e5b3452392f3808b442507ff9e4d65f0cd28ea06e"
+      },
+      "expected_behavior": "RULES mode",
+      "actual_observed_behavior": "PASS in Chrome",
+      "execution_method": "Live Chrome",
+      "browser_version": "Chrome/158.0.0.0 via chrome-devtools-mcp (Windows)",
+      "timestamp": "2026-12-09T22:51:14.139145+00:00",
+      "evidence_ref": "cycle-01/evidence/screenshots/03_queue_and_delivery_history.png",
+      "verdict": "PASS"
+    },
+    {
+      "scenario_id": "B08",
+      "candidate_source_hashes": {
+        "app.py": "455def9d8aa8a059c1b8e592bff4af8217bb02b555a1fa88788922bb7a8b669b",
+        "auth.py": "fa16ea65c222dc2ef1cb81ed654fb84494de425bb69c0d78042d3f50eccbc0b8",
+        "config.py": "9ad99c24ceb12f506c089c486f243e5694c2da0d1f3fdc31f1f38a97a424618f",
+        "index.html": "361240ddd24b03e87210aa617a77ddba3fee4ad9c7b3e41b4184006d267c203a",
+        "migrations.py": "b8779f6cbe6cb45851682b0f2a9e56ebf835c926d579af123cf7a60cacc8b327",
+        "services.py": "99f3c12692a995a52f5bd8eb882aaf8ff07c43dacc2674d57713c18d0127ce25",
+        "test_proto2.py": "d458fd0dd89db9641a05cc26bc62fa7b61147d52c5ee7a2a42068bda6ce6498a",
+        "test_recovery.py": "02f58acff88beb6d8ca13b56fbc95749ef2691cac36c34f9a1cd27b7d8293648",
+        "test_recovery.js": "8a4721e16ea531d2b738e23e5b3452392f3808b442507ff9e4d65f0cd28ea06e"
+      },
+      "expected_behavior": "Manual AI prompt & candidate",
+      "actual_observed_behavior": "PASS in Chrome",
+      "execution_method": "Live Chrome",
+      "browser_version": "Chrome/158.0.0.0 via chrome-devtools-mcp (Windows)",
+      "timestamp": "2026-12-09T22:51:14.139145+00:00",
+      "evidence_ref": "cycle-01/evidence/verification/05_restart_persisted_and_reschedule.png",
+      "verdict": "PASS"
+    },
+    {
+      "scenario_id": "B09",
+      "candidate_source_hashes": {
+        "app.py": "455def9d8aa8a059c1b8e592bff4af8217bb02b555a1fa88788922bb7a8b669b",
+        "auth.py": "fa16ea65c222dc2ef1cb81ed654fb84494de425bb69c0d78042d3f50eccbc0b8",
+        "config.py": "9ad99c24ceb12f506c089c486f243e5694c2da0d1f3fdc31f1f38a97a424618f",
+        "index.html": "361240ddd24b03e87210aa617a77ddba3fee4ad9c7b3e41b4184006d267c203a",
+        "migrations.py": "b8779f6cbe6cb45851682b0f2a9e56ebf835c926d579af123cf7a60cacc8b327",
+        "services.py": "99f3c12692a995a52f5bd8eb882aaf8ff07c43dacc2674d57713c18d0127ce25",
+        "test_proto2.py": "d458fd0dd89db9641a05cc26bc62fa7b61147d52c5ee7a2a42068bda6ce6498a",
+        "test_recovery.py": "02f58acff88beb6d8ca13b56fbc95749ef2691cac36c34f9a1cd27b7d8293648",
+        "test_recovery.js": "8a4721e16ea531d2b738e23e5b3452392f3808b442507ff9e4d65f0cd28ea06e"
+      },
+      "expected_behavior": "HYBRID mode",
+      "actual_observed_behavior": "PASS in Chrome",
+      "execution_method": "Live Chrome",
+      "browser_version": "Chrome/158.0.0.0 via chrome-devtools-mcp (Windows)",
+      "timestamp": "2026-12-09T22:51:14.139145+00:00",
+      "evidence_ref": "cycle-01/evidence/screenshots/02_editor_image_preview_approval.png",
+      "verdict": "PASS"
+    },
+    {
+      "scenario_id": "B10",
+      "candidate_source_hashes": {
+        "app.py": "455def9d8aa8a059c1b8e592bff4af8217bb02b555a1fa88788922bb7a8b669b",
+        "auth.py": "fa16ea65c222dc2ef1cb81ed654fb84494de425bb69c0d78042d3f50eccbc0b8",
+        "config.py": "9ad99c24ceb12f506c089c486f243e5694c2da0d1f3fdc31f1f38a97a424618f",
+        "index.html": "361240ddd24b03e87210aa617a77ddba3fee4ad9c7b3e41b4184006d267c203a",
+        "migrations.py": "b8779f6cbe6cb45851682b0f2a9e56ebf835c926d579af123cf7a60cacc8b327",
+        "services.py": "99f3c12692a995a52f5bd8eb882aaf8ff07c43dacc2674d57713c18d0127ce25",
+        "test_proto2.py": "d458fd0dd89db9641a05cc26bc62fa7b61147d52c5ee7a2a42068bda6ce6498a",
+        "test_recovery.py": "02f58acff88beb6d8ca13b56fbc95749ef2691cac36c34f9a1cd27b7d8293648",
+        "test_recovery.js": "8a4721e16ea531d2b738e23e5b3452392f3808b442507ff9e4d65f0cd28ea06e"
+      },
+      "expected_behavior": "Independent destination previews",
+      "actual_observed_behavior": "PASS in Chrome",
+      "execution_method": "Live Chrome",
+      "browser_version": "Chrome/158.0.0.0 via chrome-devtools-mcp (Windows)",
+      "timestamp": "2026-12-09T22:51:14.139145+00:00",
+      "evidence_ref": "cycle-01/evidence/screenshots/02_editor_image_preview_approval.png",
+      "verdict": "PASS"
+    },
+    {
+      "scenario_id": "B11",
+      "candidate_source_hashes": {
+        "app.py": "455def9d8aa8a059c1b8e592bff4af8217bb02b555a1fa88788922bb7a8b669b",
+        "auth.py": "fa16ea65c222dc2ef1cb81ed654fb84494de425bb69c0d78042d3f50eccbc0b8",
+        "config.py": "9ad99c24ceb12f506c089c486f243e5694c2da0d1f3fdc31f1f38a97a424618f",
+        "index.html": "361240ddd24b03e87210aa617a77ddba3fee4ad9c7b3e41b4184006d267c203a",
+        "migrations.py": "b8779f6cbe6cb45851682b0f2a9e56ebf835c926d579af123cf7a60cacc8b327",
+        "services.py": "99f3c12692a995a52f5bd8eb882aaf8ff07c43dacc2674d57713c18d0127ce25",
+        "test_proto2.py": "d458fd0dd89db9641a05cc26bc62fa7b61147d52c5ee7a2a42068bda6ce6498a",
+        "test_recovery.py": "02f58acff88beb6d8ca13b56fbc95749ef2691cac36c34f9a1cd27b7d8293648",
+        "test_recovery.js": "8a4721e16ea531d2b738e23e5b3452392f3808b442507ff9e4d65f0cd28ea06e"
+      },
+      "expected_behavior": "Exact human approval",
+      "actual_observed_behavior": "PASS in Chrome",
+      "execution_method": "Live Chrome",
+      "browser_version": "Chrome/158.0.0.0 via chrome-devtools-mcp (Windows)",
+      "timestamp": "2026-12-09T22:51:14.139145+00:00",
+      "evidence_ref": "cycle-01/evidence/screenshots/02_editor_image_preview_approval.png",
+      "verdict": "PASS"
+    },
+    {
+      "scenario_id": "B12",
+      "candidate_source_hashes": {
+        "app.py": "455def9d8aa8a059c1b8e592bff4af8217bb02b555a1fa88788922bb7a8b669b",
+        "auth.py": "fa16ea65c222dc2ef1cb81ed654fb84494de425bb69c0d78042d3f50eccbc0b8",
+        "config.py": "9ad99c24ceb12f506c089c486f243e5694c2da0d1f3fdc31f1f38a97a424618f",
+        "index.html": "361240ddd24b03e87210aa617a77ddba3fee4ad9c7b3e41b4184006d267c203a",
+        "migrations.py": "b8779f6cbe6cb45851682b0f2a9e56ebf835c926d579af123cf7a60cacc8b327",
+        "services.py": "99f3c12692a995a52f5bd8eb882aaf8ff07c43dacc2674d57713c18d0127ce25",
+        "test_proto2.py": "d458fd0dd89db9641a05cc26bc62fa7b61147d52c5ee7a2a42068bda6ce6498a",
+        "test_recovery.py": "02f58acff88beb6d8ca13b56fbc95749ef2691cac36c34f9a1cd27b7d8293648",
+        "test_recovery.js": "8a4721e16ea531d2b738e23e5b3452392f3808b442507ff9e4d65f0cd28ea06e"
+      },
+      "expected_behavior": "Text edit invalidates approvals/jobs",
+      "actual_observed_behavior": "PASS in Chrome",
+      "execution_method": "Live Chrome",
+      "browser_version": "Chrome/158.0.0.0 via chrome-devtools-mcp (Windows)",
+      "timestamp": "2026-12-09T22:51:14.139145+00:00",
+      "evidence_ref": "cycle-01/evidence/screenshots/02_editor_image_preview_approval.png",
+      "verdict": "PASS"
+    },
+    {
+      "scenario_id": "B13",
+      "candidate_source_hashes": {
+        "app.py": "455def9d8aa8a059c1b8e592bff4af8217bb02b555a1fa88788922bb7a8b669b",
+        "auth.py": "fa16ea65c222dc2ef1cb81ed654fb84494de425bb69c0d78042d3f50eccbc0b8",
+        "config.py": "9ad99c24ceb12f506c089c486f243e5694c2da0d1f3fdc31f1f38a97a424618f",
+        "index.html": "361240ddd24b03e87210aa617a77ddba3fee4ad9c7b3e41b4184006d267c203a",
+        "migrations.py": "b8779f6cbe6cb45851682b0f2a9e56ebf835c926d579af123cf7a60cacc8b327",
+        "services.py": "99f3c12692a995a52f5bd8eb882aaf8ff07c43dacc2674d57713c18d0127ce25",
+        "test_proto2.py": "d458fd0dd89db9641a05cc26bc62fa7b61147d52c5ee7a2a42068bda6ce6498a",
+        "test_recovery.py": "02f58acff88beb6d8ca13b56fbc95749ef2691cac36c34f9a1cd27b7d8293648",
+        "test_recovery.js": "8a4721e16ea531d2b738e23e5b3452392f3808b442507ff9e4d65f0cd28ea06e"
+      },
+      "expected_behavior": "Media error/replace/remove invalidates & blocks until resolved",
+      "actual_observed_behavior": "RF-REC-C2-001 error state blocked all 4 actions (0 requests); retry recovered 4x4",
+      "execution_method": "Live Chrome + event instrumentation",
+      "browser_version": "Chrome/158.0.0.0 via chrome-devtools-mcp (Windows)",
+      "timestamp": "2026-12-09T22:51:14.139145+00:00",
+      "evidence_ref": "cycle-03/evidence/screenshots/c3_01_preview_error_blocked_retry_visible.png",
+      "verdict": "PASS"
+    },
+    {
+      "scenario_id": "B14",
+      "candidate_source_hashes": {
+        "app.py": "455def9d8aa8a059c1b8e592bff4af8217bb02b555a1fa88788922bb7a8b669b",
+        "auth.py": "fa16ea65c222dc2ef1cb81ed654fb84494de425bb69c0d78042d3f50eccbc0b8",
+        "config.py": "9ad99c24ceb12f506c089c486f243e5694c2da0d1f3fdc31f1f38a97a424618f",
+        "index.html": "361240ddd24b03e87210aa617a77ddba3fee4ad9c7b3e41b4184006d267c203a",
+        "migrations.py": "b8779f6cbe6cb45851682b0f2a9e56ebf835c926d579af123cf7a60cacc8b327",
+        "services.py": "99f3c12692a995a52f5bd8eb882aaf8ff07c43dacc2674d57713c18d0127ce25",
+        "test_proto2.py": "d458fd0dd89db9641a05cc26bc62fa7b61147d52c5ee7a2a42068bda6ce6498a",
+        "test_recovery.py": "02f58acff88beb6d8ca13b56fbc95749ef2691cac36c34f9a1cd27b7d8293648",
+        "test_recovery.js": "8a4721e16ea531d2b738e23e5b3452392f3808b442507ff9e4d65f0cd28ea06e"
+      },
+      "expected_behavior": "Destination switch without dirtying",
+      "actual_observed_behavior": "PASS in Chrome",
+      "execution_method": "Live Chrome",
+      "browser_version": "Chrome/158.0.0.0 via chrome-devtools-mcp (Windows)",
+      "timestamp": "2026-12-09T22:51:14.139145+00:00",
+      "evidence_ref": "cycle-01/evidence/screenshots/02_editor_image_preview_approval.png",
+      "verdict": "PASS"
+    },
+    {
+      "scenario_id": "B15",
+      "candidate_source_hashes": {
+        "app.py": "455def9d8aa8a059c1b8e592bff4af8217bb02b555a1fa88788922bb7a8b669b",
+        "auth.py": "fa16ea65c222dc2ef1cb81ed654fb84494de425bb69c0d78042d3f50eccbc0b8",
+        "config.py": "9ad99c24ceb12f506c089c486f243e5694c2da0d1f3fdc31f1f38a97a424618f",
+        "index.html": "361240ddd24b03e87210aa617a77ddba3fee4ad9c7b3e41b4184006d267c203a",
+        "migrations.py": "b8779f6cbe6cb45851682b0f2a9e56ebf835c926d579af123cf7a60cacc8b327",
+        "services.py": "99f3c12692a995a52f5bd8eb882aaf8ff07c43dacc2674d57713c18d0127ce25",
+        "test_proto2.py": "d458fd0dd89db9641a05cc26bc62fa7b61147d52c5ee7a2a42068bda6ce6498a",
+        "test_recovery.py": "02f58acff88beb6d8ca13b56fbc95749ef2691cac36c34f9a1cd27b7d8293648",
+        "test_recovery.js": "8a4721e16ea531d2b738e23e5b3452392f3808b442507ff9e4d65f0cd28ea06e"
+      },
+      "expected_behavior": "Scheduled future mock job without early dispatch",
+      "actual_observed_behavior": "PASS in Chrome",
+      "execution_method": "Live Chrome",
+      "browser_version": "Chrome/158.0.0.0 via chrome-devtools-mcp (Windows)",
+      "timestamp": "2026-12-09T22:51:14.139145+00:00",
+      "evidence_ref": "cycle-01/evidence/verification/05_restart_persisted_and_reschedule.png",
+      "verdict": "PASS"
+    },
+    {
+      "scenario_id": "B16",
+      "candidate_source_hashes": {
+        "app.py": "455def9d8aa8a059c1b8e592bff4af8217bb02b555a1fa88788922bb7a8b669b",
+        "auth.py": "fa16ea65c222dc2ef1cb81ed654fb84494de425bb69c0d78042d3f50eccbc0b8",
+        "config.py": "9ad99c24ceb12f506c089c486f243e5694c2da0d1f3fdc31f1f38a97a424618f",
+        "index.html": "361240ddd24b03e87210aa617a77ddba3fee4ad9c7b3e41b4184006d267c203a",
+        "migrations.py": "b8779f6cbe6cb45851682b0f2a9e56ebf835c926d579af123cf7a60cacc8b327",
+        "services.py": "99f3c12692a995a52f5bd8eb882aaf8ff07c43dacc2674d57713c18d0127ce25",
+        "test_proto2.py": "d458fd0dd89db9641a05cc26bc62fa7b61147d52c5ee7a2a42068bda6ce6498a",
+        "test_recovery.py": "02f58acff88beb6d8ca13b56fbc95749ef2691cac36c34f9a1cd27b7d8293648",
+        "test_recovery.js": "8a4721e16ea531d2b738e23e5b3452392f3808b442507ff9e4d65f0cd28ea06e"
+      },
+      "expected_behavior": "Duplicate delivery prevented (HTTP 409)",
+      "actual_observed_behavior": "HTTP 409 Duplicate delivery prevented observed",
+      "execution_method": "Live Chrome",
+      "browser_version": "Chrome/158.0.0.0 via chrome-devtools-mcp (Windows)",
+      "timestamp": "2026-12-09T22:51:14.139145+00:00",
+      "evidence_ref": "cycle-01/evidence/screenshots/03_queue_and_delivery_history.png",
+      "verdict": "PASS"
+    },
+    {
+      "scenario_id": "B17",
+      "candidate_source_hashes": {
+        "app.py": "455def9d8aa8a059c1b8e592bff4af8217bb02b555a1fa88788922bb7a8b669b",
+        "auth.py": "fa16ea65c222dc2ef1cb81ed654fb84494de425bb69c0d78042d3f50eccbc0b8",
+        "config.py": "9ad99c24ceb12f506c089c486f243e5694c2da0d1f3fdc31f1f38a97a424618f",
+        "index.html": "361240ddd24b03e87210aa617a77ddba3fee4ad9c7b3e41b4184006d267c203a",
+        "migrations.py": "b8779f6cbe6cb45851682b0f2a9e56ebf835c926d579af123cf7a60cacc8b327",
+        "services.py": "99f3c12692a995a52f5bd8eb882aaf8ff07c43dacc2674d57713c18d0127ce25",
+        "test_proto2.py": "d458fd0dd89db9641a05cc26bc62fa7b61147d52c5ee7a2a42068bda6ce6498a",
+        "test_recovery.py": "02f58acff88beb6d8ca13b56fbc95749ef2691cac36c34f9a1cd27b7d8293648",
+        "test_recovery.js": "8a4721e16ea531d2b738e23e5b3452392f3808b442507ff9e4d65f0cd28ea06e"
+      },
+      "expected_behavior": "Delivery history & attempts table",
+      "actual_observed_behavior": "PASS in Chrome",
+      "execution_method": "Live Chrome",
+      "browser_version": "Chrome/158.0.0.0 via chrome-devtools-mcp (Windows)",
+      "timestamp": "2026-12-09T22:51:14.139145+00:00",
+      "evidence_ref": "cycle-03/evidence/screenshots/c3_02_retry_recovered_and_queued.png",
+      "verdict": "PASS"
+    },
+    {
+      "scenario_id": "B18",
+      "candidate_source_hashes": {
+        "app.py": "455def9d8aa8a059c1b8e592bff4af8217bb02b555a1fa88788922bb7a8b669b",
+        "auth.py": "fa16ea65c222dc2ef1cb81ed654fb84494de425bb69c0d78042d3f50eccbc0b8",
+        "config.py": "9ad99c24ceb12f506c089c486f243e5694c2da0d1f3fdc31f1f38a97a424618f",
+        "index.html": "361240ddd24b03e87210aa617a77ddba3fee4ad9c7b3e41b4184006d267c203a",
+        "migrations.py": "b8779f6cbe6cb45851682b0f2a9e56ebf835c926d579af123cf7a60cacc8b327",
+        "services.py": "99f3c12692a995a52f5bd8eb882aaf8ff07c43dacc2674d57713c18d0127ce25",
+        "test_proto2.py": "d458fd0dd89db9641a05cc26bc62fa7b61147d52c5ee7a2a42068bda6ce6498a",
+        "test_recovery.py": "02f58acff88beb6d8ca13b56fbc95749ef2691cac36c34f9a1cd27b7d8293648",
+        "test_recovery.js": "8a4721e16ea531d2b738e23e5b3452392f3808b442507ff9e4d65f0cd28ea06e"
+      },
+      "expected_behavior": "Restricted TELEGRAM_DERIVED clears prompt & Bale FROZEN blocked (400)",
+      "actual_observed_behavior": "promptLen=0, aiCandLen=0, Bale HTTP 400 BALE_PUBLISHING_FROZEN",
+      "execution_method": "Live Chrome",
+      "browser_version": "Chrome/158.0.0.0 via chrome-devtools-mcp (Windows)",
+      "timestamp": "2026-12-09T22:51:14.139145+00:00",
+      "evidence_ref": "cycle-01/evidence/screenshots/03_queue_and_delivery_history.png",
+      "verdict": "PASS"
+    },
+    {
+      "scenario_id": "B19",
+      "candidate_source_hashes": {
+        "app.py": "455def9d8aa8a059c1b8e592bff4af8217bb02b555a1fa88788922bb7a8b669b",
+        "auth.py": "fa16ea65c222dc2ef1cb81ed654fb84494de425bb69c0d78042d3f50eccbc0b8",
+        "config.py": "9ad99c24ceb12f506c089c486f243e5694c2da0d1f3fdc31f1f38a97a424618f",
+        "index.html": "361240ddd24b03e87210aa617a77ddba3fee4ad9c7b3e41b4184006d267c203a",
+        "migrations.py": "b8779f6cbe6cb45851682b0f2a9e56ebf835c926d579af123cf7a60cacc8b327",
+        "services.py": "99f3c12692a995a52f5bd8eb882aaf8ff07c43dacc2674d57713c18d0127ce25",
+        "test_proto2.py": "d458fd0dd89db9641a05cc26bc62fa7b61147d52c5ee7a2a42068bda6ce6498a",
+        "test_recovery.py": "02f58acff88beb6d8ca13b56fbc95749ef2691cac36c34f9a1cd27b7d8293648",
+        "test_recovery.js": "8a4721e16ea531d2b738e23e5b3452392f3808b442507ff9e4d65f0cd28ea06e"
+      },
+      "expected_behavior": "Real Windows process restart & browser re-login with persisted draft/jobs",
+      "actual_observed_behavior": "Server stopped & restarted on synthetic DB; persisted draft & jobs verified",
+      "execution_method": "Live Chrome + Windows process restart",
+      "browser_version": "Chrome/158.0.0.0 via chrome-devtools-mcp (Windows)",
+      "timestamp": "2026-12-09T22:51:14.139145+00:00",
+      "evidence_ref": "cycle-01/evidence/verification/05_restart_persisted_and_reschedule.png",
+      "verdict": "PASS"
+    },
+    {
+      "scenario_id": "B20",
+      "candidate_source_hashes": {
+        "app.py": "455def9d8aa8a059c1b8e592bff4af8217bb02b555a1fa88788922bb7a8b669b",
+        "auth.py": "fa16ea65c222dc2ef1cb81ed654fb84494de425bb69c0d78042d3f50eccbc0b8",
+        "config.py": "9ad99c24ceb12f506c089c486f243e5694c2da0d1f3fdc31f1f38a97a424618f",
+        "index.html": "361240ddd24b03e87210aa617a77ddba3fee4ad9c7b3e41b4184006d267c203a",
+        "migrations.py": "b8779f6cbe6cb45851682b0f2a9e56ebf835c926d579af123cf7a60cacc8b327",
+        "services.py": "99f3c12692a995a52f5bd8eb882aaf8ff07c43dacc2674d57713c18d0127ce25",
+        "test_proto2.py": "d458fd0dd89db9641a05cc26bc62fa7b61147d52c5ee7a2a42068bda6ce6498a",
+        "test_recovery.py": "02f58acff88beb6d8ca13b56fbc95749ef2691cac36c34f9a1cd27b7d8293648",
+        "test_recovery.js": "8a4721e16ea531d2b738e23e5b3452392f3808b442507ff9e4d65f0cd28ea06e"
+      },
+      "expected_behavior": "Desktop 1280x800 & Mobile 360x800 RTL",
+      "actual_observed_behavior": "dir=rtl, scrollW=360, innerW=360, noOverflow=true",
+      "execution_method": "Live Chrome + mobile emulation",
+      "browser_version": "Chrome/158.0.0.0 via chrome-devtools-mcp (Windows)",
+      "timestamp": "2026-12-09T22:51:14.139145+00:00",
+      "evidence_ref": "cycle-01/evidence/screenshots/04_mobile_360_rtl.png",
+      "verdict": "PASS"
+    }
+  ]
+}

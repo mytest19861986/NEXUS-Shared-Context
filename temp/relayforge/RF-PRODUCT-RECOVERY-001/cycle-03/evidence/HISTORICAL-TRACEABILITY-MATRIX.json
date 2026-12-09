@@ -1,0 +1,160 @@
+{
+  "command_id": "MSG-20261210-CTO-CMD061",
+  "note": "Original RG01..RG20 wording & FG-REG001..006 fixture files remain NOT_AVAILABLE in preserved repos; T01..T20 accurately reconciled against executable tests, CTO independent probes, and live Chrome evidence.",
+  "python_suite": "36/36 PASS",
+  "js_suite": "8/8 PASS",
+  "themes": [
+    {
+      "theme_id": "T01_auth_session",
+      "theme": "Auth, setup token, login, logout, session expiry",
+      "executable_test": "test_proto2::test_01 + test_recovery::test_r05_http_setup_login_restart_and_restricted_save + Chrome A01 session expiry",
+      "assertion_summary": "Setup token, lockout, logout, reload CSRF, expired session HTTP 401",
+      "result": "PASS"
+    },
+    {
+      "theme_id": "T02_host_origin_csrf",
+      "theme": "Host, Origin, and CSRF protection",
+      "executable_test": "test_proto2::test_25_cmd053_fix04_session_refresh_csrf_and_fix06_bounded_rules + CTO extra HTTP Host/Origin/CSRF probes (403/401)",
+      "assertion_summary": "Forged Host/Origin 403, missing/invalid CSRF 401/403, /api/auth/refresh",
+      "result": "PASS"
+    },
+    {
+      "theme_id": "T03_preview_approval",
+      "theme": "Per-destination preview and human approval binding",
+      "executable_test": "test_proto2::test_11_p2_i3_003_approval_link_mismatch_and_policy_change_blocked",
+      "assertion_summary": "Approval bound to exact preview digest & revision",
+      "result": "PASS"
+    },
+    {
+      "theme_id": "T04_immutable_snapshot",
+      "theme": "Immutable publication snapshot integrity",
+      "executable_test": "test_proto2::test_03_p2_i2_004_no_orphan_snapshots_and_no_dup_reschedule",
+      "assertion_summary": "No orphan snapshots; dispatch uses exact snapshot",
+      "result": "PASS"
+    },
+    {
+      "theme_id": "T05_revision_revocation",
+      "theme": "Text/media edit invalidates approvals & jobs; explicit revocation",
+      "executable_test": "test_proto2::test_02_p2_002_edit_invalidates_approvals_and_blocks_old_jobs",
+      "assertion_summary": "Edit/revoke invalidates prior approvals & queued jobs",
+      "result": "PASS"
+    },
+    {
+      "theme_id": "T06_origin_rights",
+      "theme": "Content-origin & rights allowlist enforcement",
+      "executable_test": "test_recovery::test_r03_restricted_fields_and_modes_fail_closed",
+      "assertion_summary": "TELEGRAM_DERIVED AI prompt/mode blocked HTTP 400",
+      "result": "PASS"
+    },
+    {
+      "theme_id": "T07_media_boundaries",
+      "theme": "PNG structure, 2 MiB boundary, exact bytes & visibility",
+      "executable_test": "test_recovery::test_rf_rec_c1_001_media_endpoint_and_empty_preview_visibility + test_proto2::test_13",
+      "assertion_summary": "PNG exact bytes served; empty/removed thumb hidden display:none",
+      "result": "PASS"
+    },
+    {
+      "theme_id": "T08_no_early_dispatch",
+      "theme": "Scheduled jobs never dispatch before due time",
+      "executable_test": "test_proto2::test_15_p2_i4_010_011_http_cancel_reschedule_revoke_and_bad_rules",
+      "assertion_summary": "Future schedule remains SCHEDULED until due",
+      "result": "PASS"
+    },
+    {
+      "theme_id": "T09_duplicate_concurrency",
+      "theme": "Duplicate delivery prevention & claim fencing",
+      "executable_test": "test_recovery::test_r01_duplicate_and_aliases_leave_sending_claim_intact",
+      "assertion_summary": "Duplicate enqueue 409; concurrent lock/alias excluded",
+      "result": "PASS"
+    },
+    {
+      "theme_id": "T10_stop_controls",
+      "theme": "Connector stop/hold controls on uncertain delivery",
+      "executable_test": "test_proto2::test_10_p2_i3_002_recovery_stops_connector_on_uncertain",
+      "assertion_summary": "Uncertain delivery stops affected connector only",
+      "result": "PASS"
+    },
+    {
+      "theme_id": "T11_malformed_adapter",
+      "theme": "Malformed/non-contract adapter return rejected",
+      "executable_test": "test_proto2::test_07_p2_i2_005_006_strict_adapter_contract_and_mode_tamper",
+      "assertion_summary": "Strict adapter contract enforced",
+      "result": "PASS"
+    },
+    {
+      "theme_id": "T12_ambiguous_result",
+      "theme": "Ambiguous/TypeError adapter never auto-retried blindly",
+      "executable_test": "test_proto2::test_04_p2_i2_001_typeerror_adapter_not_reinvoked",
+      "assertion_summary": "Adapter call count stays 1 on error",
+      "result": "PASS"
+    },
+    {
+      "theme_id": "T13_interrupted_recovery",
+      "theme": "Real subprocess crash recovery & canonical lock identity",
+      "executable_test": "test_proto2::test_23_cmd053_fix01_fix02_real_subprocess_crash_and_cross_process_lock",
+      "assertion_summary": "Crashed worker recovered; active lock preserved",
+      "result": "PASS"
+    },
+    {
+      "theme_id": "T14_migrations_quarantine",
+      "theme": "Legacy migrations lossless + quarantine untrusted revisions",
+      "executable_test": "test_recovery::test_r02_existing_digest_approval_and_snapshot_do_not_override_quarantine",
+      "assertion_summary": "Migrated legacy quarantined; rollback atomic",
+      "result": "PASS"
+    },
+    {
+      "theme_id": "T15_four_modes",
+      "theme": "COPY, RULES, AI_REWRITE (manual), HYBRID",
+      "executable_test": "test_proto2::test_09 + test_14 + test_16 + CTO 8-scenario 4-mode Telegram/Eitaa probe + Chrome A05-A08",
+      "assertion_summary": "All 4 modes compute exact destination output across Telegram & Eitaa",
+      "result": "PASS"
+    },
+    {
+      "theme_id": "T16_destination_rules",
+      "theme": "Independent Telegram/Eitaa rules & bounded rule engine",
+      "executable_test": "test_proto2::test_05 + test_25 + test_26 + CTO 8-scenario 4-mode probe",
+      "assertion_summary": "Per-destination rules isolated & bounded",
+      "result": "PASS"
+    },
+    {
+      "theme_id": "T17_persistence",
+      "theme": "SQLite persistence across restart & startup port bind",
+      "executable_test": "test_recovery::test_r05_http_setup_login_restart_and_restricted_save + test_r05_startup_fault",
+      "assertion_summary": "Owner/draft/jobs persist across restart; occupied port fails closed",
+      "result": "PASS"
+    },
+    {
+      "theme_id": "T18_frozen_connectors",
+      "theme": "Telegram/Eitaa MOCK; Bale FROZEN",
+      "executable_test": "test_proto2::test_13 + CTO 4-attempt Bale rejection probe + Chrome B18",
+      "assertion_summary": "Bale blocked; no live external calls",
+      "result": "PASS"
+    },
+    {
+      "theme_id": "T19_rendering_media_race",
+      "theme": "Empty/removed media hidden, preview error blocked, pending upload race blocked",
+      "executable_test": "test_recovery.js (8/8 PASS) + test_recovery::test_rf_rec_c2_001 + Live Chrome R04 & RF-REC-C2-001",
+      "assertion_summary": "CSS display:none, preview error blocks all 4 actions (0 HTTP calls), retry recovers 4x4, delayed race blocked",
+      "result": "PASS"
+    },
+    {
+      "theme_id": "T20_historical_fg",
+      "theme": "Historical Fact Guard FG-REG001..006 & failed safety gate",
+      "executable_test": "N/A (fixture files NOT_AVAILABLE; safety gate FAIL preserved)",
+      "assertion_summary": "FACT_GUARD_SAFETY_GATE=FAIL; manual AI only",
+      "result": "FAIL_GATE_PRESERVED"
+    }
+  ],
+  "historical_fact_guard": {
+    "gate": "FAIL",
+    "ids": [
+      "FG-REG001",
+      "FG-REG002",
+      "FG-REG003",
+      "FG-REG004",
+      "FG-REG005",
+      "FG-REG006"
+    ],
+    "fixture_files": "NOT_AVAILABLE"
+  }
+}
