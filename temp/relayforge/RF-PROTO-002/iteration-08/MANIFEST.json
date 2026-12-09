@@ -1,0 +1,96 @@
+{
+  "transfer_id": "NEXUS-XFER-RF-PROTO-002-ITER08-001",
+  "project_id": "relayforge",
+  "task_id": "RF-PROTO-002",
+  "iteration": 8,
+  "source_archive": "rf-proto-002-iter8-evidence.zip",
+  "created_utc": "2026-12-09T20:47:47.479562+00:00",
+  "recipients": [
+    "CHATGPT_CTO",
+    "QWEN",
+    "GEMINI",
+    "NATIVE_ECC"
+  ],
+  "artifacts": [
+    {
+      "path": "temp/relayforge/RF-PROTO-002/iteration-08/source/config.py",
+      "relative_path": "source/config.py",
+      "classification": "source",
+      "bytes": 1353,
+      "sha256": "cda67bf756db1b16e78f0f6a565dfe13f3ac6c023c7a5e1007f417e39c959095",
+      "sanitized": "original_verified_clean"
+    },
+    {
+      "path": "temp/relayforge/RF-PROTO-002/iteration-08/source/auth.py",
+      "relative_path": "source/auth.py",
+      "classification": "source",
+      "bytes": 4549,
+      "sha256": "fa16ea65c222dc2ef1cb81ed654fb84494de425bb69c0d78042d3f50eccbc0b8",
+      "sanitized": "original_verified_clean"
+    },
+    {
+      "path": "temp/relayforge/RF-PROTO-002/iteration-08/source/migrations.py",
+      "relative_path": "source/migrations.py",
+      "classification": "source",
+      "bytes": 21942,
+      "sha256": "2b99c4330fedf67c7f957df11c1d170598bcc2e7c016b245f4f987f3a1d7767d",
+      "sanitized": "original_verified_clean"
+    },
+    {
+      "path": "temp/relayforge/RF-PROTO-002/iteration-08/source/services.py",
+      "relative_path": "source/services.py",
+      "classification": "source",
+      "bytes": 50578,
+      "sha256": "fa250b0b3a0315483ec777fffe2e3acfb24463ab5d4c853688c47b0fd5865e63",
+      "sanitized": "original_verified_clean"
+    },
+    {
+      "path": "temp/relayforge/RF-PROTO-002/iteration-08/source/app.py",
+      "relative_path": "source/app.py",
+      "classification": "source",
+      "bytes": 19516,
+      "sha256": "6af9f098a20b5cfa5ddad606cbfddf6ce2d98ee9f39e38031a7f60d2abfa18c0",
+      "sanitized": "original_verified_clean"
+    },
+    {
+      "path": "temp/relayforge/RF-PROTO-002/iteration-08/source/index.html",
+      "relative_path": "source/index.html",
+      "classification": "source",
+      "bytes": 34638,
+      "sha256": "5ff9705ad34f3cfe8c7afd8ba0bd1f7f1b6902940509b3a47669707a7abb4abd",
+      "sanitized": "original_verified_clean"
+    },
+    {
+      "path": "temp/relayforge/RF-PROTO-002/iteration-08/source/test_proto2.py",
+      "relative_path": "source/test_proto2.py",
+      "classification": "source",
+      "bytes": 57763,
+      "sha256": "41b0cd745b64d33cbab52334be41a458cdae6bf61f6a074fc6baf9305add4eca",
+      "sanitized": "original_verified_clean"
+    },
+    {
+      "path": "temp/relayforge/RF-PROTO-002/iteration-08/screenshots/01_dashboard_connectors.png",
+      "relative_path": "screenshots/01_dashboard_connectors.png",
+      "classification": "screenshot",
+      "bytes": 83113,
+      "sha256": "c7adf30acb4ab2b92b2c0efb7b478baec01809391a86f2ca14be42891f8a0378",
+      "sanitized": "original_verified_clean"
+    },
+    {
+      "path": "temp/relayforge/RF-PROTO-002/iteration-08/screenshots/02_editor_image_preview_approval.jpg",
+      "relative_path": "screenshots/02_editor_image_preview_approval.jpg",
+      "classification": "screenshot",
+      "bytes": 100134,
+      "sha256": "2982e45902a84927262ceffe7c5910a2aafea10e77dab5c5254d06e01726cd15",
+      "sanitized": "original_verified_clean"
+    },
+    {
+      "path": "temp/relayforge/RF-PROTO-002/iteration-08/screenshots/03_queue_and_history.jpg",
+      "relative_path": "screenshots/03_queue_and_history.jpg",
+      "classification": "screenshot",
+      "bytes": 86509,
+      "sha256": "9fdf5cbeab39cde4cb3b1eb081b9d9750cb5731eace84817ca82359a0950608a",
+      "sanitized": "original_verified_clean"
+    }
+  ]
+}
