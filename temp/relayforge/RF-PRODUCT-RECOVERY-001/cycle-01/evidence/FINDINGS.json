@@ -1,0 +1,57 @@
+[
+  {
+    "id": "RF-P2-I8-001",
+    "severity": "HIGH",
+    "review_status": "OPEN",
+    "implementation_status": "candidate-fixed",
+    "baseline_probe": "P8-01",
+    "tests": [
+      "test_r01_duplicate_and_aliases_leave_sending_claim_intact",
+      "test_r01_parent_directory_alias_is_excluded",
+      "test_17_i7_neg_01_02_recovery_ownership_and_active_worker",
+      "test_23_cmd053_fix01_fix02_real_subprocess_crash_and_cross_process_lock"
+    ]
+  },
+  {
+    "id": "RF-P2-I8-002",
+    "severity": "HIGH",
+    "review_status": "OPEN",
+    "implementation_status": "candidate-fixed",
+    "baseline_probe": "P8-02",
+    "tests": [
+      "test_r02_fresh_migration_preserves_raw_rules_and_requires_explicit_save",
+      "test_r02_existing_digest_approval_and_snapshot_do_not_override_quarantine",
+      "test_r02_quarantine_schema_and_records_roll_back_together",
+      "test_09_p2_i2_008_009_legacy_draft_migration_and_bad_rules",
+      "test_20_i7_neg_09_10_lossless_migration_and_rollback",
+      "test_24_cmd053_fix03_fail_closed_unknown_mode_and_blank_digest"
+    ]
+  },
+  {
+    "id": "RF-P2-I8-003",
+    "severity": "HIGH",
+    "review_status": "OPEN",
+    "implementation_status": "candidate-fixed",
+    "baseline_probe": "P8-03",
+    "tests": [
+      "restrictedManualAi",
+      "test_r03_restricted_fields_and_modes_fail_closed",
+      "test_r05_http_setup_login_restart_and_restricted_save"
+    ]
+  },
+  {
+    "id": "RF-P2-I8-004",
+    "severity": "HIGH",
+    "review_status": "OPEN",
+    "implementation_status": "candidate-fixed",
+    "baseline_probe": "P8-04",
+    "tests": [
+      "guardedMediaSave",
+      "staleMediaAndPreview",
+      "logoutAndStaleApproval",
+      "test_r02_existing_digest_approval_and_snapshot_do_not_override_quarantine",
+      "test_19_i7_neg_06_07_08_media_plte_size_and_zero_adapter",
+      "test_22_i7_neg_14_15_16_frontend_state_contracts"
+    ]
+  }
+]

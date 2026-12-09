@@ -1,0 +1,101 @@
+{
+  "mission": "RF-PRODUCT-RECOVERY-001",
+  "cycle": 1,
+  "authority": "MSG-20261210-CTO-CMD058",
+  "reconciled_from": "MSG-20261210-CTO-CMD057",
+  "baseline_source_commit": "2672c3a5c8b8932333393ff4098fce24143d31fa",
+  "baseline_evidence_commit": "ff85ac1f6e19f51e3d84dcc2ab5a380c26a1c1e0",
+  "utc": "2026-12-09T22:08:28.985142+00:00",
+  "file_count": 22,
+  "total_bytes": 640564,
+  "files": {
+    "diff/candidate.patch": {
+      "bytes": 81444,
+      "sha256": "aa3936ba8890f567da997e623e08dd963ad351a13c38a25d2d98e113292dab6c"
+    },
+    "evidence/BASELINE-REPRODUCTION.txt": {
+      "bytes": 9837,
+      "sha256": "1064c8894dcbf179aeb8fd48b9930325fcbe2d93aaaaeaf948aad49cb7d53a24"
+    },
+    "evidence/BROWSER-MATRIX.json": {
+      "bytes": 7146,
+      "sha256": "8647703dabd081d47cf790a12cc1b90a0a6c495297f8e6161836898b068d1ef3"
+    },
+    "evidence/EXECUTION.md": {
+      "bytes": 2463,
+      "sha256": "d1e2c72ef1004fd1cd1d0eaac1c7c5c0d69da47976d0ee77bfa643cce9536a06"
+    },
+    "evidence/FINDINGS.json": {
+      "bytes": 1896,
+      "sha256": "257dcbe606a2a2a2d1bcf5b2551b065a44ed58bf574815d4efc7e8fee4d78e17"
+    },
+    "evidence/REGRESSION-RAW.txt": {
+      "bytes": 6342,
+      "sha256": "bee78fe8166ea281cbebd9d824140e0e3a7f3a75580f6dffd1bb3928a826d914"
+    },
+    "evidence/REGRESSION-TRACEABILITY.json": {
+      "bytes": 6698,
+      "sha256": "817bdb8245bb6519c8ffc53a10404404b61bf49afcdb241961e13d709555d12a"
+    },
+    "evidence/screenshots/01_login_without_secrets.png": {
+      "bytes": 36197,
+      "sha256": "45d8f27a7633aea10e4d5375adbfa94a8e818fd5f19746cbf0b91fb81dab7fb5"
+    },
+    "evidence/screenshots/02_editor_image_preview_approval.png": {
+      "bytes": 83672,
+      "sha256": "0a59d853eb11b8f1beab47e7574068156607695fc45970b3774d68a3e619fa90"
+    },
+    "evidence/screenshots/03_queue_and_delivery_history.png": {
+      "bytes": 85318,
+      "sha256": "d50cb2b6d66928fbe70f64bad8d7bac7f8efef6d69f2b8252a1f43b25aa8e91f"
+    },
+    "evidence/screenshots/04_mobile_360_rtl.png": {
+      "bytes": 46191,
+      "sha256": "686a5ae379d55281527ea543c1768f6b3d4e0aa39e95b2061745750710a402aa"
+    },
+    "evidence/STARTUP.md": {
+      "bytes": 2295,
+      "sha256": "bc63df5d387c4359ecd46097bbf9b0e94999e73dc94e2ed520a6a334e3b9252e"
+    },
+    "source/app.py": {
+      "bytes": 21960,
+      "sha256": "455def9d8aa8a059c1b8e592bff4af8217bb02b555a1fa88788922bb7a8b669b"
+    },
+    "source/auth.py": {
+      "bytes": 4549,
+      "sha256": "fa16ea65c222dc2ef1cb81ed654fb84494de425bb69c0d78042d3f50eccbc0b8"
+    },
+    "source/config.py": {
+      "bytes": 1353,
+      "sha256": "9ad99c24ceb12f506c089c486f243e5694c2da0d1f3fdc31f1f38a97a424618f"
+    },
+    "source/index.html": {
+      "bytes": 39487,
+      "sha256": "afb5135a029235f1d2f4fac218d6e4966837535cb324b77407da233c912f1c60"
+    },
+    "source/migrations.py": {
+      "bytes": 27375,
+      "sha256": "b8779f6cbe6cb45851682b0f2a9e56ebf835c926d579af123cf7a60cacc8b327"
+    },
+    "source/services.py": {
+      "bytes": 52256,
+      "sha256": "99f3c12692a995a52f5bd8eb882aaf8ff07c43dacc2674d57713c18d0127ce25"
+    },
+    "source/test_proto2.py": {
+      "bytes": 58295,
+      "sha256": "d458fd0dd89db9641a05cc26bc62fa7b61147d52c5ee7a2a42068bda6ce6498a"
+    },
+    "source/test_recovery.js": {
+      "bytes": 7505,
+      "sha256": "06b11403f5ab7453ec23befd6d319a52959656f43a2a3b4cd0a45b5c977c609d"
+    },
+    "source/test_recovery.py": {
+      "bytes": 18054,
+      "sha256": "4f398dd16bbadff050ae036c316747e976c0662eb9a33d74c855940c242479e8"
+    },
+    "SPEC.md": {
+      "bytes": 40231,
+      "sha256": "1b33a9e703180f249e0a26ad0d72e76bff179b876da956cb77cbfd7513d8c578"
+    }
+  }
+}

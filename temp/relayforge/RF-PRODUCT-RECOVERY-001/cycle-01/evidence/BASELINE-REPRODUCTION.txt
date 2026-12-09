@@ -1,0 +1,133 @@
+Windows frozen baseline. Initial baseline run: Ran 26 tests in 20.190s, OK, exit 0.
+Source manifest verified before first test and from the preserved temporary copy before this rerun.
+Appendix A is unchanged in cto_probes.py. hardlink.py changes only the alias primitive and runs P8-01.
+legacy.py executes the original P8-02 section independently after P8-01 terminates. WinError 32 follows the printed P8-02 result during cleanup.
+Local usernames and temporary paths are redacted; all fixtures were synthetic.
+
+config.py 1353 cda67bf756db1b16e78f0f6a565dfe13f3ac6c023c7a5e1007f417e39c959095
+auth.py 4549 fa16ea65c222dc2ef1cb81ed654fb84494de425bb69c0d78042d3f50eccbc0b8
+migrations.py 21942 2b99c4330fedf67c7f957df11c1d170598bcc2e7c016b245f4f987f3a1d7767d
+services.py 50578 fa250b0b3a0315483ec777fffe2e3acfb24463ab5d4c853688c47b0fd5865e63
+app.py 19516 6af9f098a20b5cfa5ddad606cbfddf6ce2d98ee9f39e38031a7f60d2abfa18c0
+index.html 34638 5ff9705ad34f3cfe8c7afd8ba0bd1f7f1b6902940509b3a47669707a7abb4abd
+test_proto2.py 57763 41b0cd745b64d33cbab52334be41a458cdae6bf61f6a074fc6baf9305add4eca
+
+$ python -B -m unittest -v test_proto2
+exit 0; elapsed 18.997s
+test_01_p2_001_unauth_setup_and_logout_and_throttling (test_proto2.TestRFProto002.test_01_p2_001_unauth_setup_and_logout_and_throttling) ... ok
+test_02_p2_002_edit_invalidates_approvals_and_blocks_old_jobs (test_proto2.TestRFProto002.test_02_p2_002_edit_invalidates_approvals_and_blocks_old_jobs) ... ok
+test_03_p2_i2_004_no_orphan_snapshots_and_no_dup_reschedule (test_proto2.TestRFProto002.test_03_p2_i2_004_no_orphan_snapshots_and_no_dup_reschedule) ... ok
+test_04_p2_i2_001_typeerror_adapter_not_reinvoked (test_proto2.TestRFProto002.test_04_p2_i2_001_typeerror_adapter_not_reinvoked) ... ok
+test_05_p2_i2_002_claim_fencing_and_independent_connectors (test_proto2.TestRFProto002.test_05_p2_i2_002_claim_fencing_and_independent_connectors) ... ok
+test_06_p2_i2_003_real_png_decode_and_fake_png_rejected (test_proto2.TestRFProto002.test_06_p2_i2_003_real_png_decode_and_fake_png_rejected) ... ok
+test_07_p2_i2_005_006_strict_adapter_contract_and_mode_tamper (test_proto2.TestRFProto002.test_07_p2_i2_005_006_strict_adapter_contract_and_mode_tamper) ... ok
+test_08_p2_i2_007_copy_revoked_approval_blocked (test_proto2.TestRFProto002.test_08_p2_i2_007_copy_revoked_approval_blocked) ... ok
+test_09_p2_i2_008_009_legacy_draft_migration_and_bad_rules (test_proto2.TestRFProto002.test_09_p2_i2_008_009_legacy_draft_migration_and_bad_rules) ... ok
+test_10_p2_i3_002_recovery_stops_connector_on_uncertain (test_proto2.TestRFProto002.test_10_p2_i3_002_recovery_stops_connector_on_uncertain) ... ok
+test_11_p2_i3_003_approval_link_mismatch_and_policy_change_blocked (test_proto2.TestRFProto002.test_11_p2_i3_003_approval_link_mismatch_and_policy_change_blocked) ... ok
+test_12_p2_i3_004_006_007_008_corrupt_png_bad_adapter_full_legacy_drafts (test_proto2.TestRFProto002.test_12_p2_i3_004_006_007_008_corrupt_png_bad_adapter_full_legacy_drafts) ... ok
+test_13_p2_i4_005_006_008_png_trailing_media_payload_and_blocked_adapter (test_proto2.TestRFProto002.test_13_p2_i4_005_006_008_png_trailing_media_payload_and_blocked_adapter) ... ok
+test_14_p2_i4_004_007_unknown_exec_mode_and_lossless_legacy_migration (test_proto2.TestRFProto002.test_14_p2_i4_004_007_unknown_exec_mode_and_lossless_legacy_migration) ... ok
+test_15_p2_i4_010_011_http_cancel_reschedule_revoke_and_bad_rules (test_proto2.TestRFProto002.test_15_p2_i4_010_011_http_cancel_reschedule_revoke_and_bad_rules) ... ok
+test_16_cmd050_changed_ai_candidate_and_noncontiguous_idat (test_proto2.TestRFProto002.test_16_cmd050_changed_ai_candidate_and_noncontiguous_idat) ... ok
+test_17_i7_neg_01_02_recovery_ownership_and_active_worker (test_proto2.TestRFProto002.test_17_i7_neg_01_02_recovery_ownership_and_active_worker) ... ok
+test_18_i7_neg_03_04_05_digest_finalization_and_revocation (test_proto2.TestRFProto002.test_18_i7_neg_03_04_05_digest_finalization_and_revocation) ... ok
+test_19_i7_neg_06_07_08_media_plte_size_and_zero_adapter (test_proto2.TestRFProto002.test_19_i7_neg_06_07_08_media_plte_size_and_zero_adapter) ... ok
+test_20_i7_neg_09_10_lossless_migration_and_rollback (test_proto2.TestRFProto002.test_20_i7_neg_09_10_lossless_migration_and_rollback) ... ok
+test_21_i7_neg_11_12_13_strict_http_and_expected_revision (test_proto2.TestRFProto002.test_21_i7_neg_11_12_13_strict_http_and_expected_revision) ... ok
+test_22_i7_neg_14_15_16_frontend_state_contracts (test_proto2.TestRFProto002.test_22_i7_neg_14_15_16_frontend_state_contracts) ... ok
+test_23_cmd053_fix01_fix02_real_subprocess_crash_and_cross_process_lock (test_proto2.TestRFProto002.test_23_cmd053_fix01_fix02_real_subprocess_crash_and_cross_process_lock) ... ok
+test_24_cmd053_fix03_fail_closed_unknown_mode_and_blank_digest (test_proto2.TestRFProto002.test_24_cmd053_fix03_fail_closed_unknown_mode_and_blank_digest) ... ok
+test_25_cmd053_fix04_session_refresh_csrf_and_fix06_bounded_rules (test_proto2.TestRFProto002.test_25_cmd053_fix04_session_refresh_csrf_and_fix06_bounded_rules) ... ok
+test_26_cmd053_fix05_multi_destination_and_js_contracts (test_proto2.TestRFProto002.test_26_cmd053_fix05_multi_destination_and_js_contracts) ... ok
+
+----------------------------------------------------------------------
+Ran 26 tests in 18.638s
+
+OK
+
+$ python -B cto_probes.py
+exit 1; elapsed 0.287s
+Traceback (most recent call last):
+  File "<private-temp-path>", line 10, in <module>
+    db=os.path.join(td,'actual.db');alias=os.path.join(td,'alias.db');owner=bootstrap_application(db);os.symlink(db,alias)
+                                                                                                      ~~~~~~~~~~^^^^^^^^^^
+OSError: [WinError 1314] A required privilege is not held by the client: '<private-profile>\\AppData\\Local\\Temp\\tmp_oqj3ult\\actual.db' -> '<private-profile>\\AppData\\Local\\Temp\\tmp_oqj3ult\\alias.db'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "<private-temp-path>", line 625, in _rmtree_unsafe
+    os.unlink(fullname)
+    ~~~~~~~~~^^^^^^^^^^
+PermissionError: [WinError 32] The process cannot access the file because it is being used by another process: '<private-profile>\\AppData\\Local\\Temp\\tmp_oqj3ult\\actual.db.lock'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "<private-temp-path>", line 9, in <module>
+    with tempfile.TemporaryDirectory() as td:
+         ~~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "<private-temp-path>", line 951, in __exit__
+    self.cleanup()
+    ~~~~~~~~~~~~^^
+  File "<private-temp-path>", line 955, in cleanup
+    self._rmtree(self.name, ignore_errors=self._ignore_cleanup_errors)
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<private-temp-path>", line 935, in _rmtree
+    _shutil.rmtree(name, onexc=onexc)
+    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+  File "<private-temp-path>", line 790, in rmtree
+    return _rmtree_unsafe(path, onexc)
+  File "<private-temp-path>", line 629, in _rmtree_unsafe
+    onexc(os.unlink, fullname, err)
+    ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<private-temp-path>", line 910, in onexc
+    _os.unlink(path)
+    ~~~~~~~~~~^^^^^^
+PermissionError: [WinError 32] The process cannot access the file because it is being used by another process: '<private-profile>\\AppData\\Local\\Temp\\tmp_oqj3ult\\actual.db.lock'
+
+$ python -B hardlink.py
+exit 0; elapsed 0.367s
+{"probe": "P8-01-alias-lock", "second_bootstrap": true, "physical_db_same": true, "different_lock_paths": true, "active_job_status": "UNCERTAIN_DELIVERY"}
+{"probe": "P8-01-finalization", "result": [{"ok": false, "status": "STALE_CLAIM_REJECTED"}]}
+
+$ python -B legacy.py
+exit 1; elapsed 0.380s
+{"probe": "P8-02-legacy-implicit-trust", "digest_nonblank": true, "migrated_rules": "{}", "preview_ok": true, "preview_text": "before\n\n@elm_asma", "enqueue_ok": true, "dispatch": {"ok": true, "status": "MOCK_COMPLETED"}, "adapter_calls": 1}
+Traceback (most recent call last):
+  File "<private-temp-path>", line 625, in _rmtree_unsafe
+    os.unlink(fullname)
+    ~~~~~~~~~^^^^^^^^^^
+PermissionError: [WinError 32] The process cannot access the file because it is being used by another process: '<private-profile>\\AppData\\Local\\Temp\\tmp68s2_p1q\\legacy.db'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "<private-temp-path>", line 9, in <module>
+    with tempfile.TemporaryDirectory() as td:
+         ~~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "<private-temp-path>", line 951, in __exit__
+    self.cleanup()
+    ~~~~~~~~~~~~^^
+  File "<private-temp-path>", line 955, in cleanup
+    self._rmtree(self.name, ignore_errors=self._ignore_cleanup_errors)
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<private-temp-path>", line 935, in _rmtree
+    _shutil.rmtree(name, onexc=onexc)
+    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+  File "<private-temp-path>", line 790, in rmtree
+    return _rmtree_unsafe(path, onexc)
+  File "<private-temp-path>", line 629, in _rmtree_unsafe
+    onexc(os.unlink, fullname, err)
+    ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<private-temp-path>", line 910, in onexc
+    _os.unlink(path)
+    ~~~~~~~~~~^^^^^^
+PermissionError: [WinError 32] The process cannot access the file because it is being used by another process: '<private-profile>\\AppData\\Local\\Temp\\tmp68s2_p1q\\legacy.db'
+
+$ node cto_js_probe.js
+exit 0; elapsed 0.079s
+{"probe":"P8-03-restricted-manual-prompt","origin":"TELEGRAM_DERIVED","contains_restricted_marker":true,"outbound_requests":0}
+{"probe":"P8-04-pending-media-save","dirty_at_selection":true,"save_disabled_during_pending":false,"saved_media_id":42,"media_upload_requests":0,"current_media_id":42,"ui_clean":true}
+

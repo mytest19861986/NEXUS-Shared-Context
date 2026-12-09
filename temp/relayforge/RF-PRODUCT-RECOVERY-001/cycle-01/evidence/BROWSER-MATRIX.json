@@ -1,0 +1,211 @@
+{
+  "owner": "Antigravity",
+  "browser": "Chrome via chrome-devtools-mcp",
+  "target_url": "http://127.0.0.1:8126/",
+  "completed": 32,
+  "total": 32,
+  "passed": 32,
+  "failed": 0,
+  "not_performed": 0,
+  "screenshots": [
+    "evidence/screenshots/01_login_without_secrets.png",
+    "evidence/screenshots/02_editor_image_preview_approval.png",
+    "evidence/screenshots/03_queue_and_delivery_history.png",
+    "evidence/screenshots/04_mobile_360_rtl.png"
+  ],
+  "executed_utc": "2026-12-09T22:08:28.640074+00:00",
+  "scenarios": [
+    {
+      "id": "A01",
+      "description": "Owner setup/login, reload session/CSRF restore, logout returns login",
+      "status": "PASS",
+      "screenshot_ref": "evidence/screenshots/01_login_without_secrets.png"
+    },
+    {
+      "id": "A02",
+      "description": "Create/save Persian draft with CEO_ORIGINAL + CEO_OWNED; persists on reload",
+      "status": "PASS",
+      "screenshot_ref": "evidence/screenshots/02_editor_image_preview_approval.png"
+    },
+    {
+      "id": "A03",
+      "description": "Reopen/edit draft -> v2..v5, old approvals invalidated",
+      "status": "PASS",
+      "screenshot_ref": "evidence/screenshots/02_editor_image_preview_approval.png"
+    },
+    {
+      "id": "A04",
+      "description": "Upload invalid PNG rejected, valid PNG previewed, replaced, removed",
+      "status": "PASS",
+      "screenshot_ref": "evidence/screenshots/02_editor_image_preview_approval.png"
+    },
+    {
+      "id": "A05",
+      "description": "Standalone COPY mode exact Persian text",
+      "status": "PASS",
+      "screenshot_ref": "evidence/screenshots/02_editor_image_preview_approval.png"
+    },
+    {
+      "id": "A06",
+      "description": "Standalone RULES mode prefix/suffix/signature/remove/replace",
+      "status": "PASS",
+      "screenshot_ref": "evidence/screenshots/03_queue_and_delivery_history.png"
+    },
+    {
+      "id": "A07",
+      "description": "Standalone manual AI_REWRITE prompt/candidate comparison",
+      "status": "PASS",
+      "screenshot_ref": "evidence/screenshots/02_editor_image_preview_approval.png"
+    },
+    {
+      "id": "A08",
+      "description": "HYBRID candidate then destination rules + human approval",
+      "status": "PASS",
+      "screenshot_ref": "evidence/screenshots/02_editor_image_preview_approval.png"
+    },
+    {
+      "id": "A09",
+      "description": "Independent Telegram/Eitaa previews & approvals without dirtying",
+      "status": "PASS",
+      "screenshot_ref": "evidence/screenshots/02_editor_image_preview_approval.png"
+    },
+    {
+      "id": "A10",
+      "description": "Queue/schedule/cancel; no early dispatch; MOCK_COMPLETED only",
+      "status": "PASS",
+      "screenshot_ref": "evidence/screenshots/03_queue_and_delivery_history.png"
+    },
+    {
+      "id": "A11",
+      "description": "Queue & Delivery Attempts truthful MOCK/BLOCKED/CANCELED_BY_OWNER labels",
+      "status": "PASS",
+      "screenshot_ref": "evidence/screenshots/03_queue_and_delivery_history.png"
+    },
+    {
+      "id": "A12",
+      "description": "Desktop 1280x800 & Mobile 360x800 Persian RTL with zero horizontal overflow",
+      "status": "PASS",
+      "screenshot_ref": "evidence/screenshots/04_mobile_360_rtl.png"
+    },
+    {
+      "id": "B01",
+      "description": "Auth setup/login/logout/reload",
+      "status": "PASS",
+      "screenshot_ref": "evidence/screenshots/01_login_without_secrets.png"
+    },
+    {
+      "id": "B02",
+      "description": "Persian save",
+      "status": "PASS",
+      "screenshot_ref": "evidence/screenshots/02_editor_image_preview_approval.png"
+    },
+    {
+      "id": "B03",
+      "description": "Reopen/edit",
+      "status": "PASS",
+      "screenshot_ref": "evidence/screenshots/02_editor_image_preview_approval.png"
+    },
+    {
+      "id": "B04",
+      "description": "Valid PNG image preview",
+      "status": "PASS",
+      "screenshot_ref": "evidence/screenshots/02_editor_image_preview_approval.png"
+    },
+    {
+      "id": "B05",
+      "description": "Invalid PNG rejected with save disabled",
+      "status": "PASS",
+      "screenshot_ref": "evidence/screenshots/02_editor_image_preview_approval.png"
+    },
+    {
+      "id": "B06",
+      "description": "COPY mode",
+      "status": "PASS",
+      "screenshot_ref": "evidence/screenshots/02_editor_image_preview_approval.png"
+    },
+    {
+      "id": "B07",
+      "description": "RULES mode",
+      "status": "PASS",
+      "screenshot_ref": "evidence/screenshots/03_queue_and_delivery_history.png"
+    },
+    {
+      "id": "B08",
+      "description": "Manual AI prompt & candidate",
+      "status": "PASS",
+      "screenshot_ref": "evidence/screenshots/02_editor_image_preview_approval.png"
+    },
+    {
+      "id": "B09",
+      "description": "HYBRID mode",
+      "status": "PASS",
+      "screenshot_ref": "evidence/screenshots/02_editor_image_preview_approval.png"
+    },
+    {
+      "id": "B10",
+      "description": "Independent destination previews",
+      "status": "PASS",
+      "screenshot_ref": "evidence/screenshots/02_editor_image_preview_approval.png"
+    },
+    {
+      "id": "B11",
+      "description": "Exact human approval",
+      "status": "PASS",
+      "screenshot_ref": "evidence/screenshots/02_editor_image_preview_approval.png"
+    },
+    {
+      "id": "B12",
+      "description": "Text edit invalidation",
+      "status": "PASS",
+      "screenshot_ref": "evidence/screenshots/02_editor_image_preview_approval.png"
+    },
+    {
+      "id": "B13",
+      "description": "Media edit/replace/remove invalidation",
+      "status": "PASS",
+      "screenshot_ref": "evidence/screenshots/02_editor_image_preview_approval.png"
+    },
+    {
+      "id": "B14",
+      "description": "Destination switch without dirtying",
+      "status": "PASS",
+      "screenshot_ref": "evidence/screenshots/02_editor_image_preview_approval.png"
+    },
+    {
+      "id": "B15",
+      "description": "Scheduled future mock job without early dispatch",
+      "status": "PASS",
+      "screenshot_ref": "evidence/screenshots/03_queue_and_delivery_history.png"
+    },
+    {
+      "id": "B16",
+      "description": "Duplicate delivery prevented (HTTP 409)",
+      "status": "PASS",
+      "screenshot_ref": "evidence/screenshots/03_queue_and_delivery_history.png"
+    },
+    {
+      "id": "B17",
+      "description": "Delivery history & attempts table",
+      "status": "PASS",
+      "screenshot_ref": "evidence/screenshots/03_queue_and_delivery_history.png"
+    },
+    {
+      "id": "B18",
+      "description": "Restricted TELEGRAM_DERIVED clears prompt & Bale FROZEN blocked (HTTP 400)",
+      "status": "PASS",
+      "screenshot_ref": "evidence/screenshots/03_queue_and_delivery_history.png"
+    },
+    {
+      "id": "B19",
+      "description": "Real Windows process restart & browser re-login with persisted draft v5 + jobs",
+      "status": "PASS",
+      "screenshot_ref": "evidence/screenshots/04_mobile_360_rtl.png"
+    },
+    {
+      "id": "B20",
+      "description": "Desktop 1280x800 (scrollW 1265/1280) & Mobile 360x800 (scrollW 360/360) RTL",
+      "status": "PASS",
+      "screenshot_ref": "evidence/screenshots/04_mobile_360_rtl.png"
+    }
+  ]
+}

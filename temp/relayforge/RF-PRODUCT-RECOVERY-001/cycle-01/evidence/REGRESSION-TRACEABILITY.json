@@ -1,0 +1,146 @@
+{
+  "platform": "Windows; Python 3.13.14; Node 26.14.0",
+  "evidence": "REGRESSION-RAW.txt",
+  "codex_scope_status": "Tests passed; browser acceptance pending",
+  "recovery": {
+    "R01": {
+      "result": "PASS",
+      "executable_tests": [
+        "test_r01_duplicate_and_aliases_leave_sending_claim_intact",
+        "test_r01_parent_directory_alias_is_excluded",
+        "test_17_i7_neg_01_02_recovery_ownership_and_active_worker",
+        "test_23_cmd053_fix01_fix02_real_subprocess_crash_and_cross_process_lock"
+      ]
+    },
+    "R02": {
+      "result": "PASS",
+      "executable_tests": [
+        "test_r02_fresh_migration_preserves_raw_rules_and_requires_explicit_save",
+        "test_r02_existing_digest_approval_and_snapshot_do_not_override_quarantine",
+        "test_r02_quarantine_schema_and_records_roll_back_together",
+        "test_09_p2_i2_008_009_legacy_draft_migration_and_bad_rules",
+        "test_20_i7_neg_09_10_lossless_migration_and_rollback",
+        "test_24_cmd053_fix03_fail_closed_unknown_mode_and_blank_digest"
+      ]
+    },
+    "R03": {
+      "result": "PASS",
+      "executable_tests": [
+        "restrictedManualAi",
+        "test_r03_restricted_fields_and_modes_fail_closed",
+        "test_r05_http_setup_login_restart_and_restricted_save"
+      ]
+    },
+    "R04": {
+      "result": "PASS",
+      "executable_tests": [
+        "guardedMediaSave",
+        "staleMediaAndPreview",
+        "logoutAndStaleApproval",
+        "test_r02_existing_digest_approval_and_snapshot_do_not_override_quarantine",
+        "test_19_i7_neg_06_07_08_media_plte_size_and_zero_adapter",
+        "test_22_i7_neg_14_15_16_frontend_state_contracts"
+      ]
+    },
+    "R05": {
+      "result": "PASS",
+      "executable_tests": [
+        "test_r05_http_setup_login_restart_and_restricted_save",
+        "test_r05_startup_fault_releases_ownership_and_bind_conflict_leaves_no_database",
+        "test_23_cmd053_fix01_fix02_real_subprocess_crash_and_cross_process_lock"
+      ]
+    }
+  },
+  "RG01..RG20": {
+    "canonical_mapping": "Exact original wording unavailable; no individual ID assignment inferred.",
+    "themes": {
+      "auth/session, Host/Origin/CSRF": [
+        "test_01_p2_001_unauth_setup_and_logout_and_throttling",
+        "test_21_i7_neg_11_12_13_strict_http_and_expected_revision",
+        "test_25_cmd053_fix04_session_refresh_csrf_and_fix06_bounded_rules"
+      ],
+      "preview/approval, snapshot, revision/revocation": [
+        "test_02_p2_002_edit_invalidates_approvals_and_blocks_old_jobs",
+        "test_03_p2_i2_004_no_orphan_snapshots_and_no_dup_reschedule",
+        "test_08_p2_i2_007_copy_revoked_approval_blocked",
+        "test_11_p2_i3_003_approval_link_mismatch_and_policy_change_blocked",
+        "test_16_cmd050_changed_ai_candidate_and_noncontiguous_idat",
+        "test_18_i7_neg_03_04_05_digest_finalization_and_revocation",
+        "test_24_cmd053_fix03_fail_closed_unknown_mode_and_blank_digest"
+      ],
+      "origin/rights, frozen connectors": [
+        "test_11_p2_i3_003_approval_link_mismatch_and_policy_change_blocked",
+        "test_15_p2_i4_010_011_http_cancel_reschedule_revoke_and_bad_rules",
+        "test_21_i7_neg_11_12_13_strict_http_and_expected_revision"
+      ],
+      "media boundaries": [
+        "test_06_p2_i2_003_real_png_decode_and_fake_png_rejected",
+        "test_12_p2_i3_004_006_007_008_corrupt_png_bad_adapter_full_legacy_drafts",
+        "test_13_p2_i4_005_006_008_png_trailing_media_payload_and_blocked_adapter",
+        "test_16_cmd050_changed_ai_candidate_and_noncontiguous_idat",
+        "test_19_i7_neg_06_07_08_media_plte_size_and_zero_adapter"
+      ],
+      "no early dispatch, duplicate/concurrency, stop controls": [
+        "test_03_p2_i2_004_no_orphan_snapshots_and_no_dup_reschedule",
+        "test_05_p2_i2_002_claim_fencing_and_independent_connectors",
+        "test_10_p2_i3_002_recovery_stops_connector_on_uncertain",
+        "test_15_p2_i4_010_011_http_cancel_reschedule_revoke_and_bad_rules",
+        "test_17_i7_neg_01_02_recovery_ownership_and_active_worker",
+        "test_23_cmd053_fix01_fix02_real_subprocess_crash_and_cross_process_lock",
+        "test_26_cmd053_fix05_multi_destination_and_js_contracts"
+      ],
+      "malformed adapter, ambiguous result, interrupted recovery": [
+        "test_04_p2_i2_001_typeerror_adapter_not_reinvoked",
+        "test_07_p2_i2_005_006_strict_adapter_contract_and_mode_tamper",
+        "test_10_p2_i3_002_recovery_stops_connector_on_uncertain",
+        "test_12_p2_i3_004_006_007_008_corrupt_png_bad_adapter_full_legacy_drafts",
+        "test_23_cmd053_fix01_fix02_real_subprocess_crash_and_cross_process_lock"
+      ],
+      "migrations": [
+        "test_09_p2_i2_008_009_legacy_draft_migration_and_bad_rules",
+        "test_12_p2_i3_004_006_007_008_corrupt_png_bad_adapter_full_legacy_drafts",
+        "test_14_p2_i4_004_007_unknown_exec_mode_and_lossless_legacy_migration",
+        "test_20_i7_neg_09_10_lossless_migration_and_rollback"
+      ],
+      "four modes, destination rules, persistence, rendering": [
+        "test_09_p2_i2_008_009_legacy_draft_migration_and_bad_rules",
+        "test_16_cmd050_changed_ai_candidate_and_noncontiguous_idat",
+        "test_22_i7_neg_14_15_16_frontend_state_contracts",
+        "test_23_cmd053_fix01_fix02_real_subprocess_crash_and_cross_process_lock",
+        "test_25_cmd053_fix04_session_refresh_csrf_and_fix06_bounded_rules",
+        "test_26_cmd053_fix05_multi_destination_and_js_contracts"
+      ]
+    }
+  },
+  "I7-NEG": {
+    "test_17_i7_neg_01_02_recovery_ownership_and_active_worker": "PASS",
+    "test_18_i7_neg_03_04_05_digest_finalization_and_revocation": "PASS",
+    "test_19_i7_neg_06_07_08_media_plte_size_and_zero_adapter": "PASS",
+    "test_20_i7_neg_09_10_lossless_migration_and_rollback": "PASS",
+    "test_21_i7_neg_11_12_13_strict_http_and_expected_revision": "PASS",
+    "test_22_i7_neg_14_15_16_frontend_state_contracts": "PASS"
+  },
+  "FIX": {
+    "test_23_cmd053_fix01_fix02_real_subprocess_crash_and_cross_process_lock": "PASS",
+    "test_24_cmd053_fix03_fail_closed_unknown_mode_and_blank_digest": "PASS",
+    "test_25_cmd053_fix04_session_refresh_csrf_and_fix06_bounded_rules": "PASS",
+    "test_26_cmd053_fix05_multi_destination_and_js_contracts": "PASS"
+  },
+  "historical_fact_guard": {
+    "status": "FAIL",
+    "fixture_ids": [
+      "FG-REG001",
+      "FG-REG002",
+      "FG-REG003",
+      "FG-REG004",
+      "FG-REG005",
+      "FG-REG006"
+    ],
+    "fixture_files": "Unavailable",
+    "candidate_policy_tests": [
+      "restrictedManualAi",
+      "test_r03_restricted_fields_and_modes_fail_closed",
+      "test_r05_http_setup_login_restart_and_restricted_save"
+    ]
+  }
+}
