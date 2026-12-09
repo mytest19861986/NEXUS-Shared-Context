@@ -1,0 +1,22 @@
+# Iteration 7 to Iteration 8 Change Register (`CMD-053`)
+
+- **Frozen Candidate Commit**: `2672c3a5c8b8932333393ff4098fce24143d31fa`
+- **Modified Files**: `auth.py`, `migrations.py`, `services.py`, `app.py`, `index.html`, `test_proto2.py` (`config.py` unchanged).
+- **Functional Changes**:
+  - `FIX-01` (`migrations.py`): `recover_with_lock` recovers `SENDING` jobs to `UNCERTAIN_DELIVERY` and holds only affected connectors.
+  - `FIX-02` (`migrations.py`, `app.py`): `canonical_lock_path` + `_LOCK_SECRET` capability token.
+  - `FIX-03` (`services.py`): Explicit `ALLOWED_MODES` check and non-empty `revision_digest` requirement.
+  - `FIX-04` (`auth.py`, `app.py`, `index.html`): `get_session_csrf`, `/api/auth/status` CSRF restoration, `handleUnauthorized` 401 reset.
+  - `FIX-05` (`index.html`): `onDestinationChange()` decoupled from `isDirty`.
+  - `FIX-06` (`services.py`): Non-empty replacement search string & `MAX_TEXT_LENGTH` guard.
+  - `FIX-07` (`test_proto2.py`): Deterministic `2,093,895`-byte PNG fixture + oversize rejection + `test_23`–`test_26`.
+- **Existing Test Changes**:
+  - `test_10`: Updated lock path to canonical `self.db_path + '.lock'`.
+  - `test_19`: Updated `big_png` fixture to deterministic `make_valid_png(800, 872, compress_level=0)`.
+  - `test_23`: Fixed `delivery_attempts.outcome_status` column name and removed eager `proc_a.stderr.read()` deadlock.
+  - `test_24`: Accepted `(400, 409)` for `blank_digest`.
+- **Open CTO Findings Preserved (Unmodified)**:
+  - `RF-P2-I8-001` (HIGH): DB path alias second bootstrap.
+  - `RF-P2-I8-002` (HIGH): Legacy draft migration trusted digest despite lost rules.
+  - `RF-P2-I8-003` (HIGH): `TELEGRAM_DERIVED` can enter manual AI prompt JS.
+  - `RF-P2-I8-004` (HIGH): Pending media upload save race.

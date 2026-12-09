@@ -1,0 +1,30 @@
+{
+  "schema_version": "1.0.0",
+  "audit_task_id": "NEXUS-TEAM-UTIL-001",
+  "ecc_schema": "ecc.install.v1",
+  "invocation_mechanism": "invoke_subagent (Antigravity parallel subagent tool)",
+  "parallel_execution_supported": true,
+  "max_concurrent_specialists": 3,
+  "active_agents": [
+    {"name": "gan-generator", "path": ".agents/agents/gan-generator.md", "write_tools": true, "status": "EXECUTION_VERIFIED"},
+    {"name": "tdd-guide", "path": ".agents/agents/tdd-guide.md", "write_tools": true, "status": "EXECUTION_VERIFIED"},
+    {"name": "security-reviewer", "path": ".agents/agents/security-reviewer.md", "write_tools": false, "status": "BLOCKED"},
+    {"name": "architect", "path": ".agents/agents/architect.md", "write_tools": false, "status": "INSTALLED_NOT_TESTED"},
+    {"name": "code-explorer", "path": ".agents/agents/code-explorer.md", "write_tools": false, "status": "INSTALLED_NOT_TESTED"},
+    {"name": "code-reviewer", "path": ".agents/agents/code-reviewer.md", "write_tools": false, "status": "INSTALLED_NOT_TESTED"},
+    {"name": "database-reviewer", "path": ".agents/agents/database-reviewer.md", "write_tools": false, "status": "INSTALLED_NOT_TESTED"},
+    {"name": "e2e-runner", "path": ".agents/agents/e2e-runner.md", "write_tools": true, "status": "INSTALLED_NOT_TESTED"},
+    {"name": "gan-evaluator", "path": ".agents/agents/gan-evaluator.md", "write_tools": false, "status": "INSTALLED_NOT_TESTED"},
+    {"name": "gan-planner", "path": ".agents/agents/gan-planner.md", "write_tools": false, "status": "INSTALLED_NOT_TESTED"},
+    {"name": "loop-operator", "path": ".agents/agents/loop-operator.md", "write_tools": false, "status": "INSTALLED_NOT_TESTED"},
+    {"name": "performance-optimizer", "path": ".agents/agents/performance-optimizer.md", "write_tools": false, "status": "INSTALLED_NOT_TESTED"},
+    {"name": "planner", "path": ".agents/agents/planner.md", "write_tools": false, "status": "INSTALLED_NOT_TESTED"},
+    {"name": "react-build-resolver", "path": ".agents/agents/react-build-resolver.md", "write_tools": true, "status": "INSTALLED_NOT_TESTED"},
+    {"name": "react-reviewer", "path": ".agents/agents/react-reviewer.md", "write_tools": false, "status": "INSTALLED_NOT_TESTED"},
+    {"name": "typescript-reviewer", "path": ".agents/agents/typescript-reviewer.md", "write_tools": false, "status": "INSTALLED_NOT_TESTED"},
+    {"name": "agent-evaluator", "path": ".agents/agents/agent-evaluator.md", "write_tools": false, "status": "INSTALLED_NOT_TESTED"}
+  ],
+  "active_skills_count": 19,
+  "skills_note": "ECC skills are instruction procedures loaded into an agent context, not independent executing actors.",
+  "operational_readiness": "NOT_FULLY_VERIFIED"
+}

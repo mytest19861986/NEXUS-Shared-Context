@@ -1,0 +1,190 @@
+{
+  "schema_version": "1.0.0",
+  "candidate_commit": "2672c3a5c8b8932333393ff4098fce24143d31fa",
+  "a01_to_a12": [
+    {
+      "id": "A01",
+      "name": "Login, refresh, logout",
+      "status": "PARTIAL",
+      "evidence_type": "REAL_CHROME_BROWSER + UNIT_TEST",
+      "detail": "Login & refresh CSRF restore verified in Chrome; logout 401 verified in test_01 (not clicked in Chrome)"
+    },
+    {
+      "id": "A02",
+      "name": "Create & save Persian draft",
+      "status": "PASS",
+      "evidence_type": "REAL_CHROME_BROWSER"
+    },
+    {
+      "id": "A03",
+      "name": "Reopen & edit complete draft",
+      "status": "PASS",
+      "evidence_type": "REAL_CHROME_BROWSER + HTTP_INTEGRATION"
+    },
+    {
+      "id": "A04",
+      "name": "Upload, render, replace, remove image",
+      "status": "PARTIAL",
+      "evidence_type": "REAL_CHROME_BROWSER",
+      "detail": "Upload, replace invalidation, removeMedia verified in Chrome; pending-upload save race RF-P2-I8-004 OPEN"
+    },
+    {
+      "id": "A05",
+      "name": "COPY mode",
+      "status": "PARTIAL",
+      "evidence_type": "UNIT_TEST + REAL_CHROME_BROWSER_ITER7"
+    },
+    {
+      "id": "A06",
+      "name": "RULES mode independently",
+      "status": "PARTIAL",
+      "evidence_type": "UNIT_TEST + HTTP_INTEGRATION",
+      "detail": "Standalone RULES not separately clicked in Iter 8 Chrome"
+    },
+    {
+      "id": "A07",
+      "name": "Manual AI_REWRITE independently",
+      "status": "PARTIAL",
+      "evidence_type": "UNIT_TEST + HTTP_INTEGRATION",
+      "detail": "Standalone AI_REWRITE not separately clicked in Iter 8 Chrome"
+    },
+    {
+      "id": "A08",
+      "name": "HYBRID mode",
+      "status": "PASS",
+      "evidence_type": "REAL_CHROME_BROWSER"
+    },
+    {
+      "id": "A09",
+      "name": "Distinct Telegram & Eitaa previews/approvals",
+      "status": "PASS",
+      "evidence_type": "REAL_CHROME_BROWSER"
+    },
+    {
+      "id": "A10",
+      "name": "Queue, schedule, reschedule, cancel",
+      "status": "PARTIAL",
+      "evidence_type": "REAL_CHROME_BROWSER + HTTP_INTEGRATION",
+      "detail": "Schedule verified in Iter 8 Chrome; reschedule/cancel verified in Iter 7 Chrome & test_15"
+    },
+    {
+      "id": "A11",
+      "name": "Delivery history & attempts",
+      "status": "PASS",
+      "evidence_type": "REAL_CHROME_BROWSER + UNIT_TEST"
+    },
+    {
+      "id": "A12",
+      "name": "Desktop & 360px mobile layout",
+      "status": "PARTIAL",
+      "evidence_type": "REAL_CHROME_BROWSER",
+      "detail": "360x800 scrollWidth=360 verified via evaluate_script in Iter 7; Iter 8 mobile screenshot NOT_AVAILABLE (MCP timeout)"
+    }
+  ],
+  "b01_to_b20": [
+    {
+      "id": "B01",
+      "status": "PARTIAL",
+      "evidence_type": "REAL_CHROME_BROWSER + HTTP_INTEGRATION"
+    },
+    {
+      "id": "B02",
+      "status": "PASS",
+      "evidence_type": "REAL_CHROME_BROWSER"
+    },
+    {
+      "id": "B03",
+      "status": "PASS",
+      "evidence_type": "REAL_CHROME_BROWSER"
+    },
+    {
+      "id": "B04",
+      "status": "PASS",
+      "evidence_type": "REAL_CHROME_BROWSER"
+    },
+    {
+      "id": "B05",
+      "status": "PARTIAL",
+      "evidence_type": "UNIT_TEST + HTTP_INTEGRATION",
+      "detail": "Invalid PNG tested via backend/HTTP, not clicked in Chrome"
+    },
+    {
+      "id": "B06",
+      "status": "PARTIAL",
+      "evidence_type": "UNIT_TEST"
+    },
+    {
+      "id": "B07",
+      "status": "PARTIAL",
+      "evidence_type": "UNIT_TEST"
+    },
+    {
+      "id": "B08",
+      "status": "PASS",
+      "evidence_type": "REAL_CHROME_BROWSER"
+    },
+    {
+      "id": "B09",
+      "status": "PASS",
+      "evidence_type": "REAL_CHROME_BROWSER"
+    },
+    {
+      "id": "B10",
+      "status": "PASS",
+      "evidence_type": "REAL_CHROME_BROWSER"
+    },
+    {
+      "id": "B11",
+      "status": "PASS",
+      "evidence_type": "REAL_CHROME_BROWSER"
+    },
+    {
+      "id": "B12",
+      "status": "PARTIAL",
+      "evidence_type": "UNIT_TEST + STATIC_SOURCE_ASSERTION"
+    },
+    {
+      "id": "B13",
+      "status": "PASS",
+      "evidence_type": "REAL_CHROME_BROWSER"
+    },
+    {
+      "id": "B14",
+      "status": "PASS",
+      "evidence_type": "REAL_CHROME_BROWSER"
+    },
+    {
+      "id": "B15",
+      "status": "PASS",
+      "evidence_type": "REAL_CHROME_BROWSER + UNIT_TEST"
+    },
+    {
+      "id": "B16",
+      "status": "PARTIAL",
+      "evidence_type": "UNIT_TEST"
+    },
+    {
+      "id": "B17",
+      "status": "PASS",
+      "evidence_type": "REAL_CHROME_BROWSER"
+    },
+    {
+      "id": "B18",
+      "status": "PARTIAL",
+      "evidence_type": "UNIT_TEST + STATIC_SOURCE_INSPECTION",
+      "detail": "RF-P2-I8-003 OPEN for TELEGRAM_DERIVED in manual AI prompt JS"
+    },
+    {
+      "id": "B19",
+      "status": "PARTIAL",
+      "evidence_type": "UNIT_TEST",
+      "detail": "Real subprocess crash/restart verified in test_23; not tested via Chrome UI"
+    },
+    {
+      "id": "B20",
+      "status": "PARTIAL",
+      "evidence_type": "REAL_CHROME_BROWSER",
+      "detail": "360px scrollWidth=360 verified; mobile screenshot NOT_AVAILABLE"
+    }
+  ]
+}

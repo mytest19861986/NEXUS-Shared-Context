@@ -1,0 +1,110 @@
+{
+  "schema_version": "1.0.0",
+  "command_id": "MSG-20261210-CTO-CMD055-EXEC01",
+  "project_id": "relayforge",
+  "task_id": "RF-PROTO-002",
+  "authoritative_source_commit": "2672c3a5c8b8932333393ff4098fce24143d31fa",
+  "generated_utc": "2026-12-09T21:27:03.814910+00:00",
+  "artifact_count": 14,
+  "total_bytes": 38050,
+  "artifacts": [
+    {
+      "path": "temp/relayforge/RF-PROTO-002/iteration-08/evidence/BROWSER-ACCEPTANCE-MATRIX.json",
+      "filename": "BROWSER-ACCEPTANCE-MATRIX.json",
+      "bytes": 5267,
+      "sha256": "91307eab83577fa61029e842c4d8732d98b06d919190dfa1f08d65249f148417",
+      "sanitized": true
+    },
+    {
+      "path": "temp/relayforge/RF-PROTO-002/iteration-08/evidence/BROWSER-EXECUTION-EVIDENCE.md",
+      "filename": "BROWSER-EXECUTION-EVIDENCE.md",
+      "bytes": 1409,
+      "sha256": "5649eb72da694b5ebfdf548cf919be9eb93290ae991431aff6b949e08bd2308b",
+      "sanitized": true
+    },
+    {
+      "path": "temp/relayforge/RF-PROTO-002/iteration-08/evidence/ECC-RUNTIME-INVENTORY.json",
+      "filename": "ECC-RUNTIME-INVENTORY.json",
+      "bytes": 2735,
+      "sha256": "515d846578d0fc39d7afe343c14ae8145ba047125a545cfc4f41196e63cf54c1",
+      "sanitized": true
+    },
+    {
+      "path": "temp/relayforge/RF-PROTO-002/iteration-08/evidence/FACT-GUARD-REGRESSION-EVIDENCE.json",
+      "filename": "FACT-GUARD-REGRESSION-EVIDENCE.json",
+      "bytes": 1301,
+      "sha256": "b27d4f8c03faeaa4e03606bab81a717456682f448cd7ec6784f5842cfc192120",
+      "sanitized": true
+    },
+    {
+      "path": "temp/relayforge/RF-PROTO-002/iteration-08/evidence/FALLBACK-REGISTER.jsonl",
+      "filename": "FALLBACK-REGISTER.jsonl",
+      "bytes": 1071,
+      "sha256": "46d5e929782c051b628df823e90927628135b66a81f145cfd8ac4e952329a063",
+      "sanitized": true
+    },
+    {
+      "path": "temp/relayforge/RF-PROTO-002/iteration-08/evidence/INFRASTRUCTURE-FREEZE-STATUS.md",
+      "filename": "INFRASTRUCTURE-FREEZE-STATUS.md",
+      "bytes": 868,
+      "sha256": "2e9e4f14d266df218a669c1b19a10589e284bb653b9cdd2807068417a98375b3",
+      "sanitized": true
+    },
+    {
+      "path": "temp/relayforge/RF-PROTO-002/iteration-08/evidence/INVOCATION-LEDGER.jsonl",
+      "filename": "INVOCATION-LEDGER.jsonl",
+      "bytes": 2388,
+      "sha256": "c7a24660aae349c1c9ef36fd617305b601814d699644ca4d2da7ed37565b2dc5",
+      "sanitized": true
+    },
+    {
+      "path": "temp/relayforge/RF-PROTO-002/iteration-08/evidence/ITER07-ITER08-CHANGE-REGISTER.md",
+      "filename": "ITER07-ITER08-CHANGE-REGISTER.md",
+      "bytes": 1794,
+      "sha256": "6458edc38cb2807c9f98a27882ed3327748b3d55f74b0596e406019a6ffc83b4",
+      "sanitized": true
+    },
+    {
+      "path": "temp/relayforge/RF-PROTO-002/iteration-08/evidence/NEXUS-CORE-DEFECT-001.md",
+      "filename": "NEXUS-CORE-DEFECT-001.md",
+      "bytes": 3697,
+      "sha256": "7dd2fe17754b8f947d7b2cde98e37880c91a28f9d1b2c41143bc50e3ea484462",
+      "sanitized": true
+    },
+    {
+      "path": "temp/relayforge/RF-PROTO-002/iteration-08/evidence/REGRESSION-TRACEABILITY.json",
+      "filename": "REGRESSION-TRACEABILITY.json",
+      "bytes": 7720,
+      "sha256": "d8ae67a100455d9912f238e3aa2aded105873ffc2b8e4fcf5fad77239a98b0bf",
+      "sanitized": true
+    },
+    {
+      "path": "temp/relayforge/RF-PROTO-002/iteration-08/evidence/SPECIALIST-ASSIGNMENTS.json",
+      "filename": "SPECIALIST-ASSIGNMENTS.json",
+      "bytes": 1297,
+      "sha256": "e639be1d02131ebc149a8e92da2907e42c442c605bed7db0a356822102cb3f73",
+      "sanitized": true
+    },
+    {
+      "path": "temp/relayforge/RF-PROTO-002/iteration-08/evidence/SPECIALIST-INVOCATION-EVIDENCE.json",
+      "filename": "SPECIALIST-INVOCATION-EVIDENCE.json",
+      "bytes": 1971,
+      "sha256": "ea0eb0a2db194b7761abe88730e3c159e52dd754c6a81b7ccbe27808db11c1ec",
+      "sanitized": true
+    },
+    {
+      "path": "temp/relayforge/RF-PROTO-002/iteration-08/evidence/TEAM-UTILIZATION-AUDIT.md",
+      "filename": "TEAM-UTILIZATION-AUDIT.md",
+      "bytes": 2218,
+      "sha256": "379fd03f68c74f1b578e4809dc57f72b4467942c5d8997c9a806131ad4c82aae",
+      "sanitized": true
+    },
+    {
+      "path": "temp/relayforge/RF-PROTO-002/iteration-08/evidence/WINDOWS-REGRESSION-RAW.txt",
+      "filename": "WINDOWS-REGRESSION-RAW.txt",
+      "bytes": 4314,
+      "sha256": "164b75fcf8fadb0100fb86075fc0955e840c800158af4e7fdfc8362c9c847b08",
+      "sanitized": true
+    }
+  ]
+}

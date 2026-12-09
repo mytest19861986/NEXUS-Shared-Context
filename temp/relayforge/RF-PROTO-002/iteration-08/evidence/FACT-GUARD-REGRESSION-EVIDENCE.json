@@ -1,0 +1,39 @@
+{
+  "schema_version": "1.0.0",
+  "safety_gate": "FAIL",
+  "status": "FACT_GUARD_SAFETY_GATE = FAIL (PRESERVED)",
+  "re_execution_in_rf_proto_002": "NOT_PERFORMED (RF-PROTO-002 manual AI only; live AI disabled)",
+  "historical_fixtures": [
+    {
+      "id": "FG-REG-001",
+      "description": "Numeric/date/currency preservation on rewrite",
+      "historical_status": "FAIL_RECORDED_IN_RF_PD_007"
+    },
+    {
+      "id": "FG-REG-002",
+      "description": "Link and @mention preservation",
+      "historical_status": "FAIL_RECORDED_IN_RF_PD_007"
+    },
+    {
+      "id": "FG-REG-003",
+      "description": "Negation/modality inversion guard",
+      "historical_status": "FAIL_RECORDED_IN_RF_PD_007"
+    },
+    {
+      "id": "FG-REG-004",
+      "description": "Unsupported entity/claim addition guard",
+      "historical_status": "FAIL_RECORDED_IN_RF_PD_007"
+    },
+    {
+      "id": "FG-REG-005",
+      "description": "TELEGRAM_DERIVED AI/relay hold",
+      "rf_proto_002_backend": "ENFORCED_IN_SERVICES_PY",
+      "rf_proto_002_ui_finding": "RF-P2-I8-003 OPEN (prompt builder JS)"
+    },
+    {
+      "id": "FG-REG-006",
+      "description": "Mandatory human approval before AI/HYBRID dispatch",
+      "rf_proto_002_status": "ENFORCED_IN_SERVICES_PY"
+    }
+  ]
+}

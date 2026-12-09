@@ -1,0 +1,235 @@
+{
+  "schema_version": "1.0.0",
+  "command_id": "MSG-20261210-CTO-CMD-055",
+  "authoritative_source_commit": "2672c3a5c8b8932333393ff4098fce24143d31fa",
+  "total_tests": 26,
+  "passed": 26,
+  "failed": 0,
+  "open_cto_findings_preserved": [
+    {
+      "id": "RF-P2-I8-001",
+      "severity": "HIGH",
+      "status": "OPEN_REPRODUCED_BY_CTO",
+      "summary": "Database path alias permits a second bootstrap against the same physical database and interrupts an active claim."
+    },
+    {
+      "id": "RF-P2-I8-002",
+      "severity": "HIGH",
+      "status": "OPEN_REPRODUCED_BY_CTO",
+      "summary": "Legacy draft migration creates a trusted revision digest despite loss of active rules, allowing preview/enqueue/MOCK dispatch without a fresh owner revision."
+    },
+    {
+      "id": "RF-P2-I8-003",
+      "severity": "HIGH",
+      "status": "OPEN_REPRODUCED_BY_CTO",
+      "summary": "Restricted TELEGRAM_DERIVED content can enter the manual AI prompt in JS."
+    },
+    {
+      "id": "RF-P2-I8-004",
+      "severity": "HIGH",
+      "status": "OPEN_REPRODUCED_BY_CTO",
+      "summary": "Pending media upload can be invalidated by save, retaining old media ID while marking editor clean."
+    }
+  ],
+  "rg01_to_rg20": [
+    {
+      "id": "RG01",
+      "topic": "Auth setup token & login throttling",
+      "test": "test_01_p2_001_unauth_setup_and_logout_and_throttling"
+    },
+    {
+      "id": "RG02",
+      "topic": "Session logout & 401 enforcement",
+      "test": "test_01_p2_001_unauth_setup_and_logout_and_throttling"
+    },
+    {
+      "id": "RG03",
+      "topic": "Edit invalidates prior approvals & blocks old jobs",
+      "test": "test_02_p2_002_edit_invalidates_approvals_and_blocks_old_jobs"
+    },
+    {
+      "id": "RG04",
+      "topic": "No orphan snapshots & duplicate delivery key blocked",
+      "test": "test_03_p2_i2_004_no_orphan_snapshots_and_no_dup_reschedule"
+    },
+    {
+      "id": "RG05",
+      "topic": "Adapter TypeError not blindly retried",
+      "test": "test_04_p2_i2_001_typeerror_adapter_not_reinvoked"
+    },
+    {
+      "id": "RG06",
+      "topic": "Claim fencing & independent connectors",
+      "test": "test_05_p2_i2_002_claim_fencing_and_independent_connectors"
+    },
+    {
+      "id": "RG07",
+      "topic": "Real PNG decode & fake PNG rejected",
+      "test": "test_06_p2_i2_003_real_png_decode_and_fake_png_rejected"
+    },
+    {
+      "id": "RG08",
+      "topic": "Strict AdapterResult contract",
+      "test": "test_07_p2_i2_005_006_strict_adapter_contract_and_mode_tamper"
+    },
+    {
+      "id": "RG09",
+      "topic": "Client execution_mode tamper rejected (403)",
+      "test": "test_07_p2_i2_005_006_strict_adapter_contract_and_mode_tamper"
+    },
+    {
+      "id": "RG10",
+      "topic": "Revoked approval blocks COPY dispatch",
+      "test": "test_08_p2_i2_007_copy_revoked_approval_blocked"
+    },
+    {
+      "id": "RG11",
+      "topic": "Legacy draft migration & invalid rules rejected",
+      "test": "test_09_p2_i2_008_009_legacy_draft_migration_and_bad_rules"
+    },
+    {
+      "id": "RG12",
+      "topic": "Recovery stops connector on UNCERTAIN/SENDING",
+      "test": "test_10_p2_i3_002_recovery_stops_connector_on_uncertain"
+    },
+    {
+      "id": "RG13",
+      "topic": "Cross-destination approval mismatch blocked",
+      "test": "test_11_p2_i3_003_approval_link_mismatch_and_policy_change_blocked"
+    },
+    {
+      "id": "RG14",
+      "topic": "Policy version mismatch blocked",
+      "test": "test_11_p2_i3_003_approval_link_mismatch_and_policy_change_blocked"
+    },
+    {
+      "id": "RG15",
+      "topic": "Corrupt PNG & malformed adapter rejected",
+      "test": "test_12_p2_i3_004_006_007_008_corrupt_png_bad_adapter_full_legacy_drafts"
+    },
+    {
+      "id": "RG16",
+      "topic": "Trailing PNG bytes & media payload delivery",
+      "test": "test_13_p2_i4_005_006_008_png_trailing_media_payload_and_blocked_adapter"
+    },
+    {
+      "id": "RG17",
+      "topic": "Unknown execution_mode blocked",
+      "test": "test_14_p2_i4_004_007_unknown_exec_mode_and_lossless_legacy_migration"
+    },
+    {
+      "id": "RG18",
+      "topic": "Lossless legacy migration audit",
+      "test": "test_14_p2_i4_004_007_unknown_exec_mode_and_lossless_legacy_migration"
+    },
+    {
+      "id": "RG19",
+      "topic": "HTTP cancel/reschedule/revoke & bad rules",
+      "test": "test_15_p2_i4_010_011_http_cancel_reschedule_revoke_and_bad_rules"
+    },
+    {
+      "id": "RG20",
+      "topic": "Changed AI candidate & noncontiguous IDAT rejected",
+      "test": "test_16_cmd050_changed_ai_candidate_and_noncontiguous_idat"
+    }
+  ],
+  "i7_neg_01_to_16": [
+    {
+      "id": "I7-NEG-01",
+      "test": "test_17_i7_neg_01_02_recovery_ownership_and_active_worker"
+    },
+    {
+      "id": "I7-NEG-02",
+      "test": "test_17_i7_neg_01_02_recovery_ownership_and_active_worker"
+    },
+    {
+      "id": "I7-NEG-03",
+      "test": "test_18_i7_neg_03_04_05_digest_finalization_and_revocation"
+    },
+    {
+      "id": "I7-NEG-04",
+      "test": "test_18_i7_neg_03_04_05_digest_finalization_and_revocation"
+    },
+    {
+      "id": "I7-NEG-05",
+      "test": "test_18_i7_neg_03_04_05_digest_finalization_and_revocation"
+    },
+    {
+      "id": "I7-NEG-06",
+      "test": "test_19_i7_neg_06_07_08_media_plte_size_and_zero_adapter"
+    },
+    {
+      "id": "I7-NEG-07",
+      "test": "test_19_i7_neg_06_07_08_media_plte_size_and_zero_adapter"
+    },
+    {
+      "id": "I7-NEG-08",
+      "test": "test_19_i7_neg_06_07_08_media_plte_size_and_zero_adapter"
+    },
+    {
+      "id": "I7-NEG-09",
+      "test": "test_20_i7_neg_09_10_lossless_migration_and_rollback"
+    },
+    {
+      "id": "I7-NEG-10",
+      "test": "test_20_i7_neg_09_10_lossless_migration_and_rollback"
+    },
+    {
+      "id": "I7-NEG-11",
+      "test": "test_21_i7_neg_11_12_13_strict_http_and_expected_revision"
+    },
+    {
+      "id": "I7-NEG-12",
+      "test": "test_21_i7_neg_11_12_13_strict_http_and_expected_revision"
+    },
+    {
+      "id": "I7-NEG-13",
+      "test": "test_21_i7_neg_11_12_13_strict_http_and_expected_revision"
+    },
+    {
+      "id": "I7-NEG-14",
+      "test": "test_22_i7_neg_14_15_16_frontend_state_contracts (STATIC_SOURCE_ASSERTION)"
+    },
+    {
+      "id": "I7-NEG-15",
+      "test": "test_22_i7_neg_14_15_16_frontend_state_contracts (STATIC_SOURCE_ASSERTION)"
+    },
+    {
+      "id": "I7-NEG-16",
+      "test": "test_22_i7_neg_14_15_16_frontend_state_contracts (STATIC_SOURCE_ASSERTION)"
+    }
+  ],
+  "cmd053_fix_01_to_07": [
+    {
+      "id": "FIX-01",
+      "test": "test_23_cmd053_fix01_fix02_real_subprocess_crash_and_cross_process_lock",
+      "note": "Open alias defect RF-P2-I8-001 preserved"
+    },
+    {
+      "id": "FIX-02",
+      "test": "test_23_cmd053_fix01_fix02_real_subprocess_crash_and_cross_process_lock",
+      "note": "Open alias defect RF-P2-I8-001 preserved"
+    },
+    {
+      "id": "FIX-03",
+      "test": "test_24_cmd053_fix03_fail_closed_unknown_mode_and_blank_digest",
+      "note": "Open legacy migration defect RF-P2-I8-002 preserved"
+    },
+    {
+      "id": "FIX-04",
+      "test": "test_25_cmd053_fix04_session_refresh_csrf_and_fix06_bounded_rules"
+    },
+    {
+      "id": "FIX-05",
+      "test": "test_26_cmd053_fix05_multi_destination_and_js_contracts"
+    },
+    {
+      "id": "FIX-06",
+      "test": "test_25_cmd053_fix04_session_refresh_csrf_and_fix06_bounded_rules"
+    },
+    {
+      "id": "FIX-07",
+      "test": "test_19_i7_neg_06_07_08_media_plte_size_and_zero_adapter"
+    }
+  ]
+}

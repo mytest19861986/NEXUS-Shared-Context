@@ -1,0 +1,31 @@
+{
+  "command_id": "MSG-20261209-CTO-CMD-053",
+  "governance_command_id": "MSG-20261209-CTO-CMD053-SUP01",
+  "max_concurrent_specialists": 3,
+  "tracks": [
+    {
+      "track_id": "TRACK-A-BACKEND",
+      "scope": ["FIX-01", "FIX-02", "FIX-03", "FIX-04-backend", "FIX-06"],
+      "exclusive_files": ["prototype/rf-proto-002/migrations.py", "prototype/rf-proto-002/services.py", "prototype/rf-proto-002/auth.py", "prototype/rf-proto-002/app.py"],
+      "preferred_owner": "GLM-5.3",
+      "actual_owner": "gan-generator (d4b44f02-1f4d-4f4f-abcf-6e09ad3ea7b9)",
+      "status": "COMPLETED"
+    },
+    {
+      "track_id": "TRACK-B-FRONTEND",
+      "scope": ["FIX-04-frontend", "FIX-05"],
+      "exclusive_files": ["prototype/rf-proto-002/index.html"],
+      "preferred_owner": "gan-generator",
+      "actual_owner": "gan-generator (a2739866-02fb-473d-8ce3-3fb791df2942)",
+      "status": "COMPLETED"
+    },
+    {
+      "track_id": "TRACK-C-TESTING",
+      "scope": ["FIX-07", "CMD-053 regression tests"],
+      "exclusive_files": ["prototype/rf-proto-002/test_proto2.py"],
+      "preferred_owner": "tdd-guide",
+      "actual_owner": "tdd-guide (4b19507c-dfc0-4145-a48c-9f412e83c11f) + Antigravity 2-line test alignment fallback",
+      "status": "COMPLETED"
+    }
+  ]
+}
