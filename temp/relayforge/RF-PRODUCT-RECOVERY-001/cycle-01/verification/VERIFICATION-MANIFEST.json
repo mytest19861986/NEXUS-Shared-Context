@@ -1,0 +1,25 @@
+{
+  "command_id": "MSG-20261210-CTO-CMD059",
+  "candidate_commit": "7d72994b97637e57fb473c7ef9e0fbf2d0f24751",
+  "utc": "2026-12-09T22:14:46.696798+00:00",
+  "file_count": 4,
+  "total_bytes": 97574,
+  "files": {
+    "05_restart_persisted_and_reschedule.png": {
+      "bytes": 92674,
+      "sha256": "349ba8268456236d97df5a4ffe427096c7e735e24dfe12c6b6d34ddb6ae75d04"
+    },
+    "BROWSER-VERIFICATION-RAW.json": {
+      "bytes": 2303,
+      "sha256": "1d4b3c4d0fe6325d85c1a811d0109f036522f1e20e2c8a12982464d59dce7905"
+    },
+    "HISTORICAL-TRACEABILITY-RECONCILIATION.md": {
+      "bytes": 922,
+      "sha256": "e25ce7c621ad498227bf1378636ebf681ef75d0a2fb122c18b60198d99f99e07"
+    },
+    "WINDOWS-STARTUP-EVIDENCE.md": {
+      "bytes": 1675,
+      "sha256": "040ccf4225080116332d1020138533e29156212a35c47f21e0ec6c04f24a117c"
+    }
+  }
+}

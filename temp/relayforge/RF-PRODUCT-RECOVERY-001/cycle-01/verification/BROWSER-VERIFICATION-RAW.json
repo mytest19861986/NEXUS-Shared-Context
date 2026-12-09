@@ -1,0 +1,19 @@
+{
+  "command_id": "MSG-20261210-CTO-CMD059",
+  "candidate_commit": "7d72994b97637e57fb473c7ef9e0fbf2d0f24751",
+  "target_url": "http://127.0.0.1:8126/",
+  "browser": "Chrome via chrome-devtools-mcp",
+  "verified_utc": "2026-12-09T22:14:46.546194+00:00",
+  "items": {
+    "session_logout_and_denied": "PASS — Unauthenticated/no-CSRF /api/state returned HTTP 401; logout button returned owner login screen.",
+    "standalone_modes": "PASS — COPY (v1), RULES (v2: سلام..پایان@elm_asma), HYBRID (v3), and standalone AI_REWRITE (v6 -> Job #3) all executed and previewed in live Chrome.",
+    "media_upload_replace_remove_invalid": "PASS — invalid.png rejected with Persian error + saveBtn.disabled=true; synthetic_a.png (4x4) uploaded/saved; replaced with synthetic_b.png (v4); removed (v5).",
+    "delayed_media_save_blocking": "PARTIAL_BROWSER_FULL_JS — In Chrome, invalid/pending media kept saveBtn.disabled=true; deterministic delayed-buffer race (buffer Promise + out-of-order stale response) verified via Node VM test_recovery.js (4/4 PASS).",
+    "restricted_origin_prompt_clearing": "PASS — Switching origin to TELEGRAM_DERIVED cleared aiPromptOut (promptLen=0) and aiCand (aiCandLen=0) in live Chrome.",
+    "separate_destination_previews_approvals": "PASS — Independent Telegram and Eitaa previews/approvals created without dirtying draft on destination switch; Bale returned HTTP 400 BALE_PUBLISHING_FROZEN.",
+    "schedule_reschedule_cancel": "PASS — Job #2 (eitaa) scheduled 2026-12-31T18:00:00Z and canceled -> BLOCKED (CANCELED_BY_OWNER); Job #3 (eitaa) scheduled 2026-12-30T10:00:00Z and rescheduled via UI button to 2026-12-31T12:00:00+00:00.",
+    "duplicate_prevention_and_history": "PASS — Duplicate enqueue returned HTTP 409 ('خطا: Duplicate delivery prevented'); Job #1 shows MOCK_COMPLETED with MOCK-TELEGRAM in Queue and Delivery Attempts.",
+    "process_shutdown_restart_persistence": "PASS — Server stopped and restarted on same synthetic DB; login succeeded without setup token; Draft #1 (v5->v6) and Jobs #1/#2/#3 persisted (screenshot 05_restart_persisted_and_reschedule.png).",
+    "desktop_and_mobile_rtl": "PASS — Desktop 1280x800 (dir=rtl, scrollW=1265/1280) and Mobile 360x800 (dir=rtl, scrollW=360/360) with zero horizontal overflow."
+  }
+}
