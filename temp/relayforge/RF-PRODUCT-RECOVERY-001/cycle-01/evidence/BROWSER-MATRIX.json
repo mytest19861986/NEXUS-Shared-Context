@@ -8,7 +8,7 @@
   "failed": 0,
   "not_performed": 0,
   "screenshots": [
-    "evidence/screenshots/01_login_without_secrets.png",
+    "evidence/screenshots/01_owner_login_screen.png",
     "evidence/screenshots/02_editor_image_preview_approval.png",
     "evidence/screenshots/03_queue_and_delivery_history.png",
     "evidence/screenshots/04_mobile_360_rtl.png"
@@ -19,7 +19,7 @@
       "id": "A01",
       "description": "Owner setup/login, reload session/CSRF restore, logout returns login",
       "status": "PASS",
-      "screenshot_ref": "evidence/screenshots/01_login_without_secrets.png"
+      "screenshot_ref": "evidence/screenshots/01_owner_login_screen.png"
     },
     {
       "id": "A02",
@@ -91,7 +91,7 @@
       "id": "B01",
       "description": "Auth setup/login/logout/reload",
       "status": "PASS",
-      "screenshot_ref": "evidence/screenshots/01_login_without_secrets.png"
+      "screenshot_ref": "evidence/screenshots/01_owner_login_screen.png"
     },
     {
       "id": "B02",

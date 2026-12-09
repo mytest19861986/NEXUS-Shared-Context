@@ -7,7 +7,7 @@
   "baseline_evidence_commit": "ff85ac1f6e19f51e3d84dcc2ab5a380c26a1c1e0",
   "utc": "2026-12-09T22:08:28.985142+00:00",
   "file_count": 22,
-  "total_bytes": 640564,
+  "total_bytes": 640555,
   "files": {
     "diff/candidate.patch": {
       "bytes": 81444,
@@ -18,8 +18,8 @@
       "sha256": "1064c8894dcbf179aeb8fd48b9930325fcbe2d93aaaaeaf948aad49cb7d53a24"
     },
     "evidence/BROWSER-MATRIX.json": {
-      "bytes": 7146,
-      "sha256": "8647703dabd081d47cf790a12cc1b90a0a6c495297f8e6161836898b068d1ef3"
+      "bytes": 7137,
+      "sha256": "0e7fc2872d3fc00b5d635b4c1804cd7522aabdf1a79b32ccea0970eeb4afaa6e"
     },
     "evidence/EXECUTION.md": {
       "bytes": 2463,
@@ -37,7 +37,7 @@
       "bytes": 6698,
       "sha256": "817bdb8245bb6519c8ffc53a10404404b61bf49afcdb241961e13d709555d12a"
     },
-    "evidence/screenshots/01_login_without_secrets.png": {
+    "evidence/screenshots/01_owner_login_screen.png": {
       "bytes": 36197,
       "sha256": "45d8f27a7633aea10e4d5375adbfa94a8e818fd5f19746cbf0b91fb81dab7fb5"
     },
