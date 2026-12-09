@@ -1,0 +1,19 @@
+{
+  "owner": "Antigravity",
+  "browser": "Chrome via chrome-devtools-mcp",
+  "target_url": "http://127.0.0.1:8126/",
+  "cycle": 2,
+  "completed": 32,
+  "total": 32,
+  "passed": 32,
+  "failed": 0,
+  "a01_session_expiry_chrome": "PASS — Expired synthetic session (expires_at=0.0) caused protected save click to receive HTTP 401 and immediately return UI to login with 'نشست منقضی شد؛ لطفاً دوباره وارد شوید.' and zero cookie/CSRF leakage.",
+  "r04_delayed_media_race_chrome": "PASS — Held POST /api/media on controllable Promise in live Chrome; verified save/preview/approve/queue buttons disabled, mediaPreview display:none, 0 /api/drafts POSTs on direct saveDraft(), valid 4x4 render after release, and stale upload after remove rejected with display:none.",
+  "rf_rec_c1_001_chrome": "PASS — Verified getComputedStyle(mediaPreview).display==='none' and hasAttribute('src')===false on initial empty draft (c2_01_empty_media_hidden.png), after image removal (c2_02_removed_media_hidden.png), and naturalWidth===4, naturalHeight===4, display==='block' on valid upload (c2_03_valid_media_saved.png).",
+  "mobile_360_rtl_chrome": "PASS — 360x800 mobile viewport dir='rtl', scrollWidth=360, innerWidth=360, noOverflow=true.",
+  "screenshots": [
+    "evidence/screenshots/c2_01_empty_media_hidden.png",
+    "evidence/screenshots/c2_02_removed_media_hidden.png",
+    "evidence/screenshots/c2_03_valid_media_saved.png"
+  ]
+}

@@ -1,0 +1,875 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>استودیو رله‌فورج | RF-PROTO-002</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { font-family: Tahoma, sans-serif; background: #f4f6f9; color: #1f2937; margin: 0; padding: 14px; }
+    .container { max-width: 1120px; margin: 0 auto; }
+    .header { background: #0f172a; color: #fff; padding: 14px 18px; border-radius: 10px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; }
+    .card { background: #fff; padding: 16px; border-radius: 10px; box-shadow: 0 1px 3px rgba(0,0,0,0.08); margin-top: 14px; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; margin-top: 14px; }
+    .badge { padding: 4px 10px; border-radius: 12px; font-size: 12px; font-weight: bold; display: inline-block; margin: 4px 0; }
+    .ok { background: #dcfce7; color: #166534; }
+    .warn { background: #fef3c7; color: #92400e; }
+    .frozen { background: #fee2e2; color: #991b1b; }
+    label { display: block; margin-top: 10px; font-weight: bold; font-size: 13px; }
+    input, select, textarea { width: 100%; padding: 8px; margin-top: 4px; border: 1px solid #cbd5e1; border-radius: 6px; font-family: inherit; font-size: 13px; }
+    button { background: #2563eb; color: #fff; border: none; padding: 9px 14px; border-radius: 6px; cursor: pointer; margin-top: 10px; margin-left: 6px; font-family: inherit; font-size: 13px; }
+    button:disabled { opacity: 0.45; cursor: not-allowed; }
+    button.approve { background: #16a34a; }
+    button.secondary { background: #475569; }
+    button.danger { background: #dc2626; }
+    pre { background: #f8fafc; padding: 10px; border-radius: 6px; border: 1px solid #e2e8f0; white-space: pre-wrap; word-break: break-word; font-size: 12px; min-height: 44px; }
+    .table-wrap { width: 100%; overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; margin-top: 10px; font-size: 12px; min-width: 640px; }
+    th, td { border: 1px solid #e2e8f0; padding: 7px; text-align: right; vertical-align: top; }
+    th { background: #f1f5f9; }
+    .row2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 10px; }
+    .row3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 10px; }
+    img.thumb { max-width: 240px; max-height: 180px; border-radius: 8px; border: 1px solid #cbd5e1; margin-top: 8px; display: block; }
+    .actions-bar { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+    .actions-bar button { margin: 0; }
+    img.thumb.hidden, .hidden, img.thumb[hidden], [hidden] { display: none; }
+    @media (max-width: 600px) {
+      body { padding: 8px; }
+      .card { padding: 12px; }
+      .header { padding: 12px; font-size: 13px; }
+      .row2, .row3, .grid { grid-template-columns: 1fr; }
+      .actions-bar button { width: 100%; }
+    }
+  </style>
+</head>
+<body>
+<div class="container">
+  <div class="header">
+    <div><strong>RelayForge RF-PROTO-002</strong> — استودیو شخصی عملیات محتوای @elm_asma</div>
+    <div id="execModeBadge">در حال بررسی نشست...</div>
+  </div>
+
+  <div id="authCard" class="card">
+    <h3 id="authTitle">ورود امن مالک محصول</h3>
+    <div id="setupTokenWrap" class="hidden">
+      <label for="setupToken">توکن یک‌بارمصرف راه‌اندازی (از خروجی سرور محلی)</label>
+      <input id="setupToken" placeholder="OWNER_SETUP_TOKEN..." />
+    </div>
+    <label for="ownerPass">رمز عبور محلی (حداقل ۸ کاراکتر)</label>
+    <input id="ownerPass" type="password" placeholder="رمز عبور..." />
+    <div class="actions-bar">
+      <button id="setupBtn" class="hidden" onclick="doSetup()">تنظیم اولیه رمز مالک</button>
+      <button id="loginBtn" onclick="doLogin()">ورود به استودیو</button>
+    </div>
+    <div id="authMsg" style="margin-top:8px; font-weight:bold;"></div>
+  </div>
+
+  <div id="studio" class="hidden">
+    <div class="grid" id="connectors"></div>
+
+    <div class="card">
+      <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:8px;">
+        <h3 style="margin:0;">ویرایشگر و کتابخانه پیش‌نویس‌ها</h3>
+        <span id="savedStateBadge" class="badge warn">ذخیره‌نشده (پیش‌نویس جدید)</span>
+      </div>
+
+      <label for="draftSelect">بازگشایی پیش‌نویس‌های ذخیره‌شده</label>
+      <select id="draftSelect" onchange="reopenDraft()"><option value="">-- پیش‌نویس جدید --</option></select>
+
+      <label for="title">عنوان</label>
+      <input id="title" value="" placeholder="عنوان پیش‌نویس..." oninput="invalidateLocalState()" />
+
+      <div class="row2">
+        <div>
+          <label for="origin">منشأ محتوا (انتخاب صریح الزامی)</label>
+          <select id="origin" onchange="invalidateAiInputs()">
+            <option value="">-- انتخاب منشأ محتوا --</option>
+            <option value="CEO_ORIGINAL">تألیفی CEO</option>
+            <option value="LICENSED_PARTNER">دارای مجوز</option>
+            <option value="TELEGRAM_DERIVED">برگرفته از تلگرام (HOLD)</option>
+          </select>
+        </div>
+        <div>
+          <label for="rights">حقوق محتوا (تأیید صریح الزامی)</label>
+          <select id="rights" onchange="invalidateAiInputs()">
+            <option value="">-- انتخاب حقوق محتوا --</option>
+            <option value="CEO_OWNED">CEO_OWNED (تأیید مالکیت)</option>
+            <option value="LICENSED">LICENSED (دارای مجوز)</option>
+          </select>
+        </div>
+      </div>
+
+      <label for="mode">حالت پردازش</label>
+      <select id="mode" onchange="invalidateLocalState()">
+        <option value="COPY">MODE A — COPY</option>
+        <option value="RULES">MODE B — RULES</option>
+        <option value="AI_REWRITE">MODE C — AI REWRITE (دستی)</option>
+        <option value="HYBRID">MODE D — HYBRID</option>
+      </select>
+
+      <label for="origText">متن اصلی فارسی</label>
+      <textarea id="origText" rows="3" placeholder="متن فارسی را اینجا بنویسید..." oninput="invalidateAiInputs()"></textarea>
+
+      <div class="row2">
+        <div>
+          <label for="aiTone">لحن و دستور بازنویسی AI (دستی — ذخیره در نسخه)</label>
+          <input id="aiTone" placeholder="مثلاً: رسمی و خبری با حفظ اعداد" oninput="invalidateLocalState()" />
+          <label for="aiPromptOut">پرامپت آماده برای کپی به AI دستی</label>
+          <textarea id="aiPromptOut" rows="3" readonly placeholder="برای تولید پرامپت دکمه «تولید پرامپت AI» را بزنید"></textarea>
+        </div>
+        <div>
+          <label for="aiText">متن بازنویسی AI (ورود دستی کاندیدا)</label>
+          <textarea id="aiText" rows="6" placeholder="خروجی دستی AI را اینجا وارد کنید..." oninput="invalidateLocalState()"></textarea>
+        </div>
+      </div>
+
+      <div class="row2">
+        <div>
+          <label>قوانین تلگرام (پیشوند / پسوند / امضا / حذف / جایگزینی)</label>
+          <input id="tgPrefix" placeholder="پیشوند تلگرام" oninput="invalidateLocalState()" />
+          <input id="tgSuffix" placeholder="پسوند تلگرام" oninput="invalidateLocalState()" />
+          <input id="tgSig" value="" placeholder="امضا (مثلاً @elm_asma)" oninput="invalidateLocalState()" />
+          <input id="tgRemovals" placeholder="عبارات حذفی (جداشده با ویرگول)" oninput="invalidateLocalState()" />
+          <input id="tgReplacements" placeholder="جایگزینی (مثلاً قدیم=>جدید با ویرگول)" oninput="invalidateLocalState()" />
+        </div>
+        <div>
+          <label>قوانین ایتا (پیشوند / پسوند / امضا / حذف / جایگزینی)</label>
+          <input id="eiPrefix" placeholder="پیشوند ایتا" oninput="invalidateLocalState()" />
+          <input id="eiSuffix" placeholder="پسوند ایتا" oninput="invalidateLocalState()" />
+          <input id="eiSig" value="" placeholder="امضا (مثلاً @elm_asma)" oninput="invalidateLocalState()" />
+          <input id="eiRemovals" placeholder="عبارات حذفی (جداشده با ویرگول)" oninput="invalidateLocalState()" />
+          <input id="eiReplacements" placeholder="جایگزینی (مثلاً قدیم=>جدید با ویرگول)" oninput="invalidateLocalState()" />
+        </div>
+      </div>
+
+      <label for="mediaFile">تصویر پیوست (PNG معتبر تا ۲ مگابایت — اختیاری)</label>
+      <input id="mediaFile" type="file" accept="image/png" onchange="uploadMedia()" />
+      <div class="actions-bar">
+        <button class="secondary" type="button" onclick="removeMedia()">حذف تصویر</button>
+      </div>
+      <div id="mediaStatus" style="margin-top:6px; font-size:12px;"></div>
+      <img id="mediaPreview" class="thumb hidden" alt="پیش‌نمایش تصویر" onerror="handleMediaPreviewError()" />
+
+      <div class="row2">
+        <div>
+          <label for="dest">مقصد انتشار</label>
+          <select id="dest" onchange="onDestinationChange()">
+            <option value="telegram">تلگرام (@elm_asma — MOCK)</option>
+            <option value="eitaa">ایتا (@elm_asma — MOCK)</option>
+            <option value="bale">بله (@elm_asma — FROZEN)</option>
+          </select>
+        </div>
+        <div>
+          <label for="schedAt">زمان‌بندی انتشار (UTC مثل 2026-12-09T18:00:00Z)</label>
+          <input id="schedAt" placeholder="خالی = ارسال فوری به صف" />
+        </div>
+      </div>
+
+      <div class="actions-bar">
+        <button class="secondary" type="button" onclick="newBlankDraft()">پیش‌نویس جدید</button>
+        <button id="saveBtn" type="button" onclick="saveDraft()">۱. ذخیره پیش‌نویس / نسخه جدید</button>
+        <button id="aiPromptBtn" class="secondary" type="button" onclick="buildAiPrompt()">تولید پرامپت AI</button>
+        <button id="previewBtn" type="button" onclick="genPreview()" disabled>۲. تولید پیش‌نمایش مقصد</button>
+        <button id="approveBtn" class="approve" type="button" onclick="approvePreview()" disabled>۳. تأیید انسانی</button>
+        <button id="revokeBtn" class="danger" type="button" onclick="revokeCurrentApproval()" disabled>لغو تأیید</button>
+        <button id="publishBtn" class="secondary" type="button" onclick="publishSnapshot()" disabled>۴. ثبت Snapshot و صف</button>
+        <button class="secondary" type="button" onclick="doLogout()">خروج</button>
+      </div>
+
+      <div id="actionMsg" style="margin-top:10px; font-weight:bold;"></div>
+      <div id="previewMeta" style="margin-top:6px; font-size:12px; color:#334155;"></div>
+
+      <div class="row3" style="margin-top:8px;">
+        <div><strong>متن اصلی:</strong><pre id="origOut"></pre></div>
+        <div><strong>کاندیدای AI دستی:</strong><pre id="aiCompareOut"></pre></div>
+        <div><strong>پیش‌نمایش نهایی مقصد:</strong><pre id="prevOut"></pre></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>تاریخچه صف و انتشار</h3>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>شناسه</th><th>مقصد</th><th>حالت</th><th>اجرا</th><th>وضعیت</th><th>زمان‌بندی</th><th>پیام</th><th>توضیح</th><th>عملیات</th></tr></thead>
+          <tbody id="jobsBody"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>جزئیات تلاش‌های تحویل (Delivery Attempts)</h3>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Job</th><th>مقصد</th><th>اجرا</th><th>نتیجه</th><th>خطا</th><th>شناسه پیام</th><th>زمان</th></tr></thead>
+          <tbody id="attemptsBody"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+let CSRF_TOKEN = "";
+let stateCache = null;
+let currentDraftId = null;
+let currentSavedRevision = null;
+let isDirty = true;
+let currentMediaId = 0;
+let currentMediaDigest = "";
+let currentPreview = null;
+let currentApprovalId = null;
+let reqSeq = 0;
+let mediaSeq = 0;
+let mediaState = 'idle';
+let legacyUnverified = false;
+let sessionSeq = 0;
+let draftSeq = 0;
+let editSeq = 0;
+let stateSeq = 0;
+let activeSave = null;
+const manualAiDenied = 'تولید پرامپت و بازنویسی دستی برای این منشأ و حقوق محتوا مجاز نیست.';
+
+function permitsManualAi() {
+  const origin = document.getElementById('origin').value;
+  const rights = document.getElementById('rights').value;
+  return (origin === 'CEO_ORIGINAL' && rights === 'CEO_OWNED') ||
+    (origin === 'LICENSED_PARTNER' && rights === 'LICENSED');
+}
+
+function clearAiFields() {
+  document.getElementById('aiPromptOut').value = '';
+  document.getElementById('aiText').value = '';
+}
+
+function invalidateAiInputs() {
+  clearAiFields();
+  if (!permitsManualAi()) {
+    document.getElementById('aiTone').value = '';
+    document.getElementById('actionMsg').textContent = manualAiDenied;
+  }
+  invalidateLocalState();
+}
+
+function mediaUnresolved() {
+  return mediaState === 'pending' || mediaState === 'error';
+}
+
+function resetMediaOperation() {
+  mediaSeq++;
+  mediaState = 'idle';
+  document.getElementById('mediaFile').value = '';
+}
+
+function endLocalSession() {
+  sessionSeq++;
+  CSRF_TOKEN = '';
+  stateCache = null;
+  newBlankDraft();
+}
+
+function updateUiButtons() {
+  const mode = document.getElementById('mode').value;
+  const needsApproval = (mode === 'AI_REWRITE' || mode === 'HYBRID');
+  const unavailable = isDirty || mediaUnresolved() || legacyUnverified || activeSave !== null;
+  document.getElementById('saveBtn').disabled = mediaUnresolved() || activeSave !== null;
+  document.getElementById('aiPromptBtn').disabled = !permitsManualAi();
+  document.getElementById('aiPromptOut').hidden = !permitsManualAi();
+  document.getElementById('aiText').disabled = !permitsManualAi();
+  document.getElementById('aiTone').disabled = !permitsManualAi();
+  document.getElementById('previewBtn').disabled = unavailable || !currentDraftId;
+  document.getElementById('approveBtn').disabled = unavailable || !currentPreview;
+  document.getElementById('revokeBtn').disabled = !currentApprovalId;
+  document.getElementById('publishBtn').disabled = unavailable || !currentPreview || (needsApproval && !currentApprovalId);
+
+  const badge = document.getElementById('savedStateBadge');
+  if (isDirty) {
+    badge.className = 'badge warn';
+    badge.textContent = currentDraftId
+      ? ('تغییرات ذخیره‌نشده (روی پیش‌نویس #' + currentDraftId + ' v' + currentSavedRevision + ')')
+      : 'ذخیره‌نشده (پیش‌نویس جدید)';
+  } else {
+    badge.className = 'badge ok';
+    badge.textContent = 'ذخیره‌شده — پیش‌نویس #' + currentDraftId + ' (نسخه ' + currentSavedRevision + ')';
+  }
+}
+
+function invalidateLocalState() {
+  editSeq++;
+  reqSeq++;
+  isDirty = true;
+  currentPreview = null;
+  currentApprovalId = null;
+  document.getElementById('prevOut').textContent = '';
+  document.getElementById('previewMeta').textContent = '';
+  document.getElementById('aiCompareOut').textContent = document.getElementById('aiText').value;
+  updateUiButtons();
+}
+
+function onDestinationChange() {
+  ++reqSeq;
+  currentPreview = null;
+  currentApprovalId = null;
+  document.getElementById('prevOut').textContent = '';
+  document.getElementById('previewMeta').textContent = '';
+  updateUiButtons();
+}
+
+function addCell(tr, text) {
+  const td = document.createElement('td');
+  td.textContent = String(text ?? '-');
+  tr.appendChild(td);
+}
+
+function parseListInput(str) {
+  return String(str || '').split(',').map(s => s.trim()).filter(Boolean);
+}
+
+function parseReplacementsInput(str) {
+  return String(str || '').split(',').map(s => s.trim()).filter(Boolean).map(pair => {
+    const idx = pair.indexOf('=>');
+    if (idx < 0) return null;
+    return [pair.slice(0, idx).trim(), pair.slice(idx + 2).trim()];
+  }).filter(Boolean);
+}
+
+function formatReplacements(arr) {
+  if (!Array.isArray(arr)) return '';
+  return arr.map(p => (Array.isArray(p) && p.length === 2) ? (p[0] + '=>' + p[1]) : '').filter(Boolean).join(', ');
+}
+
+function removeMedia() {
+  resetMediaOperation();
+  currentMediaId = 0;
+  currentMediaDigest = '';
+  document.getElementById('mediaFile').value = '';
+  document.getElementById('mediaStatus').textContent = 'تصویر حذف شد.';
+  clearMediaPreview();
+  invalidateLocalState();
+}
+
+function newBlankDraft() {
+  draftSeq++;
+  activeSave = null;
+  resetMediaOperation();
+  legacyUnverified = false;
+  reqSeq++;
+  currentDraftId = null;
+  currentSavedRevision = null;
+  isDirty = true;
+  currentPreview = null;
+  currentApprovalId = null;
+  document.getElementById('draftSelect').value = '';
+  document.getElementById('title').value = '';
+  document.getElementById('origin').value = '';
+  document.getElementById('rights').value = '';
+  document.getElementById('mode').value = 'COPY';
+  document.getElementById('origText').value = '';
+  document.getElementById('aiTone').value = '';
+  document.getElementById('aiPromptOut').value = '';
+  document.getElementById('aiText').value = '';
+  document.getElementById('tgPrefix').value = '';
+  document.getElementById('tgSuffix').value = '';
+  document.getElementById('tgSig').value = '';
+  document.getElementById('tgRemovals').value = '';
+  document.getElementById('tgReplacements').value = '';
+  document.getElementById('eiPrefix').value = '';
+  document.getElementById('eiSuffix').value = '';
+  document.getElementById('eiSig').value = '';
+  document.getElementById('eiRemovals').value = '';
+  document.getElementById('eiReplacements').value = '';
+  document.getElementById('dest').value = 'telegram';
+  document.getElementById('schedAt').value = '';
+  document.getElementById('origOut').textContent = '';
+  document.getElementById('aiCompareOut').textContent = '';
+  document.getElementById('prevOut').textContent = '';
+  document.getElementById('previewMeta').textContent = '';
+  currentMediaId = 0;
+  currentMediaDigest = '';
+  document.getElementById('mediaFile').value = '';
+  document.getElementById('mediaStatus').textContent = '';
+  clearMediaPreview();
+  document.getElementById('actionMsg').textContent = 'فرم پیش‌نویس جدید و خالی آماده است. منشأ و حقوق محتوا را صریح انتخاب کنید.';
+  updateUiButtons();
+}
+
+function buildAiPrompt() {
+  if (!permitsManualAi()) {
+    invalidateAiInputs();
+    return;
+  }
+  const tone = document.getElementById('aiTone').value || 'رسمی و دقیق';
+  const orig = document.getElementById('origText').value;
+  const promptText = 'دستور بازنویسی دستی (بدون ارسال خودکار):\nلحن: ' + tone + '\nقید: حفظ تمام اعداد، تاریخ‌ها، لینک‌ها و نام‌ها بدون تغییر.\nمتن:\n' + orig;
+  document.getElementById('aiPromptOut').value = promptText;
+  invalidateLocalState();
+}
+
+function clearMediaPreview() {
+  const img = document.getElementById('mediaPreview');
+  if (!img) return;
+  img.className = 'thumb hidden';
+  if (typeof img.removeAttribute === 'function') {
+    img.removeAttribute('src');
+  } else {
+    delete img.src;
+  }
+}
+
+function handleMediaPreviewError() {
+  clearMediaPreview();
+  if (mediaState === 'pending') return;
+  const status = document.getElementById('mediaStatus');
+  if (status) {
+    status.textContent = 'خطا در بارگذاری پیش‌نمایش تصویر؛ نمایش تصویر ممکن نشد.';
+  }
+}
+
+function showMediaThumb(digest) {
+  const img = document.getElementById('mediaPreview');
+  if (!img) return;
+  if (digest) {
+    img.onerror = handleMediaPreviewError;
+    img.src = '/api/media/' + digest;
+    img.className = 'thumb';
+  } else {
+    clearMediaPreview();
+  }
+}
+
+function handleUnauthorized(res) {
+  if (!res || res.status !== 401) return false;
+  endLocalSession();
+  document.getElementById('studio').className = 'hidden';
+  document.getElementById('authCard').className = 'card';
+  document.getElementById('authMsg').textContent = 'نشست منقضی شد؛ لطفاً دوباره وارد شوید.';
+  return true;
+}
+
+async function checkAuth() {
+  const session = sessionSeq;
+  const res = await fetch('/api/auth/status');
+  const st = await res.json();
+  if (session !== sessionSeq) return;
+  document.getElementById('setupBtn').className = st.configured ? 'hidden' : '';
+  document.getElementById('setupTokenWrap').className = st.configured ? 'hidden' : '';
+  document.getElementById('authMsg').textContent = st.configured ? 'لطفاً وارد شوید.' : 'ابتدا توکن راه‌اندازی و رمز عبور مالک را وارد کنید.';
+  if (st.authenticated && st.csrf_token) {
+    CSRF_TOKEN = st.csrf_token;
+    document.getElementById('authCard').className = 'card hidden';
+    document.getElementById('studio').className = '';
+    updateUiButtons();
+    loadState();
+  } else {
+    endLocalSession();
+    document.getElementById('authCard').className = 'card';
+    document.getElementById('studio').className = 'hidden';
+  }
+}
+
+async function doSetup() {
+  const pw = document.getElementById('ownerPass').value;
+  const st = document.getElementById('setupToken').value;
+  const res = await fetch('/api/auth/setup', {
+    method: 'POST',
+    headers: {'Content-Type': 'application/json'},
+    body: JSON.stringify({ password: pw, setup_token: st })
+  });
+  const d = await res.json();
+  document.getElementById('authMsg').textContent = d.ok ? 'رمز ثبت شد؛ اکنون وارد شوید.' : d.error;
+  checkAuth();
+}
+
+async function doLogin() {
+  const pw = document.getElementById('ownerPass').value;
+  const res = await fetch('/api/auth/login', {
+    method: 'POST',
+    headers: {'Content-Type': 'application/json'},
+    body: JSON.stringify({ password: pw })
+  });
+  const d = await res.json();
+  if (!d.ok) { document.getElementById('authMsg').textContent = d.error; return; }
+  endLocalSession();
+  CSRF_TOKEN = d.csrf_token;
+  document.getElementById('authCard').className = 'card hidden';
+  document.getElementById('studio').className = '';
+  updateUiButtons();
+  loadState();
+}
+
+async function doLogout() {
+  const token = CSRF_TOKEN;
+  endLocalSession();
+  document.getElementById('studio').className = 'hidden';
+  await fetch('/api/auth/logout', { method: 'POST', headers: {'Content-Type': 'application/json', 'X-CSRF-Token': token}, body: '{}' });
+  location.reload();
+}
+
+async function uploadMedia() {
+  const input = document.getElementById('mediaFile');
+  const f = input.files[0];
+  if (!f) return;
+  input.value = '';
+  const token = ++mediaSeq;
+  mediaState = 'pending';
+  currentMediaId = 0;
+  currentMediaDigest = '';
+  clearMediaPreview();
+  const status = document.getElementById('mediaStatus');
+  status.textContent = 'در حال بررسی و بارگذاری تصویر…';
+  invalidateLocalState();
+  try {
+    if (f.size > 2 * 1024 * 1024) throw new Error('حداکثر اندازه تصویر ۲ مگابایت است.');
+    const bytes = new Uint8Array(await f.arrayBuffer());
+    if (token !== mediaSeq) return;
+    if (bytes.length > 2 * 1024 * 1024) throw new Error('حداکثر اندازه تصویر ۲ مگابایت است.');
+    let bin = '';
+    for (let i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i]);
+    const res = await fetch('/api/media', {
+      method: 'POST',
+      headers: {'Content-Type': 'application/json', 'X-CSRF-Token': CSRF_TOKEN},
+      body: JSON.stringify({ filename: f.name, content_b64: btoa(bin) })
+    });
+    if (token !== mediaSeq || handleUnauthorized(res)) return;
+    const d = await res.json();
+    if (token !== mediaSeq) return;
+    if (!d.ok) throw new Error(d.error);
+    currentMediaId = d.media_asset_id;
+    currentMediaDigest = d.media_digest;
+    mediaState = 'ready';
+    status.textContent = 'تصویر معتبر ثبت شد (' + d.width + 'x' + d.height + '). لطفاً پیش‌نویس را ذخیره کنید.';
+    showMediaThumb(d.media_digest);
+  } catch (error) {
+    if (token !== mediaSeq) return;
+    clearMediaPreview();
+    mediaState = 'error';
+    status.textContent = 'خطای تصویر: ' + error.message + ' — دوباره انتخاب کنید یا تصویر را حذف کنید.';
+  } finally {
+    if (token === mediaSeq) updateUiButtons();
+  }
+}
+
+async function loadState() {
+  const session = sessionSeq;
+  const sequence = ++stateSeq;
+  const res = await fetch('/api/state', { headers: { 'X-CSRF-Token': CSRF_TOKEN } });
+  if (session !== sessionSeq || handleUnauthorized(res)) return;
+  if (!res.ok) return;
+  const data = await res.json();
+  if (session !== sessionSeq || sequence !== stateSeq) return;
+  stateCache = data;
+  document.getElementById('execModeBadge').textContent = 'حالت اجرا: ' + data.execution_mode + ' | هزینه: $0';
+
+  const cbox = document.getElementById('connectors');
+  cbox.textContent = '';
+  for (const [name, info, frozen] of [['تلگرام', data.connectors.telegram, false], ['ایتا', data.connectors.eitaa, false], ['بله', data.connectors.bale, true]]) {
+    const card = document.createElement('div');
+    card.className = 'card';
+    const b = document.createElement('strong'); b.textContent = name + ' (' + info.target + ')';
+    const s = document.createElement('span'); s.className = 'badge ' + (frozen || info.status === 'STOPPED' ? 'frozen' : 'ok');
+    s.textContent = info.status + (info.stop_reason ? (' — ' + info.stop_reason) : '');
+    card.appendChild(b); card.appendChild(document.createElement('br')); card.appendChild(s);
+    cbox.appendChild(card);
+  }
+
+  const sel = document.getElementById('draftSelect');
+  const prevSel = sel.value;
+  sel.textContent = '';
+  const def = document.createElement('option'); def.value = ''; def.textContent = '-- پیش‌نویس جدید --'; sel.appendChild(def);
+  for (const d of data.drafts) {
+    const opt = document.createElement('option');
+    opt.value = d.id; opt.textContent = '#' + d.id + ' - ' + d.title + ' (v' + d.current_revision + ')';
+    sel.appendChild(opt);
+  }
+  if (currentDraftId) sel.value = String(currentDraftId);
+  else sel.value = prevSel;
+
+  const tbody = document.getElementById('jobsBody');
+  tbody.textContent = '';
+  for (const j of data.jobs) {
+    const tr = document.createElement('tr');
+    addCell(tr, j.id); addCell(tr, j.destination); addCell(tr, j.mode); addCell(tr, j.execution_mode);
+    addCell(tr, j.status); addCell(tr, j.scheduled_at || 'فوری'); addCell(tr, j.provider_msg_id || '-'); addCell(tr, j.error_detail || '-');
+    const tdAct = document.createElement('td');
+    if (j.status === 'QUEUED' || j.status === 'SCHEDULED') {
+      const btnCancel = document.createElement('button');
+      btnCancel.className = 'danger'; btnCancel.textContent = 'لغو';
+      btnCancel.onclick = () => cancelJobUi(j.id);
+      const btnResched = document.createElement('button');
+      btnResched.className = 'secondary'; btnResched.textContent = 'زمان‌بندی مجدد';
+      btnResched.onclick = () => rescheduleJobUi(j.id);
+      tdAct.appendChild(btnCancel);
+      tdAct.appendChild(btnResched);
+    } else {
+      tdAct.textContent = '-';
+    }
+    tr.appendChild(tdAct);
+    tbody.appendChild(tr);
+  }
+
+  const abody = document.getElementById('attemptsBody');
+  abody.textContent = '';
+  for (const a of (data.attempts || [])) {
+    const tr = document.createElement('tr');
+    addCell(tr, a.job_id); addCell(tr, a.destination); addCell(tr, a.execution_mode);
+    addCell(tr, a.outcome_status); addCell(tr, a.error_type || '-'); addCell(tr, a.provider_msg_id || '-'); addCell(tr, a.created_at);
+    abody.appendChild(tr);
+  }
+}
+
+async function cancelJobUi(jid) {
+  const res = await fetch('/api/jobs/cancel', {
+    method: 'POST',
+    headers: {'Content-Type': 'application/json', 'X-CSRF-Token': CSRF_TOKEN},
+    body: JSON.stringify({ job_id: jid })
+  });
+  if (handleUnauthorized(res)) return;
+  const d = await res.json();
+  document.getElementById('actionMsg').textContent = d.ok ? ('Job #' + jid + ' لغو شد.') : ('خطا در لغو: ' + (d.status || d.error));
+  loadState();
+}
+
+async function rescheduleJobUi(jid) {
+  const val = window.prompt('زمان جدید UTC را وارد کنید (مثلاً 2026-12-09T20:00:00Z) یا خالی برای صف فوری:', document.getElementById('schedAt').value || '');
+  if (val === null) return;
+  const res = await fetch('/api/jobs/reschedule', {
+    method: 'POST',
+    headers: {'Content-Type': 'application/json', 'X-CSRF-Token': CSRF_TOKEN},
+    body: JSON.stringify({ job_id: jid, scheduled_at: val })
+  });
+  if (handleUnauthorized(res)) return;
+  const d = await res.json();
+  document.getElementById('actionMsg').textContent = d.ok ? ('Job #' + jid + ' به ' + (d.scheduled_at || 'فوری') + ' تغییر زمان یافت.') : ('خطا در زمان‌بندی مجدد: ' + d.error);
+  loadState();
+}
+
+function reopenDraft() {
+  const id = Number(document.getElementById('draftSelect').value);
+  const d = stateCache?.drafts.find(x => x.id === id);
+  if (!d) { newBlankDraft(); return; }
+  draftSeq++;
+  activeSave = null;
+  resetMediaOperation();
+  reqSeq++;
+  currentDraftId = id;
+  currentPreview = null;
+  currentApprovalId = null;
+  const rev = stateCache.revisions.find(r => r.draft_id === id && r.revision === d.current_revision);
+  if (d) {
+    currentSavedRevision = d.current_revision;
+    document.getElementById('title').value = d.title ?? '';
+    document.getElementById('origText').value = d.original_text ?? '';
+    document.getElementById('origin').value = d.content_origin ?? '';
+    document.getElementById('rights').value = d.content_rights ?? '';
+    document.getElementById('origOut').textContent = d.original_text ?? '';
+  }
+  legacyUnverified = Boolean(!rev?.revision_digest || rev?.legacy_unverified);
+  {
+    document.getElementById('mode').value = rev?.mode ?? 'COPY';
+    document.getElementById('aiText').value = permitsManualAi() ? (rev?.ai_manual_text ?? '') : '';
+    document.getElementById('aiTone').value = permitsManualAi() ? (rev?.ai_tone ?? '') : '';
+    document.getElementById('aiPromptOut').value = permitsManualAi() ? (rev?.ai_prompt ?? '') : '';
+    document.getElementById('aiCompareOut').textContent = permitsManualAi() ? (rev?.ai_manual_text ?? '') : '';
+    currentMediaId = rev?.media_asset_id || 0;
+    currentMediaDigest = currentMediaId ? (rev?.media_digest || '') : '';
+    document.getElementById('mediaStatus').textContent = currentMediaDigest ? 'تصویر پیوست‌شده بازگشایی شد.' : '';
+    if (currentMediaDigest) {
+      showMediaThumb(currentMediaDigest);
+    } else {
+      clearMediaPreview();
+    }
+    let rules = {};
+    try { rules = JSON.parse(rev?.rules_json || '{}') || {}; } catch {}
+    const tg = rules.telegram || {};
+    const ei = rules.eitaa || {};
+    document.getElementById('tgPrefix').value = tg.prefix ?? '';
+    document.getElementById('tgSuffix').value = tg.suffix ?? '';
+    document.getElementById('tgSig').value = tg.signature ?? '';
+    document.getElementById('tgRemovals').value = Array.isArray(tg.removals) ? tg.removals.join(', ') : '';
+    document.getElementById('tgReplacements').value = formatReplacements(tg.replacements);
+    document.getElementById('eiPrefix').value = ei.prefix ?? '';
+    document.getElementById('eiSuffix').value = ei.suffix ?? '';
+    document.getElementById('eiSig').value = ei.signature ?? '';
+    document.getElementById('eiRemovals').value = Array.isArray(ei.removals) ? ei.removals.join(', ') : '';
+    document.getElementById('eiReplacements').value = formatReplacements(ei.replacements);
+  }
+  document.getElementById('aiCompareOut').textContent = document.getElementById('aiText').value;
+  isDirty = false;
+  document.getElementById('prevOut').textContent = '';
+  document.getElementById('previewMeta').textContent = '';
+  document.getElementById('actionMsg').textContent = 'پیش‌نویس #' + id + ' (نسخه ' + currentSavedRevision + ') بازگشایی شد.';
+  if (legacyUnverified) {
+    document.getElementById('actionMsg').textContent = 'نسخه بایگانی‌شده تأیید نشده است. متن، حقوق، قواعد و تصویر را بررسی کنید و نسخه جدیدی ذخیره کنید. برخی اطلاعات تاریخی ممکن است در دسترس نباشند.';
+  }
+  updateUiButtons();
+}
+
+async function saveDraft() {
+  if (mediaUnresolved() || activeSave !== null) return;
+  reqSeq++;
+  const edits = editSeq;
+  const draft = draftSeq;
+  const session = sessionSeq;
+  const save = {};
+  activeSave = save;
+  updateUiButtons();
+  try {
+    if (!permitsManualAi()) clearAiFields();
+    const rules = {
+      telegram: {
+        prefix: document.getElementById('tgPrefix').value,
+        suffix: document.getElementById('tgSuffix').value,
+        signature: document.getElementById('tgSig').value,
+        removals: parseListInput(document.getElementById('tgRemovals').value),
+        replacements: parseReplacementsInput(document.getElementById('tgReplacements').value)
+      },
+      eitaa: {
+        prefix: document.getElementById('eiPrefix').value,
+        suffix: document.getElementById('eiSuffix').value,
+        signature: document.getElementById('eiSig').value,
+        removals: parseListInput(document.getElementById('eiRemovals').value),
+        replacements: parseReplacementsInput(document.getElementById('eiReplacements').value)
+      }
+    };
+    const res = await fetch('/api/drafts', {
+      method: 'POST',
+      headers: {'Content-Type': 'application/json', 'X-CSRF-Token': CSRF_TOKEN},
+      body: JSON.stringify({
+        draft_id: currentDraftId,
+        expected_revision: currentDraftId ? currentSavedRevision : null,
+        title: document.getElementById('title').value,
+        original_text: document.getElementById('origText').value,
+        content_origin: document.getElementById('origin').value,
+        content_rights: document.getElementById('rights').value,
+        mode: document.getElementById('mode').value,
+        ai_manual_text: document.getElementById('aiText').value,
+        ai_tone: document.getElementById('aiTone').value,
+        ai_prompt: document.getElementById('aiPromptOut').value,
+        media_asset_id: currentMediaId,
+        rules: rules
+      })
+    });
+    if (session !== sessionSeq || draft !== draftSeq || handleUnauthorized(res)) return;
+    const d = await res.json();
+    if (session !== sessionSeq || draft !== draftSeq) return;
+    if (!d.ok) {
+      document.getElementById('actionMsg').textContent = 'خطا: ' + d.error;
+      updateUiButtons();
+      return;
+    }
+    currentDraftId = d.draft_id;
+    currentSavedRevision = d.revision;
+    legacyUnverified = false;
+    if (edits !== editSeq) { loadState(); return; }
+    isDirty = false;
+    currentPreview = null;
+    currentApprovalId = null;
+    document.getElementById('origOut').textContent = document.getElementById('origText').value;
+    document.getElementById('aiCompareOut').textContent = document.getElementById('aiText').value;
+    document.getElementById('prevOut').textContent = '';
+    document.getElementById('previewMeta').textContent = '';
+    document.getElementById('actionMsg').textContent = 'پیش‌نویس #' + d.draft_id + ' (نسخه ' + d.revision + ') ذخیره شد.';
+    updateUiButtons();
+    loadState();
+  } catch (error) {
+    if (activeSave === save) document.getElementById('actionMsg').textContent = 'خطای ذخیره: ' + error.message;
+  } finally {
+    if (activeSave === save) {
+      activeSave = null;
+      updateUiButtons();
+    }
+  }
+}
+
+async function genPreview() {
+  if (!currentDraftId || isDirty || legacyUnverified || mediaUnresolved() || activeSave !== null) {
+    document.getElementById('actionMsg').textContent = 'خطا: ابتدا تغییرات را ذخیره کنید.';
+    return;
+  }
+  const seq = ++reqSeq;
+  const session = sessionSeq;
+  const res = await fetch('/api/preview', {
+    method: 'POST',
+    headers: {'Content-Type': 'application/json', 'X-CSRF-Token': CSRF_TOKEN},
+    body: JSON.stringify({ draft_id: currentDraftId, destination: document.getElementById('dest').value })
+  });
+  if (session !== sessionSeq || handleUnauthorized(res)) return;
+  const d = await res.json();
+  if (seq !== reqSeq || isDirty) return;
+  if (!d.ok) { document.getElementById('actionMsg').textContent = 'خطا: ' + d.error; return; }
+  currentPreview = d;
+  currentApprovalId = null;
+  document.getElementById('prevOut').textContent = d.final_text;
+  document.getElementById('previewMeta').textContent = 'پیش‌نمایش #' + d.preview_id + ' | مقصد: ' + d.destination + ' | نسخه: v' + d.revision + ' | حالت: ' + d.mode;
+  document.getElementById('actionMsg').textContent = 'پیش‌نمایش #' + d.preview_id + ' صادر شد.';
+  updateUiButtons();
+}
+
+async function approvePreview() {
+  if (!currentPreview || isDirty || legacyUnverified || mediaUnresolved() || activeSave !== null) return;
+  const seq = ++reqSeq;
+  const session = sessionSeq;
+  const res = await fetch('/api/approve', {
+    method: 'POST',
+    headers: {'Content-Type': 'application/json', 'X-CSRF-Token': CSRF_TOKEN},
+    body: JSON.stringify({ preview_id: currentPreview.preview_id, preview_digest: currentPreview.preview_digest })
+  });
+  if (session !== sessionSeq || handleUnauthorized(res)) return;
+  const d = await res.json();
+  if (seq !== reqSeq || isDirty || !currentPreview) return;
+  if (!d.ok) { document.getElementById('actionMsg').textContent = 'خطا: ' + d.error; return; }
+  currentApprovalId = d.approval_id;
+  document.getElementById('actionMsg').textContent = 'تأیید انسانی #' + d.approval_id + ' ثبت شد.';
+  updateUiButtons();
+}
+
+async function revokeCurrentApproval() {
+  if (!currentApprovalId) return;
+  const seq = ++reqSeq;
+  const session = sessionSeq;
+  const res = await fetch('/api/approvals/revoke', {
+    method: 'POST',
+    headers: {'Content-Type': 'application/json', 'X-CSRF-Token': CSRF_TOKEN},
+    body: JSON.stringify({ approval_id: currentApprovalId })
+  });
+  if (session !== sessionSeq || handleUnauthorized(res)) return;
+  const d = await res.json();
+  if (seq !== reqSeq) return;
+  if (!res.ok || !d.ok) {
+    document.getElementById('actionMsg').textContent = 'خطا در لغو تأیید: ' + (d.error || res.status);
+    return;
+  }
+  currentApprovalId = null;
+  document.getElementById('actionMsg').textContent = 'تأیید انسانی لغو شد.';
+  updateUiButtons();
+  loadState();
+}
+
+async function publishSnapshot() {
+  if (!currentPreview || isDirty || legacyUnverified || mediaUnresolved() || activeSave !== null) return;
+  const seq = ++reqSeq;
+  const session = sessionSeq;
+  const res = await fetch('/api/publish', {
+    method: 'POST',
+    headers: {'Content-Type': 'application/json', 'X-CSRF-Token': CSRF_TOKEN},
+    body: JSON.stringify({
+      preview_id: currentPreview.preview_id,
+      preview_digest: currentPreview.preview_digest,
+      approval_id: currentApprovalId,
+      scheduled_at: document.getElementById('schedAt').value
+    })
+  });
+  if (session !== sessionSeq || handleUnauthorized(res)) return;
+  const d = await res.json();
+  if (seq !== reqSeq) return;
+  document.getElementById('actionMsg').textContent = d.ok ? ('در صف ثبت شد (' + d.status + ')') : ('خطا: ' + d.error);
+  updateUiButtons();
+  setTimeout(loadState, 2200);
+}
+
+if (document.getElementById('mediaPreview')) {
+  document.getElementById('mediaPreview').onerror = handleMediaPreviewError;
+}
+checkAuth();
+</script>
+</body>
+</html>

@@ -1,0 +1,1153 @@
+diff --git "a/d:\\project\\NEXUS-Shared-Context\\temp\\relayforge\\RF-PRODUCT-RECOVERY-001\\cycle-01\\source/index.html" "b/d:\\project\\NEXUS-Shared-Context\\temp\\relayforge\\RF-PRODUCT-RECOVERY-001\\cycle-02\\source/index.html"
+index 8a2c818..b0a4689 100644
+--- "a/d:\\project\\NEXUS-Shared-Context\\temp\\relayforge\\RF-PRODUCT-RECOVERY-001\\cycle-01\\source/index.html"
++++ "b/d:\\project\\NEXUS-Shared-Context\\temp\\relayforge\\RF-PRODUCT-RECOVERY-001\\cycle-02\\source/index.html"
+@@ -27,12 +27,12 @@
+     table { width: 100%; border-collapse: collapse; margin-top: 10px; font-size: 12px; min-width: 640px; }
+     th, td { border: 1px solid #e2e8f0; padding: 7px; text-align: right; vertical-align: top; }
+     th { background: #f1f5f9; }
+-    .hidden { display: none; }
+     .row2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 10px; }
+     .row3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 10px; }
+     img.thumb { max-width: 240px; max-height: 180px; border-radius: 8px; border: 1px solid #cbd5e1; margin-top: 8px; display: block; }
+     .actions-bar { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+     .actions-bar button { margin: 0; }
++    img.thumb.hidden, .hidden, img.thumb[hidden], [hidden] { display: none; }
+     @media (max-width: 600px) {
+       body { padding: 8px; }
+       .card { padding: 12px; }
+@@ -148,7 +148,7 @@
+         <button class="secondary" type="button" onclick="removeMedia()">حذف تصویر</button>
+       </div>
+       <div id="mediaStatus" style="margin-top:6px; font-size:12px;"></div>
+-      <img id="mediaPreview" class="thumb hidden" alt="پیش‌نمایش تصویر" />
++      <img id="mediaPreview" class="thumb hidden" alt="پیش‌نمایش تصویر" onerror="handleMediaPreviewError()" />
+ 
+       <div class="row2">
+         <div>
+@@ -343,7 +343,7 @@ function removeMedia() {
+   currentMediaDigest = '';
+   document.getElementById('mediaFile').value = '';
+   document.getElementById('mediaStatus').textContent = 'تصویر حذف شد.';
+-  showMediaThumb('');
++  clearMediaPreview();
+   invalidateLocalState();
+ }
+ 
+@@ -387,7 +387,7 @@ function newBlankDraft() {
+   currentMediaDigest = '';
+   document.getElementById('mediaFile').value = '';
+   document.getElementById('mediaStatus').textContent = '';
+-  showMediaThumb('');
++  clearMediaPreview();
+   document.getElementById('actionMsg').textContent = 'فرم پیش‌نویس جدید و خالی آماده است. منشأ و حقوق محتوا را صریح انتخاب کنید.';
+   updateUiButtons();
+ }
+@@ -404,14 +404,35 @@ function buildAiPrompt() {
+   invalidateLocalState();
+ }
+ 
++function clearMediaPreview() {
++  const img = document.getElementById('mediaPreview');
++  if (!img) return;
++  img.className = 'thumb hidden';
++  if (typeof img.removeAttribute === 'function') {
++    img.removeAttribute('src');
++  } else {
++    delete img.src;
++  }
++}
++
++function handleMediaPreviewError() {
++  clearMediaPreview();
++  if (mediaState === 'pending') return;
++  const status = document.getElementById('mediaStatus');
++  if (status) {
++    status.textContent = 'خطا در بارگذاری پیش‌نمایش تصویر؛ نمایش تصویر ممکن نشد.';
++  }
++}
++
+ function showMediaThumb(digest) {
+   const img = document.getElementById('mediaPreview');
++  if (!img) return;
+   if (digest) {
++    img.onerror = handleMediaPreviewError;
+     img.src = '/api/media/' + digest;
+     img.className = 'thumb';
+   } else {
+-    img.src = '';
+-    img.className = 'thumb hidden';
++    clearMediaPreview();
+   }
+ }
+ 
+@@ -492,7 +513,7 @@ async function uploadMedia() {
+   mediaState = 'pending';
+   currentMediaId = 0;
+   currentMediaDigest = '';
+-  showMediaThumb('');
++  clearMediaPreview();
+   const status = document.getElementById('mediaStatus');
+   status.textContent = 'در حال بررسی و بارگذاری تصویر…';
+   invalidateLocalState();
+@@ -514,11 +535,12 @@ async function uploadMedia() {
+     if (!d.ok) throw new Error(d.error);
+     currentMediaId = d.media_asset_id;
+     currentMediaDigest = d.media_digest;
+-    showMediaThumb(d.media_digest);
+-    status.textContent = 'تصویر معتبر ثبت شد (' + d.width + 'x' + d.height + '). لطفاً پیش‌نویس را ذخیره کنید.';
+     mediaState = 'ready';
++    status.textContent = 'تصویر معتبر ثبت شد (' + d.width + 'x' + d.height + '). لطفاً پیش‌نویس را ذخیره کنید.';
++    showMediaThumb(d.media_digest);
+   } catch (error) {
+     if (token !== mediaSeq) return;
++    clearMediaPreview();
+     mediaState = 'error';
+     status.textContent = 'خطای تصویر: ' + error.message + ' — دوباره انتخاب کنید یا تصویر را حذف کنید.';
+   } finally {
+@@ -649,8 +671,12 @@ function reopenDraft() {
+     document.getElementById('aiCompareOut').textContent = permitsManualAi() ? (rev?.ai_manual_text ?? '') : '';
+     currentMediaId = rev?.media_asset_id || 0;
+     currentMediaDigest = currentMediaId ? (rev?.media_digest || '') : '';
+-    showMediaThumb(currentMediaDigest);
+     document.getElementById('mediaStatus').textContent = currentMediaDigest ? 'تصویر پیوست‌شده بازگشایی شد.' : '';
++    if (currentMediaDigest) {
++      showMediaThumb(currentMediaDigest);
++    } else {
++      clearMediaPreview();
++    }
+     let rules = {};
+     try { rules = JSON.parse(rev?.rules_json || '{}') || {}; } catch {}
+     const tg = rules.telegram || {};
+@@ -840,6 +866,9 @@ async function publishSnapshot() {
+   setTimeout(loadState, 2200);
+ }
+ 
++if (document.getElementById('mediaPreview')) {
++  document.getElementById('mediaPreview').onerror = handleMediaPreviewError;
++}
+ checkAuth();
+ </script>
+ </body>
+diff --git "a/d:\\project\\NEXUS-Shared-Context\\temp\\relayforge\\RF-PRODUCT-RECOVERY-001\\cycle-01\\source/test_recovery.js" "b/d:\\project\\NEXUS-Shared-Context\\temp\\relayforge\\RF-PRODUCT-RECOVERY-001\\cycle-02\\source/test_recovery.js"
+index af92a04..35665d9 100644
+--- "a/d:\\project\\NEXUS-Shared-Context\\temp\\relayforge\\RF-PRODUCT-RECOVERY-001\\cycle-01\\source/test_recovery.js"
++++ "b/d:\\project\\NEXUS-Shared-Context\\temp\\relayforge\\RF-PRODUCT-RECOVERY-001\\cycle-02\\source/test_recovery.js"
+@@ -3,8 +3,14 @@ const fs = require('node:fs');
+ const path = require('node:path');
+ const vm = require('node:vm');
+ 
+-const script = fs.readFileSync(path.join(__dirname, 'index.html'), 'utf8')
+-  .split('<script>')[1].split('</script>')[0].replace(/\bcheckAuth\(\);\s*$/, '');
++const html = fs.readFileSync(path.join(__dirname, 'index.html'), 'utf8');
++const script = html.split('<script>')[1].split('</script>')[0].replace(/\bcheckAuth\(\);\s*$/, '');
++
++function parseHtmlAttr(tag, name) {
++  const re = new RegExp(`\\b${name}\\s*=\\s*(?:"([^"]*)"|'([^']*)')`, 'i');
++  const match = tag.match(re);
++  return match ? (match[1] ?? match[2] ?? '') : null;
++}
+ 
+ function deferred() {
+   let resolve;
+@@ -15,13 +21,115 @@ function deferred() {
+ 
+ function harness() {
+   const elements = {};
+-  const get = id => elements[id] ??= { value: '', textContent: '', files: [] };
++  const docListeners = Object.create(null);
++  let context;
++  const makeElement = id => {
++    const attrs = Object.create(null);
++    const listeners = Object.create(null);
++    const el = {
++      value: '',
++      textContent: '',
++      files: [],
++      disabled: false,
++      hidden: false,
++      get className() {
++        return attrs.class ?? '';
++      },
++      set className(val) {
++        attrs.class = String(val);
++      },
++      classList: {
++        contains(cls) {
++          return String(attrs.class || '').trim().split(/\s+/).filter(Boolean).includes(cls);
++        },
++        add(...names) {
++          const set = new Set(String(attrs.class || '').trim().split(/\s+/).filter(Boolean));
++          for (const name of names) if (name) set.add(name);
++          attrs.class = [...set].join(' ');
++        },
++        remove(...names) {
++          const drop = new Set(names);
++          const next = String(attrs.class || '').trim().split(/\s+/).filter(c => c && !drop.has(c));
++          attrs.class = next.join(' ');
++        },
++        toggle(name, force) {
++          const has = el.classList.contains(name);
++          const enable = force === undefined ? !has : Boolean(force);
++          if (enable) el.classList.add(name);
++          else el.classList.remove(name);
++          return enable;
++        },
++      },
++      get src() {
++        if (!('src' in attrs)) return '';
++        return attrs.src === '' ? 'http://127.0.0.1:8126/' : attrs.src;
++      },
++      set src(val) {
++        attrs.src = String(val);
++      },
++      setAttribute(name, val) {
++        attrs[String(name)] = String(val);
++      },
++      getAttribute(name) {
++        const key = String(name);
++        return key in attrs ? attrs[key] : null;
++      },
++      hasAttribute(name) {
++        return String(name) in attrs;
++      },
++      removeAttribute(name) {
++        delete attrs[String(name)];
++      },
++      addEventListener(type, fn) {
++        if (typeof fn !== 'function') return;
++        const list = listeners[type] ??= [];
++        if (!list.includes(fn)) list.push(fn);
++      },
++      removeEventListener(type, fn) {
++        if (!listeners[type]) return;
++        listeners[type] = listeners[type].filter(item => item !== fn);
++      },
++      dispatchEvent(evt) {
++        const event = typeof evt === 'string' ? { type: evt } : evt;
++        event.target ??= el;
++        event.currentTarget = el;
++        const handler = el[`on${event.type}`];
++        if (typeof handler === 'function') handler.call(el, event);
++        for (const fn of [...(listeners[event.type] || [])]) {
++          fn.call(el, event);
++        }
++        return true;
++      },
++      _listeners: listeners,
++    };
++    if (id === 'mediaPreview') {
++      const imgMatch = html.match(/<img\b[^>]*\bid\s*=\s*["']mediaPreview["'][^>]*>/i);
++      if (imgMatch) {
++        const cls = parseHtmlAttr(imgMatch[0], 'class');
++        if (cls !== null) attrs.class = cls;
++        const src = parseHtmlAttr(imgMatch[0], 'src');
++        if (src !== null) attrs.src = src;
++        const onerr = parseHtmlAttr(imgMatch[0], 'onerror');
++        if (onerr !== null) {
++          el.onerror = vm.runInContext(`(function(event){ ${onerr} })`, context);
++        }
++      }
++    }
++    return el;
++  };
++  const get = id => elements[id] ??= makeElement(id);
+   const requests = [];
+-  const context = vm.createContext({
+-    document: { getElementById: get },
++  context = vm.createContext({
++    document: {
++      getElementById: get,
++      addEventListener(type, fn) {
++        if (typeof fn !== 'function') return;
++        (docListeners[type] ??= []).push(fn);
++      },
++    },
+     fetch(url, options) {
+       const request = deferred();
+-      requests.push({ ...request, url, body: JSON.parse(options.body) });
++      requests.push({ ...request, url, body: options?.body ? JSON.parse(options.body) : null });
+       return request.promise;
+     },
+     btoa: text => Buffer.from(text, 'binary').toString('base64'),
+@@ -30,6 +138,9 @@ function harness() {
+   });
+   const run = code => vm.runInContext(code, context);
+   run(script);
++  for (const fn of docListeners.DOMContentLoaded || []) {
++    fn.call(context.document, { type: 'DOMContentLoaded' });
++  }
+   run('loadState = async () => {}; newBlankDraft()');
+   get('origin').value = 'CEO_ORIGINAL';
+   get('rights').value = 'CEO_OWNED';
+@@ -193,12 +304,519 @@ async function logoutAndStaleApproval() {
+   assert.equal(get('studio').className, 'hidden');
+ }
+ 
++function splitTopLevel(text, delimiter) {
++  const parts = [];
++  let start = 0;
++  let paren = 0;
++  let bracket = 0;
++  let quote = '';
++  for (let i = 0; i < text.length; i++) {
++    const ch = text[i];
++    if (quote) {
++      if (ch === quote && text[i - 1] !== '\\') quote = '';
++      continue;
++    }
++    if (ch === '"' || ch === "'") quote = ch;
++    else if (ch === '(') paren++;
++    else if (ch === ')') paren = Math.max(0, paren - 1);
++    else if (ch === '[') bracket++;
++    else if (ch === ']') bracket = Math.max(0, bracket - 1);
++    else if (ch === delimiter && paren === 0 && bracket === 0) {
++      parts.push(text.slice(start, i));
++      start = i + 1;
++    }
++  }
++  parts.push(text.slice(start));
++  return parts;
++}
++
++function parseTopLevelCssRules(cssText) {
++  const clean = cssText.replace(/\/\*[\s\S]*?\*\//g, '');
++  const rules = [];
++  let i = 0;
++  while (i < clean.length) {
++    while (i < clean.length && /\s/.test(clean[i])) i++;
++    if (i >= clean.length) break;
++    let headerStart = i;
++    let quote = '';
++    while (i < clean.length) {
++      const ch = clean[i];
++      if (quote) {
++        if (ch === quote && clean[i - 1] !== '\\') quote = '';
++        i++;
++        continue;
++      }
++      if (ch === '"' || ch === "'") { quote = ch; i++; continue; }
++      if (ch === '{') break;
++      i++;
++    }
++    if (i >= clean.length) break;
++    const header = clean.slice(headerStart, i).trim();
++    i++; // skip '{'
++    const bodyStart = i;
++    let depth = 1;
++    quote = '';
++    while (i < clean.length && depth > 0) {
++      const ch = clean[i];
++      if (quote) {
++        if (ch === quote && clean[i - 1] !== '\\') quote = '';
++        i++;
++        continue;
++      }
++      if (ch === '"' || ch === "'") { quote = ch; i++; continue; }
++      if (ch === '{') depth++;
++      else if (ch === '}') depth--;
++      i++;
++    }
++    const body = clean.slice(bodyStart, i - 1);
++    if (!header || header.startsWith('@')) continue;
++    const selectors = splitTopLevel(header, ',').map(s => s.trim()).filter(Boolean);
++    const declarations = [];
++    for (const decl of splitTopLevel(body, ';')) {
++      const colon = decl.indexOf(':');
++      if (colon < 0) continue;
++      const prop = decl.slice(0, colon).trim().toLowerCase();
++      let val = decl.slice(colon + 1).trim();
++      const impMatch = val.match(/!\s*important\s*$/i);
++      const important = Boolean(impMatch);
++      if (impMatch) val = val.slice(0, impMatch.index).trim();
++      declarations.push({ prop, value: val.toLowerCase(), important });
++    }
++    rules.push({ selectors, declarations });
++  }
++  return rules;
++}
++
++function tokenizeSelectorParts(selector) {
++  const parts = [];
++  let i = 0;
++  const len = selector.length;
++  while (i < len) {
++    while (i < len && /\s/.test(selector[i])) i++;
++    if (i >= len) break;
++    if (selector[i] === '>' || selector[i] === '+' || selector[i] === '~') {
++      parts.push({ type: 'comb', value: selector[i] });
++      i++;
++      continue;
++    }
++    const start = i;
++    let paren = 0;
++    let bracket = 0;
++    let quote = '';
++    while (i < len) {
++      const ch = selector[i];
++      if (quote) {
++        if (ch === quote && selector[i - 1] !== '\\') quote = '';
++        i++;
++        continue;
++      }
++      if (ch === '"' || ch === "'") quote = ch;
++      else if (ch === '(') paren++;
++      else if (ch === ')') paren = Math.max(0, paren - 1);
++      else if (ch === '[') bracket++;
++      else if (ch === ']') bracket = Math.max(0, bracket - 1);
++      else if (paren === 0 && bracket === 0 && (/\s/.test(ch) || ch === '>' || ch === '+' || ch === '~')) break;
++      i++;
++    }
++    const compound = selector.slice(start, i);
++    if (parts.length > 0 && parts[parts.length - 1].type === 'compound') {
++      parts.push({ type: 'comb', value: ' ' });
++    }
++    parts.push({ type: 'compound', value: compound });
++  }
++  return parts;
++}
++
++function matchCompound(compound, el) {
++  let i = 0;
++  let matched = true;
++  const spec = [0, 0, 0];
++  if (compound[i] === '*') {
++    i++;
++  } else if (i < compound.length && /[a-zA-Z]/.test(compound[i])) {
++    const start = i;
++    while (i < compound.length && /[a-zA-Z0-9_-]/.test(compound[i])) i++;
++    const tag = compound.slice(start, i).toLowerCase();
++    spec[2] += 1;
++    if (el.tag !== tag) matched = false;
++  }
++  while (i < compound.length) {
++    const ch = compound[i];
++    if (ch === '#') {
++      i++;
++      const start = i;
++      while (i < compound.length && /[a-zA-Z0-9_-]/.test(compound[i])) i++;
++      const id = compound.slice(start, i);
++      spec[0] += 1;
++      if (el.id !== id) matched = false;
++    } else if (ch === '.') {
++      i++;
++      const start = i;
++      while (i < compound.length && /[a-zA-Z0-9_-]/.test(compound[i])) i++;
++      const cls = compound.slice(start, i);
++      spec[1] += 1;
++      if (!el.classes.includes(cls)) matched = false;
++    } else if (ch === '[') {
++      const end = compound.indexOf(']', i);
++      if (end < 0) return { matched: false, spec };
++      const expr = compound.slice(i + 1, end).trim();
++      i = end + 1;
++      spec[1] += 1;
++      const eq = expr.indexOf('=');
++      if (eq < 0) {
++        if (!(expr.toLowerCase() in el.attrs)) matched = false;
++      } else {
++        const attrName = expr.slice(0, eq).trim().toLowerCase();
++        const attrVal = expr.slice(eq + 1).trim().replace(/^["']|["']$/g, '');
++        if (!(attrName in el.attrs) || el.attrs[attrName] !== attrVal) matched = false;
++      }
++    } else if (ch === ':') {
++      if (compound.startsWith(':not(', i)) {
++        i += 5;
++        let depth = 1;
++        const start = i;
++        while (i < compound.length && depth > 0) {
++          if (compound[i] === '(') depth++;
++          else if (compound[i] === ')') depth--;
++          i++;
++        }
++        const inner = compound.slice(start, i - 1);
++        const options = splitTopLevel(inner, ',').map(s => s.trim()).filter(Boolean);
++        let bestSpec = [0, 0, 0];
++        let anyInnerMatched = false;
++        for (const opt of options) {
++          const res = matchCompound(opt, el);
++          if (compareSpec(res.spec, bestSpec) > 0) bestSpec = res.spec;
++          if (res.matched) anyInnerMatched = true;
++        }
++        spec[0] += bestSpec[0];
++        spec[1] += bestSpec[1];
++        spec[2] += bestSpec[2];
++        if (anyInnerMatched) matched = false;
++      } else {
++        i++;
++        while (i < compound.length && /[a-zA-Z0-9_-]/.test(compound[i])) i++;
++        if (compound[i] === '(') {
++          let depth = 1;
++          i++;
++          while (i < compound.length && depth > 0) {
++            if (compound[i] === '(') depth++;
++            else if (compound[i] === ')') depth--;
++            i++;
++          }
++        }
++        spec[1] += 1;
++        matched = false;
++      }
++    } else {
++      return { matched: false, spec };
++    }
++  }
++  return { matched, spec };
++}
++
++function compareSpec(a, b) {
++  for (let i = 0; i < 3; i++) {
++    if (a[i] !== b[i]) return a[i] - b[i];
++  }
++  return 0;
++}
++
++function matchSelectorChain(selector, chain) {
++  const parts = tokenizeSelectorParts(selector);
++  if (parts.length === 0) return { matched: false, spec: [0, 0, 0] };
++  const last = parts[parts.length - 1];
++  if (last.type !== 'compound') return { matched: false, spec: [0, 0, 0] };
++  const totalSpec = [0, 0, 0];
++  let idx = chain.length - 1;
++  const tailRes = matchCompound(last.value, chain[idx]);
++  if (!tailRes.matched) return { matched: false, spec: totalSpec };
++  totalSpec[0] += tailRes.spec[0];
++  totalSpec[1] += tailRes.spec[1];
++  totalSpec[2] += tailRes.spec[2];
++  for (let p = parts.length - 2; p >= 0; p -= 2) {
++    const comb = parts[p];
++    const ancPart = parts[p - 1];
++    if (!comb || comb.type !== 'comb' || !ancPart || ancPart.type !== 'compound') {
++      return { matched: false, spec: totalSpec };
++    }
++    if (comb.value === '>') {
++      idx--;
++      if (idx < 0) return { matched: false, spec: totalSpec };
++      const r = matchCompound(ancPart.value, chain[idx]);
++      if (!r.matched) return { matched: false, spec: totalSpec };
++      totalSpec[0] += r.spec[0];
++      totalSpec[1] += r.spec[1];
++      totalSpec[2] += r.spec[2];
++    } else if (comb.value === ' ') {
++      let found = false;
++      while (--idx >= 0) {
++        const r = matchCompound(ancPart.value, chain[idx]);
++        if (r.matched) {
++          totalSpec[0] += r.spec[0];
++          totalSpec[1] += r.spec[1];
++          totalSpec[2] += r.spec[2];
++          found = true;
++          break;
++        }
++      }
++      if (!found) return { matched: false, spec: totalSpec };
++    } else {
++      return { matched: false, spec: totalSpec };
++    }
++  }
++  return { matched: true, spec: totalSpec };
++}
++
++function resolveCssDisplay(cssText, chain) {
++  const rules = parseTopLevelCssRules(cssText);
++  let winner = null;
++  let order = 0;
++  for (const rule of rules) {
++    for (const sel of rule.selectors) {
++      const m = matchSelectorChain(sel, chain);
++      if (!m.matched) continue;
++      for (const decl of rule.declarations) {
++        order++;
++        if (decl.prop !== 'display') continue;
++        const candidate = { important: decl.important, spec: m.spec, order, value: decl.value };
++        if (!winner) {
++          winner = candidate;
++          continue;
++        }
++        if (candidate.important !== winner.important) {
++          if (candidate.important) winner = candidate;
++          continue;
++        }
++        const cmp = compareSpec(candidate.spec, winner.spec);
++        if (cmp > 0 || (cmp === 0 && candidate.order > winner.order)) {
++          winner = candidate;
++        }
++      }
++    }
++  }
++  return winner ? winner.value : null;
++}
++
++async function cssThumbHiddenDisplay() {
++  const styleText = html.split('<style>')[1].split('</style>')[0];
++  const imgTag = html.match(/<img\b[^>]*\bid\s*=\s*["']mediaPreview["'][^>]*>/i);
++  assert.ok(imgTag, 'mediaPreview img tag must exist in index.html');
++  const initialClasses = (parseHtmlAttr(imgTag[0], 'class') || '').trim().split(/\s+/).filter(Boolean);
++  assert.ok(initialClasses.includes('thumb'), 'mediaPreview must initially carry thumb class');
++  assert.ok(initialClasses.includes('hidden'), 'mediaPreview must initially carry hidden class');
++  assert.equal(parseHtmlAttr(imgTag[0], 'src'), null, 'mediaPreview must not have initial src attribute');
++
++  const studio = { tag: 'div', id: 'studio', classes: [], attrs: { id: 'studio' } };
++  const card = { tag: 'div', id: '', classes: ['card'], attrs: { class: 'card' } };
++  const hiddenImg = {
++    tag: 'img',
++    id: 'mediaPreview',
++    classes: ['thumb', 'hidden'],
++    attrs: { id: 'mediaPreview', class: 'thumb hidden' },
++  };
++  const visibleImg = {
++    tag: 'img',
++    id: 'mediaPreview',
++    classes: ['thumb'],
++    attrs: { id: 'mediaPreview', class: 'thumb', src: `/api/media/${'a'.repeat(64)}` },
++  };
++  const hiddenDiv = { tag: 'div', id: '', classes: ['hidden'], attrs: { class: 'hidden' } };
++
++  assert.equal(
++    resolveCssDisplay(styleText, [studio, card, hiddenImg]),
++    'none',
++    'img.thumb.hidden must resolve to display: none rather than being overridden by img.thumb'
++  );
++  assert.equal(
++    resolveCssDisplay(styleText, [hiddenDiv]),
++    'none',
++    '.hidden must resolve to display: none'
++  );
++  assert.notEqual(
++    resolveCssDisplay(styleText, [studio, card, visibleImg]),
++    'none',
++    'img.thumb without hidden must remain visible'
++  );
++}
++
++function assertPreviewHidden(img, phase) {
++  assert.equal(
++    img.classList.contains('hidden'),
++    true,
++    `${phase}: mediaPreview must retain hidden class`
++  );
++  assert.equal(
++    img.hasAttribute('src'),
++    false,
++    `${phase}: mediaPreview must remove src attribute rather than leaving empty src=""`
++  );
++  assert.equal(img.getAttribute('src'), null, `${phase}: mediaPreview getAttribute('src') must be null`);
++  assert.equal(img.src, '', `${phase}: mediaPreview.src must be empty`);
++}
++
++function assertPreviewVisible(img, digest, phase) {
++  assert.equal(
++    img.classList.contains('hidden'),
++    false,
++    `${phase}: mediaPreview must remove hidden class on valid media`
++  );
++  assert.equal(
++    img.classList.contains('thumb'),
++    true,
++    `${phase}: mediaPreview must preserve thumb class`
++  );
++  assert.equal(
++    img.getAttribute('src'),
++    `/api/media/${digest}`,
++    `${phase}: mediaPreview src must point to /api/media/<digest>`
++  );
++  assert.equal(img.src, `/api/media/${digest}`, `${phase}: mediaPreview.src property must match digest URL`);
++}
++
++async function mediaPreviewStateTransitions() {
++  const { get, run, choose, requests } = harness();
++  const img = get('mediaPreview');
++  assertPreviewHidden(img, 'initial empty draft');
++
++  const d1 = '1'.repeat(64);
++  const file1 = deferred();
++  const up1 = choose('first.png', file1.promise);
++  assert.equal(run('mediaState'), 'pending');
++  assertPreviewHidden(img, 'uploadMedia pending file read');
++  file1.resolve(Uint8Array.of(137, 80, 78, 71).buffer);
++  await advance();
++  assert.equal(run('mediaState'), 'pending');
++  assertPreviewHidden(img, 'uploadMedia pending HTTP upload');
++  reply(requests[0], { ok: true, media_asset_id: 11, media_digest: d1, width: 2, height: 2 });
++  await up1;
++  assert.equal(run('mediaState'), 'ready');
++  assertPreviewVisible(img, d1, 'uploadMedia valid success');
++
++  const upErr = choose('bad.png');
++  assertPreviewHidden(img, 'replacement upload pending clears prior visible preview');
++  await advance();
++  reply(requests[1], { ok: false, error: 'invalid PNG' }, 400);
++  await upErr;
++  assert.equal(run('mediaState'), 'error');
++  assertPreviewHidden(img, 'uploadMedia HTTP 400 error');
++
++  const d2 = '2'.repeat(64);
++  const up2 = choose('second.png');
++  await advance();
++  reply(requests[2], { ok: true, media_asset_id: 12, media_digest: d2, width: 2, height: 2 });
++  await up2;
++  assertPreviewVisible(img, d2, 'uploadMedia recovery success');
++
++  await choose('oversize.png', undefined, 2 * 1024 * 1024 + 1);
++  assert.equal(run('mediaState'), 'error');
++  assertPreviewHidden(img, 'uploadMedia oversize error');
++
++  const d3 = '3'.repeat(64);
++  const up3 = choose('third.png');
++  await advance();
++  reply(requests[3], { ok: true, media_asset_id: 13, media_digest: d3, width: 2, height: 2 });
++  await up3;
++  assertPreviewVisible(img, d3, 'before network error');
++
++  const upNetErr = choose('network.png');
++  await advance();
++  requests[4].reject(new Error('offline'));
++  await upNetErr;
++  assert.equal(run('mediaState'), 'error');
++  assertPreviewHidden(img, 'uploadMedia network error');
++
++  const d4 = '4'.repeat(64);
++  const up4 = choose('fourth.png');
++  await advance();
++  reply(requests[5], { ok: true, media_asset_id: 14, media_digest: d4, width: 2, height: 2 });
++  await up4;
++  assertPreviewVisible(img, d4, 'before onerror');
++
++  const hasErrorHandler =
++    typeof img.onerror === 'function' ||
++    (Array.isArray(img._listeners.error) && img._listeners.error.length > 0);
++  assert.equal(hasErrorHandler, true, 'mediaPreview must register an onerror/error handler');
++  img.dispatchEvent({ type: 'error' });
++  assertPreviewHidden(img, 'after mediaPreview onerror decode failure');
++
++  const d5 = '5'.repeat(64);
++  const up5 = choose('fifth.png');
++  await advance();
++  reply(requests[6], { ok: true, media_asset_id: 15, media_digest: d5, width: 2, height: 2 });
++  await up5;
++  assertPreviewVisible(img, d5, 'before removeMedia');
++  run('removeMedia()');
++  assertPreviewHidden(img, 'after removeMedia');
++
++  const d6 = '6'.repeat(64);
++  const up6 = choose('sixth.png');
++  await advance();
++  reply(requests[7], { ok: true, media_asset_id: 16, media_digest: d6, width: 2, height: 2 });
++  await up6;
++  assertPreviewVisible(img, d6, 'before newDraft/newBlankDraft');
++  run('typeof newDraft === "function" ? newDraft() : newBlankDraft()');
++  assertPreviewHidden(img, 'after newDraft/newBlankDraft');
++
++  const d7 = '7'.repeat(64);
++  const draftWithMedia = {
++    id: 21,
++    current_revision: 1,
++    title: 'with media',
++    original_text: 'SYNTHETIC',
++    content_origin: 'CEO_ORIGINAL',
++    content_rights: 'CEO_OWNED',
++  };
++  const revWithMedia = {
++    draft_id: 21,
++    revision: 1,
++    mode: 'COPY',
++    media_asset_id: 17,
++    media_digest: d7,
++    revision_digest: 'rev21',
++  };
++  const draftNoMedia = {
++    id: 22,
++    current_revision: 1,
++    title: 'empty media',
++    original_text: 'SYNTHETIC',
++    content_origin: 'CEO_ORIGINAL',
++    content_rights: 'CEO_OWNED',
++  };
++  const revNoMedia = {
++    draft_id: 22,
++    revision: 1,
++    mode: 'COPY',
++    media_asset_id: 0,
++    media_digest: '',
++    revision_digest: 'rev22',
++  };
++  run(`stateCache = { drafts: ${JSON.stringify([draftWithMedia, draftNoMedia])}, revisions: ${JSON.stringify([revWithMedia, revNoMedia])} };`);
++  get('draftSelect').value = '21';
++  run('reopenDraft()');
++  assertPreviewVisible(img, d7, 'reopenDraft with valid media');
++  get('draftSelect').value = '22';
++  run('reopenDraft()');
++  assertPreviewHidden(img, 'reopenDraft with empty media');
++}
++
+ (async () => {
+-  for (const test of [restrictedManualAi, guardedMediaSave, staleMediaAndPreview, logoutAndStaleApproval]) {
+-    await test();
+-    console.log(`PASS ${test.name}`);
++  let failures = 0;
++  for (const test of [
++    restrictedManualAi,
++    guardedMediaSave,
++    staleMediaAndPreview,
++    logoutAndStaleApproval,
++    cssThumbHiddenDisplay,
++    mediaPreviewStateTransitions,
++  ]) {
++    try {
++      await test();
++      console.log(`PASS ${test.name}`);
++    } catch (error) {
++      failures++;
++      console.error(`FAIL ${test.name}:`, error);
++    }
+   }
+-})().catch(error => {
+-  console.error(error);
+-  process.exitCode = 1;
+-});
++  if (failures > 0) process.exitCode = 1;
++})();
+diff --git "a/d:\\project\\NEXUS-Shared-Context\\temp\\relayforge\\RF-PRODUCT-RECOVERY-001\\cycle-01\\source/test_recovery.py" "b/d:\\project\\NEXUS-Shared-Context\\temp\\relayforge\\RF-PRODUCT-RECOVERY-001\\cycle-02\\source/test_recovery.py"
+index 1ff4e41..2fb7524 100644
+--- "a/d:\\project\\NEXUS-Shared-Context\\temp\\relayforge\\RF-PRODUCT-RECOVERY-001\\cycle-01\\source/test_recovery.py"
++++ "b/d:\\project\\NEXUS-Shared-Context\\temp\\relayforge\\RF-PRODUCT-RECOVERY-001\\cycle-02\\source/test_recovery.py"
+@@ -1,6 +1,7 @@
+ import base64
+ import json
+ import os
++import re
+ import socket
+ import sqlite3
+ import subprocess
+@@ -14,7 +15,7 @@ from http.server import HTTPServer
+ from pathlib import Path
+ from unittest.mock import patch
+ 
+-from app import bootstrap_application, serve_application
++from app import AppState, bootstrap_application, make_handler, serve_application
+ from config import HOST, PORT
+ from migrations import acquire_process_lock, canonical_lock_path, get_db, recover_with_lock
+ from migrations import initialize_test_database as init_and_migrate
+@@ -356,3 +357,322 @@ class TestRecovery(unittest.TestCase):
+             server.shutdown()
+             thread.join(8)
+         self.assertFalse(thread.is_alive())
++
++    @staticmethod
++    def _resolve_css_display(style_text: str, tag: str, elem_id: str, classes: set[str], attrs: dict[str, str]) -> str | None:
++        clean = re.sub(r"/\*[\s\S]*?\*/", "", style_text)
++        rules: list[tuple[str, str]] = []
++        i, n = 0, len(clean)
++        while i < n:
++            while i < n and clean[i].isspace():
++                i += 1
++            if i >= n:
++                break
++            start_h = i
++            quote = ""
++            while i < n:
++                ch = clean[i]
++                if quote:
++                    if ch == quote and clean[i - 1] != "\\":
++                        quote = ""
++                elif ch in ('"', "'"):
++                    quote = ch
++                elif ch == "{":
++                    break
++                i += 1
++            if i >= n:
++                break
++            header = clean[start_h:i].strip()
++            i += 1
++            start_b = i
++            depth = 1
++            quote = ""
++            while i < n and depth > 0:
++                ch = clean[i]
++                if quote:
++                    if ch == quote and clean[i - 1] != "\\":
++                        quote = ""
++                elif ch in ('"', "'"):
++                    quote = ch
++                elif ch == "{":
++                    depth += 1
++                elif ch == "}":
++                    depth -= 1
++                i += 1
++            body = clean[start_b : i - 1]
++            if header and not header.startswith("@"):
++                rules.append((header, body))
++
++        def split_top(text: str, sep: str) -> list[str]:
++            out, buf, p, b, q = [], [], 0, 0, ""
++            for idx, ch in enumerate(text):
++                if q:
++                    buf.append(ch)
++                    if ch == q and (idx == 0 or text[idx - 1] != "\\"):
++                        q = ""
++                elif ch in ('"', "'"):
++                    q = ch
++                    buf.append(ch)
++                elif ch == "(":
++                    p += 1
++                    buf.append(ch)
++                elif ch == ")":
++                    p = max(0, p - 1)
++                    buf.append(ch)
++                elif ch == "[":
++                    b += 1
++                    buf.append(ch)
++                elif ch == "]":
++                    b = max(0, b - 1)
++                    buf.append(ch)
++                elif ch == sep and p == 0 and b == 0:
++                    out.append("".join(buf))
++                    buf = []
++                else:
++                    buf.append(ch)
++            out.append("".join(buf))
++            return out
++
++        def match_compound(comp: str) -> tuple[bool, tuple[int, int, int]]:
++            pos, length = 0, len(comp)
++            matched = True
++            spec = [0, 0, 0]
++            if pos < length and comp[pos] == "*":
++                pos += 1
++            elif pos < length and comp[pos].isalpha():
++                s = pos
++                while pos < length and (comp[pos].isalnum() or comp[pos] in "_-"):
++                    pos += 1
++                spec[2] += 1
++                if comp[s:pos].lower() != tag:
++                    matched = False
++            while pos < length:
++                ch = comp[pos]
++                if ch == "#":
++                    pos += 1
++                    s = pos
++                    while pos < length and (comp[pos].isalnum() or comp[pos] in "_-"):
++                        pos += 1
++                    spec[0] += 1
++                    if comp[s:pos] != elem_id:
++                        matched = False
++                elif ch == ".":
++                    pos += 1
++                    s = pos
++                    while pos < length and (comp[pos].isalnum() or comp[pos] in "_-"):
++                        pos += 1
++                    spec[1] += 1
++                    if comp[s:pos] not in classes:
++                        matched = False
++                elif ch == "[":
++                    end = comp.find("]", pos)
++                    if end < 0:
++                        return False, (0, 0, 0)
++                    expr = comp[pos + 1 : end].strip()
++                    pos = end + 1
++                    spec[1] += 1
++                    if "=" not in expr:
++                        if expr.lower() not in attrs:
++                            matched = False
++                    else:
++                        k, v = expr.split("=", 1)
++                        k = k.strip().lower()
++                        v = v.strip().strip("\"'")
++                        if attrs.get(k) != v:
++                            matched = False
++                elif ch == ":":
++                    if comp.startswith(":not(", pos):
++                        pos += 5
++                        d = 1
++                        s = pos
++                        while pos < length and d > 0:
++                            if comp[pos] == "(":
++                                d += 1
++                            elif comp[pos] == ")":
++                                d -= 1
++                            pos += 1
++                        inner = comp[s : pos - 1]
++                        best = (0, 0, 0)
++                        any_ok = False
++                        for opt in (o.strip() for o in split_top(inner, ",") if o.strip()):
++                            ok_opt, sp_opt = match_compound(opt)
++                            if sp_opt > best:
++                                best = sp_opt
++                            if ok_opt:
++                                any_ok = True
++                        spec[0] += best[0]
++                        spec[1] += best[1]
++                        spec[2] += best[2]
++                        if any_ok:
++                            matched = False
++                    else:
++                        pos += 1
++                        while pos < length and (comp[pos].isalnum() or comp[pos] in "_-"):
++                            pos += 1
++                        if pos < length and comp[pos] == "(":
++                            d = 1
++                            pos += 1
++                            while pos < length and d > 0:
++                                if comp[pos] == "(":
++                                    d += 1
++                                elif comp[pos] == ")":
++                                    d -= 1
++                                pos += 1
++                        spec[1] += 1
++                        matched = False
++                else:
++                    return False, (0, 0, 0)
++            return matched, (spec[0], spec[1], spec[2])
++
++        winner: tuple[bool, tuple[int, int, int], int, str] | None = None
++        order = 0
++        for header, body in rules:
++            for sel in (s.strip() for s in split_top(header, ",") if s.strip()):
++                if any(c in sel for c in (" ", ">", "+", "~")):
++                    tokens = sel.split()
++                    if len(tokens) != 1:
++                        continue
++                    sel_tail = tokens[0]
++                else:
++                    sel_tail = sel
++                ok_sel, spec = match_compound(sel_tail)
++                if not ok_sel:
++                    continue
++                for decl in split_top(body, ";"):
++                    if ":" not in decl:
++                        continue
++                    prop, val = decl.split(":", 1)
++                    prop = prop.strip().lower()
++                    val = val.strip()
++                    imp_match = re.search(r"!\s*important\s*$", val, re.IGNORECASE)
++                    important = imp_match is not None
++                    if imp_match:
++                        val = val[: imp_match.start()].strip()
++                    order += 1
++                    if prop != "display":
++                        continue
++                    candidate = (important, spec, order, val.lower())
++                    if winner is None or candidate[:3] > winner[:3]:
++                        winner = candidate
++        return winner[3] if winner else None
++
++    def test_rf_rec_c1_001_media_endpoint_and_empty_preview_visibility(self):
++        init_and_migrate(self.db)
++        setup_token = "synthetic-media-token"
++        password = "synthetic-test-password"
++        state = AppState(self.db, "MOCK", setup_token=setup_token)
++        server = HTTPServer((HOST, 0), make_handler(state))
++        port = server.server_port
++        thread = threading.Thread(target=server.serve_forever, daemon=True)
++        thread.start()
++
++        def stop_server():
++            server.shutdown()
++            server.server_close()
++            thread.join(8)
++
++        self.addCleanup(stop_server)
++
++        def http_req(method, route, payload=None, cookie="", csrf=""):
++            headers = {"Host": f"{HOST}:{PORT}", "Origin": f"http://{HOST}:{PORT}"}
++            if cookie:
++                headers["Cookie"] = cookie
++            if csrf:
++                headers["X-CSRF-Token"] = csrf
++            body = None
++            if payload is not None:
++                headers["Content-Type"] = "application/json"
++                body = json.dumps(payload)
++            with closing(HTTPConnection(HOST, port, timeout=5)) as client:
++                client.request(method, route, body, headers)
++                response = client.getresponse()
++                raw = response.read()
++                resp_headers = {k.lower(): v for k, v in response.getheaders()}
++                return response.status, resp_headers, raw
++
++        st_setup, _, _ = http_req(
++            "POST", "/api/auth/setup", {"setup_token": setup_token, "password": password}
++        )
++        self.assertEqual(st_setup, 200)
++        st_login, h_login, raw_login = http_req("POST", "/api/auth/login", {"password": password})
++        self.assertEqual(st_login, 200)
++        cookie = h_login["set-cookie"].split(";", 1)[0]
++        csrf = json.loads(raw_login)["csrf_token"]
++
++        png = make_valid_png(3, 4)
++        st_up, _, raw_up = http_req(
++            "POST",
++            "/api/media",
++            {"filename": "preview.png", "content_b64": base64.b64encode(png).decode("ascii")},
++            cookie=cookie,
++            csrf=csrf,
++        )
++        self.assertEqual(st_up, 200)
++        uploaded = json.loads(raw_up)
++        self.assertTrue(uploaded["ok"])
++        digest = uploaded["media_digest"]
++
++        # Unauthenticated GET /api/media/<digest> must fail closed with 401
++        st_unauth, _, _ = http_req("GET", f"/api/media/{digest}")
++        self.assertEqual(st_unauth, 401)
++
++        # Authenticated GET /api/media/<digest> (no CSRF header needed for <img>) returns exact PNG bytes
++        st_get, h_get, raw_get = http_req("GET", f"/api/media/{digest}", cookie=cookie)
++        self.assertEqual(st_get, 200)
++        self.assertEqual(h_get.get("content-type"), "image/png")
++        self.assertEqual(h_get.get("cache-control"), "no-store")
++        self.assertEqual(h_get.get("x-content-type-options"), "nosniff")
++        self.assertEqual(raw_get, png)
++
++        # Missing / invalid digests return 404
++        for missing_route in (f"/api/media/{'0' * 64}", "/api/media/nonexistent", "/api/media/"):
++            st_miss, _, raw_miss = http_req("GET", missing_route, cookie=cookie)
++            self.assertEqual(st_miss, 404, missing_route)
++            self.assertEqual(json.loads(raw_miss)["error"], "Media not found")
++
++        # Corrupted DB bytes must not be served -> 404
++        with get_db(self.db) as conn:
++            conn.execute("UPDATE media_assets SET image_bytes=X'001122' WHERE sha256=?", (digest,))
++        st_corrupt, _, _ = http_req("GET", f"/api/media/{digest}", cookie=cookie)
++        self.assertEqual(st_corrupt, 404)
++
++        # Verify served index.html matches disk and contains empty-media visibility & decoding fix
++        st_root, _, raw_root = http_req("GET", "/")
++        self.assertEqual(st_root, 200)
++        html_text = (ROOT / "index.html").read_text(encoding="utf-8")
++        self.assertEqual(raw_root.decode("utf-8"), html_text)
++
++        img_match = re.search(r"<img\b[^>]*\bid\s*=\s*['\"]mediaPreview['\"][^>]*>", html_text, re.IGNORECASE)
++        self.assertIsNotNone(img_match)
++        img_tag = img_match.group(0)
++        cls_match = re.search(r"\bclass\s*=\s*['\"]([^'\"]*)['\"]", img_tag, re.IGNORECASE)
++        self.assertIsNotNone(cls_match)
++        img_classes = set(cls_match.group(1).split())
++        self.assertIn("thumb", img_classes)
++        self.assertIn("hidden", img_classes)
++        self.assertIsNone(re.search(r"\bsrc\s*=", img_tag, re.IGNORECASE))
++
++        style_text = html_text.split("<style>", 1)[1].split("</style>", 1)[0]
++        self.assertEqual(
++            self._resolve_css_display(style_text, "img", "mediaPreview", {"thumb", "hidden"}, {"class": "thumb hidden"}),
++            "none",
++        )
++        self.assertEqual(
++            self._resolve_css_display(style_text, "div", "", {"hidden"}, {"class": "hidden"}),
++            "none",
++        )
++        self.assertNotEqual(
++            self._resolve_css_display(
++                style_text, "img", "mediaPreview", {"thumb"}, {"class": "thumb", "src": f"/api/media/{digest}"}
++            ),
++            "none",
++        )
++
++        script_text = html_text.split("<script>", 1)[1].split("</script>", 1)[0]
++        self.assertRegex(script_text, r"removeAttribute\(\s*['\"]src['\"]\s*\)")
++        has_error_handler = bool(
++            re.search(r"\bonerror\s*=", img_tag, re.IGNORECASE)
++            or re.search(r"mediaPreview['\"][^;\n]*\bonerror\b", script_text)
++            or re.search(r"addEventListener\(\s*['\"]error['\"]", script_text)
++        )
++        self.assertTrue(has_error_handler, "index.html must attach an onerror handler for mediaPreview")
