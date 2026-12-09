@@ -6,104 +6,104 @@
   "authoritative_source_commit": "2672c3a5c8b8932333393ff4098fce24143d31fa",
   "generated_utc": "2026-12-09T21:27:03.814910+00:00",
   "artifact_count": 14,
-  "total_bytes": 38050,
+  "total_bytes": 37310,
   "artifacts": [
     {
       "path": "temp/relayforge/RF-PROTO-002/iteration-08/evidence/BROWSER-ACCEPTANCE-MATRIX.json",
       "filename": "BROWSER-ACCEPTANCE-MATRIX.json",
-      "bytes": 5267,
-      "sha256": "91307eab83577fa61029e842c4d8732d98b06d919190dfa1f08d65249f148417",
+      "bytes": 5078,
+      "sha256": "a93bbe3783630f22d4efbc089ab25c05c493e54058e0c49789f782e75faafdfa",
       "sanitized": true
     },
     {
       "path": "temp/relayforge/RF-PROTO-002/iteration-08/evidence/BROWSER-EXECUTION-EVIDENCE.md",
       "filename": "BROWSER-EXECUTION-EVIDENCE.md",
-      "bytes": 1409,
-      "sha256": "5649eb72da694b5ebfdf548cf919be9eb93290ae991431aff6b949e08bd2308b",
+      "bytes": 1395,
+      "sha256": "35a06409e2019797a317b907aa9b3492a3e410a287a893a32cbde60d1fcaaea4",
       "sanitized": true
     },
     {
       "path": "temp/relayforge/RF-PROTO-002/iteration-08/evidence/ECC-RUNTIME-INVENTORY.json",
       "filename": "ECC-RUNTIME-INVENTORY.json",
-      "bytes": 2735,
-      "sha256": "515d846578d0fc39d7afe343c14ae8145ba047125a545cfc4f41196e63cf54c1",
+      "bytes": 2705,
+      "sha256": "29b1715145513a74a789ba89b9b827b9d739e107a95e38eabfc29f91f24eb35c",
       "sanitized": true
     },
     {
       "path": "temp/relayforge/RF-PROTO-002/iteration-08/evidence/FACT-GUARD-REGRESSION-EVIDENCE.json",
       "filename": "FACT-GUARD-REGRESSION-EVIDENCE.json",
-      "bytes": 1301,
-      "sha256": "b27d4f8c03faeaa4e03606bab81a717456682f448cd7ec6784f5842cfc192120",
+      "bytes": 1263,
+      "sha256": "ce57e655e437e22b6c1772e1dde1367640b6eafca4423e0aa01512979d1c4457",
       "sanitized": true
     },
     {
       "path": "temp/relayforge/RF-PROTO-002/iteration-08/evidence/FALLBACK-REGISTER.jsonl",
       "filename": "FALLBACK-REGISTER.jsonl",
-      "bytes": 1071,
-      "sha256": "46d5e929782c051b628df823e90927628135b66a81f145cfd8ac4e952329a063",
+      "bytes": 1069,
+      "sha256": "94cc7fbd99cd1b217f837edede775d1062258ca37cbe384c02745755a717e51f",
       "sanitized": true
     },
     {
       "path": "temp/relayforge/RF-PROTO-002/iteration-08/evidence/INFRASTRUCTURE-FREEZE-STATUS.md",
       "filename": "INFRASTRUCTURE-FREEZE-STATUS.md",
-      "bytes": 868,
-      "sha256": "2e9e4f14d266df218a669c1b19a10589e284bb653b9cdd2807068417a98375b3",
+      "bytes": 857,
+      "sha256": "ad54d98df8d784eb509b4628451522d33d170177a032bf8ed2469d40f62da5ed",
       "sanitized": true
     },
     {
       "path": "temp/relayforge/RF-PROTO-002/iteration-08/evidence/INVOCATION-LEDGER.jsonl",
       "filename": "INVOCATION-LEDGER.jsonl",
-      "bytes": 2388,
-      "sha256": "c7a24660aae349c1c9ef36fd617305b601814d699644ca4d2da7ed37565b2dc5",
+      "bytes": 2382,
+      "sha256": "3d4d702080f53b4c1ce5911b901340e46780d2e512eb9615e973f9bd5acc604a",
       "sanitized": true
     },
     {
       "path": "temp/relayforge/RF-PROTO-002/iteration-08/evidence/ITER07-ITER08-CHANGE-REGISTER.md",
       "filename": "ITER07-ITER08-CHANGE-REGISTER.md",
-      "bytes": 1794,
-      "sha256": "6458edc38cb2807c9f98a27882ed3327748b3d55f74b0596e406019a6ffc83b4",
+      "bytes": 1772,
+      "sha256": "349b82a9a9169a2bd711b2840af24ce0e6cf9da97e670d5d62f319b56f771a13",
       "sanitized": true
     },
     {
       "path": "temp/relayforge/RF-PROTO-002/iteration-08/evidence/NEXUS-CORE-DEFECT-001.md",
       "filename": "NEXUS-CORE-DEFECT-001.md",
-      "bytes": 3697,
-      "sha256": "7dd2fe17754b8f947d7b2cde98e37880c91a28f9d1b2c41143bc50e3ea484462",
+      "bytes": 3649,
+      "sha256": "f5e370603195b7020f1a5803b1cce75557466a36a2dfd0307c6b367e20bf6822",
       "sanitized": true
     },
     {
       "path": "temp/relayforge/RF-PROTO-002/iteration-08/evidence/REGRESSION-TRACEABILITY.json",
       "filename": "REGRESSION-TRACEABILITY.json",
-      "bytes": 7720,
-      "sha256": "d8ae67a100455d9912f238e3aa2aded105873ffc2b8e4fcf5fad77239a98b0bf",
+      "bytes": 7486,
+      "sha256": "3967950f8f196ffb19fa5e7c8494e03d5cbb18805130d307988aa2e18d3f4c29",
       "sanitized": true
     },
     {
       "path": "temp/relayforge/RF-PROTO-002/iteration-08/evidence/SPECIALIST-ASSIGNMENTS.json",
       "filename": "SPECIALIST-ASSIGNMENTS.json",
-      "bytes": 1297,
-      "sha256": "e639be1d02131ebc149a8e92da2907e42c442c605bed7db0a356822102cb3f73",
+      "bytes": 1266,
+      "sha256": "86d06e7d38c8446a35551b39de619c39ad1a61e6c725751f105e9d87fb712627",
       "sanitized": true
     },
     {
       "path": "temp/relayforge/RF-PROTO-002/iteration-08/evidence/SPECIALIST-INVOCATION-EVIDENCE.json",
       "filename": "SPECIALIST-INVOCATION-EVIDENCE.json",
-      "bytes": 1971,
-      "sha256": "ea0eb0a2db194b7761abe88730e3c159e52dd754c6a81b7ccbe27808db11c1ec",
+      "bytes": 1914,
+      "sha256": "de0fe18bb7ddf9075ea71afefedbb287efbc30b19532adac6f752817ebf8055a",
       "sanitized": true
     },
     {
       "path": "temp/relayforge/RF-PROTO-002/iteration-08/evidence/TEAM-UTILIZATION-AUDIT.md",
       "filename": "TEAM-UTILIZATION-AUDIT.md",
-      "bytes": 2218,
-      "sha256": "379fd03f68c74f1b578e4809dc57f72b4467942c5d8997c9a806131ad4c82aae",
+      "bytes": 2200,
+      "sha256": "b0d5e7705dc0cd50e0bd44f28fa40ee2ac3808a239ec3b66d4bbfdc3d39e539b",
       "sanitized": true
     },
     {
       "path": "temp/relayforge/RF-PROTO-002/iteration-08/evidence/WINDOWS-REGRESSION-RAW.txt",
       "filename": "WINDOWS-REGRESSION-RAW.txt",
-      "bytes": 4314,
-      "sha256": "164b75fcf8fadb0100fb86075fc0955e840c800158af4e7fdfc8362c9c847b08",
+      "bytes": 4274,
+      "sha256": "3dd80c89ee3483eb1565fd55f8d405707fcf39a8c5a7548828fe5771a1fb03dd",
       "sanitized": true
     }
   ]
